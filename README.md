@@ -241,3 +241,9 @@ python .\build\scripts\pipeline.py --generate
 `validate_deck.py` 检查 HTML 结构、slide 数量、`.notes`、`runtime.js` 和本地资源；`pipeline.py` 增加单运行锁、阶段日志、失败 manifest、原子 JSON 写入和通过后的 SHA-256 摘要。
 
 系统边界、恢复方式和未解决风险见 [SYSTEM_HARDENING.md](SYSTEM_HARDENING.md)，日常执行使用 [CHECKLIST.md](CHECKLIST.md)，变更记录见 [CHANGELOG.md](CHANGELOG.md)。
+
+## 安全留白区标准
+
+所有 16:9 deck 默认采用“背景可出血，内容不出血”的安全区规则。以 1920×1080 为基准，左右各保留 `160px`，上下各保留 `96px`；文字、图片、图表、图标和交互元素只能放入安全区 `x=160..1760, y=96..984`。
+
+推荐使用 `.safe-zone` 容器，并使用 `inset: 8.89vh 8.33vw` 实现响应式留白。完整规则见 [references/safe-area.md](references/safe-area.md)。
