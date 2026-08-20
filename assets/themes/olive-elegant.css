@@ -1,0 +1,27 @@
+/* theme: olive-elegant — 橄榄奶白 · 高级稳重 */
+/* 深橄榄绿与奶白绿的古典奢华风 */
+/* 浅色 · 沉静 */
+:root{
+  --bg:#ffffff;
+  --bg-soft:#ffffff;
+  --surface:#ffffff;
+  --surface-2:#E5E0D0;
+  --text-1:#4A5D34;
+  --text-2:#222222;
+  --text-3:#9A9488;
+  --accent:#B89B5E;
+  --accent-2:#B89B5E;
+  --accent-3:#B89B5E;
+  --good:#B89B5E;
+  --warn:#B89B5E;
+  --bad:#B89B5E;
+  --grad:linear-gradient(135deg,#B89B5E,#B89B5E 55%,#B89B5E);
+  --grad-soft:linear-gradient(135deg,#ffffff,#ffffff);
+  --shadow:0 4px 12px rgba(0,0,0,.1);
+  --shadow-lg:0 12px 30px rgba(0,0,0,.15);
+  --border:rgba(0,0,0,.1);
+  --border-strong:rgba(0,0,0,.22);
+  --radius:12px;--radius-sm:8px;--radius-lg:20px;
+  --font-sans:'Noto Serif SC','Songti SC','STSong',serif;
+  --font-display:'Noto Serif SC','STKaiti','Songti SC',serif;
+}

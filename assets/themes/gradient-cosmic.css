@@ -1,0 +1,27 @@
+/* theme: gradient-cosmic — 梦幻分界·星河烟火 */
+/* 深靛暗夜金橙，史诗梦幻强对比 */
+/* 深色 · 沉稳 */
+:root{
+  --bg:#F5F5F5;
+  --bg-soft:#FFF3D6;
+  --surface:#F5F5F5;
+  --surface-2:#888888;
+  --text-1:#1A237E;
+  --text-2:#000000;
+  --text-3:#888888;
+  --accent:#FF9800;
+  --accent-2:#FFD700;
+  --accent-3:#FFC400;
+  --good:#FF9800;
+  --warn:#FFD700;
+  --bad:#FF9800;
+  --grad:linear-gradient(135deg,#FF9800,#FFD700 55%,#FFC400);
+  --grad-soft:linear-gradient(135deg,#FFF3D6,#F5F5F5);
+  --shadow:0 4px 12px rgba(0,0,0,.1);
+  --shadow-lg:0 12px 30px rgba(0,0,0,.15);
+  --border:rgba(0,0,0,.1);
+  --border-strong:rgba(0,0,0,.22);
+  --radius:12px;--radius-sm:8px;--radius-lg:20px;
+  --font-sans:'Inter','Noto Sans SC',sans-serif;
+  --font-display:'ZCOOL XiaoWei','Ma Shan Zheng','Noto Sans SC',cursive;
+}

@@ -1,0 +1,175 @@
+# Content-to-Template Matching Rules
+
+> 内容决定形式。根据用户提供的信息类型，自动选择最匹配的 layout 模板。
+
+## 匹配原则
+
+1. **语义优先** — 内容意图 > 美学偏好。先判断"要表达什么"，再判断"长得像什么"
+2. **单一焦点** — 一页只做一个事。如果内容有 3 种表达需求，拆成 3 页
+3. **fallback 策略** — 无法匹配时，默认用 `two-column.html`（最灵活）或 `bullets.html`（最保守）
+
+## 内容类型 → 模板映射表
+
+### 数据可视化类
+
+| 内容特征 | 匹配模板 | 置信度 | 备选 |
+|----------|---------|--------|------|
+| 百分比/占比/份额数据 | `chart-pie.html` | 高 | `stat-highlight.html` |
+| 趋势/增长/下降（时间序列） | `chart-line.html` | 高 | `timeline.html` |
+| 多项对比/柱状 | `chart-bar.html` | 高 | `comparison.html` |
+| 多维度能力评估 | `chart-radar.html` | 高 | `kpi-grid.html` |
+| 单个关键数字/指标 | `stat-highlight.html` | 高 | `kpi-grid.html` |
+| 多指标仪表盘 | `kpi-grid.html` | 高 | `two-column.html` |
+
+### 对比/决策类
+
+| 内容特征 | 匹配模板 | 置信度 | 备选 |
+|----------|---------|--------|------|
+| A vs B 对比 | `comparison.html` | 高 | `diff.html` |
+| 优缺点分析 | `pros-cons.html` | 高 | `comparison.html` |
+| 方案差异对比 | `diff.html` | 高 | `comparison.html` |
+| 二选一决策 | `comparison.html` | 高 | `cta.html` |
+
+### 流程/结构类
+
+| 内容特征 | 匹配模板 | 置信度 | 备选 |
+|----------|---------|--------|------|
+| 步骤/流程/操作指南 | `process-steps.html` | 高 | `bullets.html` |
+| 时间线/历史/路线图 | `timeline.html` | 高 | `roadmap.html` |
+| 项目里程碑/规划 | `roadmap.html` | 高 | `gantt.html` |
+| 甘特图/排期 | `gantt.html` | 高 | `roadmap.html` |
+| 架构图/系统拓扑 | `arch-diagram.html` | 高 | `flow-diagram.html` |
+| 流程图/决策树 | `flow-diagram.html` | 高 | `process-steps.html` |
+| 思维导图/概念关系 | `mindmap.html` | 高 | `arch-diagram.html` |
+
+### 文本/信息类
+
+| 内容特征 | 匹配模板 | 置信度 | 备选 |
+|----------|---------|--------|------|
+| 要点列表/清单 | `bullets.html` | 高 | `todo-checklist.html` |
+| 待办/检查清单 | `todo-checklist.html` | 高 | `bullets.html` |
+| 代码示例/技术演示 | `code.html` | 高 | `terminal.html` |
+| 终端/命令行界面 | `terminal.html` | 高 | `code.html` |
+| 大段引用/名言 | `big-quote.html` | 高 | `stat-highlight.html` |
+| 多栏文本布局 | `two-column.html` | 高 | `three-column.html` |
+| 三栏并列信息 | `three-column.html` | 高 | `two-column.html` |
+| 表格数据 | `table.html` | 高 | `kpi-grid.html` |
+
+### 视觉/媒体类
+
+| 内容特征 | 匹配模板 | 置信度 | 备选 |
+|----------|---------|--------|------|
+| 大图+文字 | `image-hero.html` | 高 | `cover.html` |
+| 图片画廊/作品集 | `image-grid.html` | 高 | `two-column.html` |
+| 章节分隔/过渡 | `section-divider.html` | 高 | `cover.html` |
+| 感谢页/结尾 | `thanks.html` | 高 | `cta.html` |
+| 行动号召/CTA | `cta.html` | 高 | `thanks.html` |
+| 目录/导航页 | `toc.html` | 高 | `two-column.html` |
+
+## 全 Deck 模板匹配
+
+当用户提供完整大纲时，匹配全 deck 模板：
+
+| 内容场景 | 匹配模板 | 理由 |
+|----------|---------|------|
+| 融资路演/投资人 | `pitch-deck` | 标准融资叙事结构 |
+| 技术分享/工程 | `tech-sharing` | 代码+架构图+demo 流程 |
+| 周报/进度汇报 | `weekly-report` | 进展+阻塞+计划 |
+| 产品发布 | `product-launch` | 痛点→方案→demo→定价 |
+| 课程/培训模块 | `course-module` | 知识点递进 |
+| 小红书图文 | `xhs-white-editorial` / `xhs-post` | 竖版排版 |
+| 测试/安全报告 | `testing-safety-alert` | 缺陷+证据+修复 |
+| 知识图谱展示 | `knowledge-arch-blueprint` | 节点+关系 |
+| 暗色终端风 | `hermes-cyber-terminal` | 绿色终端美学 |
+| 渐变暗色 | `obsidian-claude-gradient` | 深色渐变 |
+| 图表密集 | `graphify-dark-graph` | 数据可视化优先 |
+| 演讲者模式 | `presenter-mode-reveal` | 需要逐字稿 |
+| 目录导航 | `dir-key-nav-minimal` | 自由跳转 |
+
+## 主题匹配规则
+
+根据内容场景自动推荐主题：
+
+| 场景 | 首选主题 | 备选主题 |
+|------|---------|---------|
+| 技术分享 | `tokyo-night` | `dracula`, `catppuccin-mocha` |
+| 融资/商业 | `pitch-deck-vc` | `corporate-clean` |
+| 学术/报告 | `academic-paper` | `editorial-serif` |
+| 小红书 | `xiaohongshu-white` | `soft-pastel` |
+| 潮流/发布 | `cyberpunk-neon` | `neo-brutalism` |
+| 通用/安全 | `minimal-white` | `swiss-grid` |
+| 终端/黑客 | `terminal-green` | `blueprint` |
+
+## 匹配算法（伪代码）
+
+```
+function match_template(content_description):
+    signals = extract_signals(content_description)
+    
+    // 1. 精确匹配（关键词/结构）
+    score = {}
+    for template in templates:
+        score[template] = 0
+        if signals.has("chart") and template.is_chart(): score += 3
+        if signals.has("comparison") and template.is_comparison(): score += 3
+        if signals.has("timeline") and template.is_timeline(): score += 3
+        if signals.has("code") and template.is_code(): score += 3
+        // ... 更多规则
+        
+        // 2. 内容量匹配
+        if template.can_hold(signals.word_count): score += 1
+    
+    // 3. 返回最高分 + fallback
+    return sort(score).first_or("two-column")
+
+function extract_signals(text):
+    return {
+        has_chart: contains_any(["数据", "百分比", "占比", "chart", "graph"]),
+        has_comparison: contains_any(["对比", "比较", "vs", "对比", "compare"]),
+        has_timeline: contains_any(["时间", "历程", "发展", "timeline", "roadmap"]),
+        has_process: contains_any(["步骤", "流程", "步骤", "steps", "process"]),
+        has_code: contains_any(["代码", "示例", "code", "example", "terminal"]),
+        has_quote: contains_any(["引用", "名言", "quote"]),
+        has_image: contains_any(["图片", "照片", "gallery", "image"]),
+        word_count: count_words(text)
+    }
+```
+
+## Fallback 策略
+
+当无法匹配时：
+
+1. **有数据 →** `two-column.html`（左图右数据）
+2. **纯文本 →** `bullets.html`（安全选项）
+3. **混合内容 →** `two-column.html`（最灵活）
+4. **不确定 →** 问用户："这部分您希望用哪种形式展示？我有对比页、图表页、图文页可选。"
+
+## 使用场景示例
+
+### 场景 1：用户说"帮我做个关于 Q3 营收增长的 PPT"
+```
+signals: {has_chart: true, word_count: 50}
+→ template: chart-line.html (趋势图)
+→ theme: corporate-clean
+```
+
+### 场景 2：用户说"对比 Rust 和 Go 的性能"
+```
+signals: {has_comparison: true, has_code: true}
+→ template: comparison.html
+→ theme: tokyo-night
+```
+
+### 场景 3：用户说"我的项目从构思到上线的时间线"
+```
+signals: {has_timeline: true}
+→ template: timeline.html
+→ theme: minimal-white
+```
+
+### 场景 4：用户说"介绍我们的团队"
+```
+signals: {word_count: 200, no_specific_type}
+→ template: three-column.html (团队成员并列)
+→ theme: minimal-white
+```

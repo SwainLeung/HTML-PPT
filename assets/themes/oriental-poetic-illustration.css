@@ -1,0 +1,27 @@
+/* theme: oriental-poetic-illustration — 东方意境插画 */
+/* 竹影月色，禅意诗画的东方插画 */
+/* 自然 · 有机 */
+:root{
+  --bg:#F5F5F5;
+  --bg-soft:#B2DFDB;
+  --surface:#F5F5F5;
+  --surface-2:#E8F5E9;
+  --text-1:#2E7D32;
+  --text-2:#1B1B1B;
+  --text-3:#E3F2FD;
+  --accent:#4A7C59;
+  --accent-2:#5D6D7E;
+  --accent-3:#D32F2F;
+  --good:#4A7C59;
+  --warn:#5D6D7E;
+  --bad:#4A7C59;
+  --grad:linear-gradient(135deg,#4A7C59,#5D6D7E 55%,#D32F2F);
+  --grad-soft:linear-gradient(135deg,#B2DFDB,#F5F5F5);
+  --shadow:0 4px 12px rgba(0,0,0,.1);
+  --shadow-lg:0 12px 30px rgba(0,0,0,.15);
+  --border:rgba(0,0,0,.1);
+  --border-strong:rgba(0,0,0,.22);
+  --radius:12px;--radius-sm:8px;--radius-lg:20px;
+  --font-sans:'Noto Serif SC','Songti SC','STSong',serif;
+  --font-display:'Noto Serif SC','STKaiti','Songti SC',serif;
+}

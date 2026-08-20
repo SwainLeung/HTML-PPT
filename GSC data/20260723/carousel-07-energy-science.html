@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<style>
+:root {
+  --bg: #0d0d14;
+  --surface: #12151a;
+  --ink: #f0efe8;
+  --muted: #8a8a96;
+  --accent: #e8c547;
+  --radius: 12px;
+  --safe-top: 80px;
+  --safe-bottom: 80px;
+  --safe-left: 60px;
+  --safe-right: 60px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40px 20px;
+  gap: 60px;
+}
+
+.slide {
+  width: 540px;
+  height: 960px;
+  background: var(--surface);
+  border-radius: var(--radius);
+  position: relative;
+  overflow: hidden;
+  flex-shrink: 0;
+  border: 1px solid #222;
+}
+
+.slide-inner {
+  padding: calc(var(--safe-top) + 40px) var(--safe-left) 0 var(--safe-left);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.series-tag {
+  font-size: 12px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 20px;
+}
+
+.step-badge {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  width: fit-content;
+  margin-bottom: 20px;
+  background: rgba(232,197,71,0.15);
+  color: var(--accent);
+  border: 1px solid rgba(232,197,71,0.3);
+}
+
+.main-title {
+  font-size: 42px;
+  font-weight: 800;
+  line-height: 1.25;
+  margin-bottom: 16px;
+}
+
+.main-title .highlight {
+  color: #e8c547;
+}
+
+.subtitle {
+  font-size: 20px;
+  color: var(--muted);
+  line-height: 1.5;
+  margin-bottom: 40px;
+}
+
+.insight-text {
+  font-size: 18px;
+  color: var(--muted);
+  line-height: 1.6;
+  margin-bottom: 30px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+
+.frames-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: auto;
+  margin-bottom: 40px;
+}
+
+.frame-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 15px;
+  color: var(--muted);
+}
+
+.frame-num {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.bullet-list {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin-bottom: 30px;
+}
+
+.bullet-item {
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--ink);
+}
+
+.example-box {
+  margin-top: auto;
+  padding: 18px;
+  background: rgba(255,255,255,0.03);
+  border-radius: 12px;
+  border-left: 3px solid #e8c547;
+}
+
+.example-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+.hook-quote {
+  font-size: 16px;
+  font-style: italic;
+  color: #e8c547;
+  padding: 16px;
+  border-left: 3px solid #e8c547;
+  background: rgba(232,197,71,0.08);
+  border-radius: 0 8px 8px 0;
+  line-height: 1.5;
+  margin-top: auto;
+  margin-bottom: 40px;
+}
+
+.chain-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin-bottom: 30px;
+}
+
+.chain-step {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 8px 0;
+}
+
+.chain-arrow {
+  text-align: center;
+  color: var(--muted);
+  font-size: 20px;
+  padding: 4px 0;
+}
+
+.cta-section {
+  margin-top: auto;
+  text-align: center;
+  padding: 24px;
+  border-top: 1px solid rgba(255,255,255,0.06);
+}
+
+.cta-text {
+  font-size: 16px;
+  color: var(--accent);
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.slide-footer {
+  position: absolute;
+  bottom: var(--safe-bottom);
+  left: var(--safe-left);
+  right: var(--safe-right);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.slide-number {
+  font-size: 48px;
+  font-weight: 800;
+  opacity: 0.15;
+  line-height: 1;
+}
+
+.slide-tag {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--muted);
+}
+
+.deco { pointer-events: none; }
+
+.deco-circle {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.04);
+}
+
+.deco-circle-1 {
+  width: 300px; height: 300px;
+  top: -100px; right: -100px;
+}
+
+.deco-circle-2 {
+  width: 200px; height: 200px;
+  bottom: 100px; left: -80px;
+}
+
+.deco-dots {
+  position: absolute;
+  bottom: 120px; right: var(--safe-left);
+  display: grid;
+  grid-template-columns: repeat(5, 8px);
+  gap: 8px;
+  opacity: 0.15;
+}
+
+.deco-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--ink);
+}
+
+.highlight { color: #e8c547; }
+
+</style>
+</head>
+<body>
+<div class="slide theme-dark-gold" data-slide="1">
+  <div class="deco deco-circle deco-circle-1"></div>
+  <div class="deco deco-circle deco-circle-2"></div>
+  <div class="deco deco-dots"></div>
+<div class="slide-inner">
+  <div class="series-tag">个人成长系列 #04</div>
+  <div class="main-title">每天30分钟&lt;br&gt;恢复全部精力&lt;br&gt;&lt;span class="highlight"&gt;科学方法&lt;/span&gt;</div>
+  <div class="subtitle">不是咖啡能解决的。用神经科学的方法，让你在疲惫时快速回血。</div>
+  <div class="frames-list">
+    <div class="frame-item"><span class="frame-num">1</span><span>1. NSDR — 非睡眠深度休息</span></div>
+    <div class="frame-item"><span class="frame-num">2</span><span>2. 光暴露 — 控制你的生物钟</span></div>
+    <div class="frame-item"><span class="frame-num">3</span><span>3. 呼吸法 — 30秒切换状态</span></div>
+  </div>
+  <div class="hook-quote">"精力可以管理，但90%的人做反了"</div>
+</div>
+
+  <div class="slide-footer">
+    <div class="slide-number">1</div>
+    <div class="slide-tag">系列一 · 个人成长</div>
+  </div>
+</div>
+<div class="slide theme-dark-gold" data-slide="2">
+  <div class="deco deco-circle deco-circle-1"></div>
+  <div class="deco deco-circle deco-circle-2"></div>
+  <div class="deco deco-dots"></div>
+<div class="slide-inner">
+  <div class="series-tag">个人成长系列 #04</div>
+  <div class="main-title">每天30分钟&lt;br&gt;&lt;span class="highlight"&gt;恢复全部精力&lt;/span&gt;</div>
+  <div class="subtitle">斯坦福神经科学家Huberman的3个核心工具。</div>
+  <div class="frames-list">
+    <div class="frame-item"><span class="frame-num">1</span><span>1. NSDR — 20分钟等于2小时睡眠的恢复效果</span></div>
+    <div class="frame-item"><span class="frame-num">2</span><span>2. 光暴露 — 早晨阳光重置生物钟</span></div>
+    <div class="frame-item"><span class="frame-num">3</span><span>3. 呼吸法 — 4-7-8呼吸切换副交感神经</span></div>
+  </div>
+  <div class="hook-quote">"精力管理 &gt; 时间管理"</div>
+</div>
+
+  <div class="slide-footer">
+    <div class="slide-number">2</div>
+    <div class="slide-tag">系列一 · 个人成长</div>
+  </div>
+</div>
+<div class="slide theme-dark-gold" data-slide="3">
+  <div class="deco deco-circle deco-circle-1"></div>
+  <div class="deco deco-circle deco-circle-2"></div>
+  <div class="deco deco-dots"></div>
+<div class="slide-inner">
+  <div class="series-tag">个人成长系列 #04</div>
+  <div class="main-title">真相：&lt;br&gt;&lt;span class="highlight"&gt;你不是缺时间&lt;/span&gt;</div>
+  <div class="subtitle">你缺的是高质量的时间。同样8小时，精力充沛和疲惫不堪的效率差5倍。</div>
+  <div class="bullet-list">
+    <div class="bullet-item">NSDR（非睡眠深度休息）被证明能加速学习3倍</div>
+    <div class="bullet-item">早晨接触自然光10分钟 = 全天精力提升40%</div>
+    <div class="bullet-item">4-7-8呼吸法可在60秒内降低皮质醇水平</div>
+  </div>
+  <div class="hook-quote">"先充电，再使用"</div>
+</div>
+
+  <div class="slide-footer">
+    <div class="slide-number">3</div>
+    <div class="slide-tag">系列一 · 个人成长</div>
+  </div>
+</div>
+<div class="slide theme-dark-gold" data-slide="4">
+  <div class="deco deco-circle deco-circle-1"></div>
+  <div class="deco deco-circle deco-circle-2"></div>
+  <div class="deco deco-dots"></div>
+<div class="slide-inner">
+  <div class="step-badge">STEP 1 / 3</div>
+  <div class="main-title">NSDR&lt;br&gt;&lt;span class="highlight"&gt;非睡眠深度休息&lt;/span&gt;</div>
+  <div class="insight-text">NSDR（Non-Sleep Deep Rest）是一种介于清醒和睡眠之间的深度休息状态。斯坦福神经科学家Huberman证实：20分钟的NSDR恢复效果相当于2小时的高质量睡眠。</div>
+  <div class="bullet-list">
+    <div class="bullet-item">🧘 目标状态：身体完全放松，意识半清醒</div>
+    <div class="bullet-item">⏱️ 时长：20分钟即可见效</div>
+    <div class="bullet-item">📈 效果：加速神经可塑性，巩固记忆</div>
+  </div>
+  <div class="example-box"><div class="example-label">示例</div><div>午饭后闭眼听NSDR引导音频20分钟，下午效率翻倍。</div></div>
+</div>
+
+  <div class="slide-footer">
+    <div class="slide-number">4</div>
+    <div class="slide-tag">系列一 · 个人成长</div>
+  </div>
+</div>
+<div class="slide theme-dark-gold" data-slide="5">
+  <div class="deco deco-circle deco-circle-1"></div>
+  <div class="deco deco-circle deco-circle-2"></div>
+  <div class="deco deco-dots"></div>
+<div class="slide-inner">
+  <div class="step-badge">STEP 1 / 3</div>
+  <div class="main-title">NSDR&lt;br&gt;&lt;span class="highlight"&gt;如何开始&lt;/span&gt;</div>
+  <div class="insight-text">不需要任何设备，只需要一个安静的地方。</div>
+  <div class="bullet-list">
+    <div class="bullet-item">🎧 找一段NSDR引导音频（YouTube/Spotify免费）</div>
+    <div class="bullet-item">🪑 平躺或半躺，闭上眼睛</div>
+    <div class="bullet-item">⏰ 设定20分钟闹钟，什么都不想</div>
+  </div>
+  <div class="example-box"><div class="example-label">示例</div><div>每天一次NSDR（午休时），一周后你会发现白天不再犯困。</div></div>
+</div>
+
+  <div class="slide-footer">
+    <div class="slide-number">5</div>
+    <div class="slide-tag">系列一 · 个人成长</div>
+  </div>
+</div>
+<div class="slide theme-dark-gold" data-slide="6">
+  <div class="deco deco-circle deco-circle-1"></div>
+  <div class="deco deco-circle deco-circle-2"></div>
+  <div class="deco deco-dots"></div>
+<div class="slide-inner">
+  <div class="step-badge">STEP 1 / 3</div>
+  <div class="main-title">NSDR&lt;br&gt;&lt;span class="highlight"&gt;最佳时机&lt;/span&gt;</div>
+  <div class="insight-text">NSDR在以下场景效果最好：</div>
+  <div class="bullet-list">
+    <div class="bullet-item">🌞 早晨醒来后：激活副交感神经，开启平静一天</div>
+    <div class="bullet-item">☀️ 午饭后：替代咖啡，避免下午崩溃</div>
+    <div class="bullet-item">🌙 睡前：帮助入睡，提高睡眠质量</div>
+  </div>
+  <div class="example-box"><div class="example-label">示例</div><div>连续练习14天，你的昼夜节律会重新校准——精力更稳定，睡眠更深。</div></div>
+</div>
+
+  <div class="slide-footer">
+    <div class="slide-number">6</div>
+    <div class="slide-tag">系列一 · 个人成长</div>
+  </div>
+</div>
+<div class="slide theme-dark-gold" data-slide="7">
+  <div class="deco deco-circle deco-circle-1"></div>
+  <div class="deco deco-circle deco-circle-2"></div>
+  <div class="deco deco-dots"></div>
+<div class="slide-inner">
+  <div class="step-badge">STEP 2 / 3</div>
+  <div class="main-title">光暴露&lt;br&gt;&lt;span class="highlight"&gt;控制你的生物钟&lt;/span&gt;</div>
+  <div class="insight-text">光线是调节人体生物钟最强的信号。早晨接触自然光10-30分钟，会触发皮质醇峰值（让你清醒），并设定90小时后褪黑素释放（让你困）。</div>
+  <div class="bullet-list">
+    <div class="bullet-item">☀️ 早晨：户外自然光10-30分钟（不要隔着玻璃）</div>
+    <div class="bullet-item">🌅 傍晚：减少强光暴露，避免抑制褪黑素</div>
+    <div class="bullet-item">🌙 夜间：使用暖色灯光，降低亮度</div>
+  </div>
+  <div class="example-box"><div class="example-label">示例</div><div>起床后直接去阳台站10分钟，比喝咖啡管用3倍。</div></div>
+</div>
+
+  <div class="slide-footer">
+    <div class="slide-number">7</div>
+    <div class="slide-tag">系列一 · 个人成长</div>
+  </div>
+</div>
+<div class="slide theme-dark-gold" data-slide="8">
+  <div class="deco deco-circle deco-circle-1"></div>
+  <div class="deco deco-circle deco-circle-2"></div>
+  <div class="deco deco-dots"></div>
+<div class="slide-inner">
+  <div class="step-badge">STEP 2 / 3</div>
+  <div class="main-title">光暴露&lt;br&gt;&lt;span class="highlight"&gt;一日光照计划&lt;/span&gt;</div>
+  <div class="insight-text">用光线管理你的能量周期。</div>
+  <div class="bullet-list">
+    <div class="bullet-item">🌅 07:00 起床 → 户外10分钟</div>
+    <div class="bullet-item">☀️ 10:00 工作 → 靠近窗户</div>
+    <div class="bullet-item">🌇 17:00 下班 → 户外10分钟</div>
+    <div class="bullet-item">🌙 21:00 睡前 → 调暗灯光</div>
+  </div>
+  <div class="example-box"><div class="example-label">示例</div><div>遵循这个光照计划，你的入睡时间会提前1小时，睡眠质量提升50%。</div></div>
+</div>
+
+  <div class="slide-footer">
+    <div class="slide-number">8</div>
+    <div class="slide-tag">系列一 · 个人成长</div>
+  </div>
+</div>
+<div class="slide theme-dark-gold" data-slide="9">
+  <div class="deco deco-circle deco-circle-1"></div>
+  <div class="deco deco-circle deco-circle-2"></div>
+  <div class="deco deco-dots"></div>
+<div class="slide-inner">
+  <div class="step-badge">STEP 2 / 3</div>
+  <div class="main-title">光暴露&lt;br&gt;&lt;span class="highlight"&gt;常见问题&lt;/span&gt;</div>
+  <div class="insight-text">冬季/阴天怎么办？</div>
+  <div class="bullet-list">
+    <div class="bullet-item">❄️ 阴天：户外光照约1000 lux，仍然有效</div>
+    <div class="bullet-item">🏠 室内：靠近窗户（比远离窗多5倍光）</div>
+    <div class="bullet-item">💡 人造光：使用10000 lux的光疗灯替代</div>
+    <div class="bullet-item">📱 蓝光：晚上禁用手机蓝光模式不够——要完全避开屏幕</div>
+  </div>
+  <div class="example-box"><div class="example-label">示例</div><div>冬天早上拉上窗帘工作 = 生物钟紊乱 = 下午崩溃。打开窗帘，一切不同。</div></div>
+</div>
+
+  <div class="slide-footer">
+    <div class="slide-number">9</div>
+    <div class="slide-tag">系列一 · 个人成长</div>
+  </div>
+</div>
+<div class="slide theme-dark-gold" data-slide="10">
+  <div class="deco deco-circle deco-circle-1"></div>
+  <div class="deco deco-circle deco-circle-2"></div>
+  <div class="deco deco-dots"></div>
+<div class="slide-inner">
+  <div class="step-badge">STEP 3 / 3</div>
+  <div class="main-title">呼吸法&lt;br&gt;&lt;span class="highlight"&gt;30秒切换状态&lt;/span&gt;</div>
+  <div class="insight-text">呼吸是唯一可以同时被自主和非自主神经系统控制的功能——意味着你可以主动切换身体状态。4-7-8呼吸法激活副交感神经，让你从焦虑切换到平静。</div>
+  <div class="bullet-list">
+    <div class="bullet-item">😤 焦虑/压力大 → 4-7-8呼吸（吸气4秒，屏息7秒，呼气8秒）</div>
+    <div class="bullet-item">🔋 需要能量 → 战式呼吸（快速有力呼吸）</div>
+    <div class="bullet-item">🧘 需要专注 → 盒式呼吸（4-4-4-4）</div>
+  </div>
+  <div class="example-box"><div class="example-label">示例</div><div>开会前紧张？做3轮4-7-8呼吸，心率立刻下降，思维清晰。</div></div>
+</div>
+
+  <div class="slide-footer">
+    <div class="slide-number">10</div>
+    <div class="slide-tag">系列一 · 个人成长</div>
+  </div>
+</div>
+<div class="slide theme-dark-gold" data-slide="11">
+  <div class="deco deco-circle deco-circle-1"></div>
+  <div class="deco deco-circle deco-circle-2"></div>
+  <div class="deco deco-dots"></div>
+<div class="slide-inner">
+  <div class="step-badge">STEP 3 / 3</div>
+  <div class="main-title">呼吸法&lt;br&gt;&lt;span class="highlight"&gt;三种核心呼吸&lt;/span&gt;</div>
+  <div class="insight-text">掌握这3种呼吸法，应对所有状态需求。</div>
+  <div class="bullet-list">
+    <div class="bullet-item">🧘 4-7-8呼吸：镇静神经，适合焦虑/失眠</div>
+    <div class="bullet-item">🔥 战式呼吸：增加警觉，适合运动/早起</div>
+    <div class="bullet-item">📦 盒式呼吸：提升专注，适合高压决策</div>
+  </div>
+  <div class="example-box"><div class="example-label">示例</div><div>每天早晚各做5分钟4-7-8呼吸，一个月后你的压力阈值会显著提升。</div></div>
+</div>
+
+  <div class="slide-footer">
+    <div class="slide-number">11</div>
+    <div class="slide-tag">系列一 · 个人成长</div>
+  </div>
+</div>
+<div class="slide theme-dark-gold" data-slide="12">
+  <div class="deco deco-circle deco-circle-1"></div>
+  <div class="deco deco-circle deco-circle-2"></div>
+  <div class="deco deco-dots"></div>
+<div class="slide-inner">
+  <div class="step-badge">STEP 3 / 3</div>
+  <div class="main-title">呼吸法&lt;br&gt;&lt;span class="highlight"&gt;实战场景&lt;/span&gt;</div>
+  <div class="insight-text">什么时候用什么呼吸？</div>
+  <div class="bullet-list">
+    <div class="bullet-item">🚗 堵车烦躁 → 4-7-8呼吸（立刻平静）</div>
+    <div class="bullet-item">📝 考试紧张 → 盒式呼吸（保持专注）</div>
+    <div class="bullet-item">😴 睡不着 → 4-7-8呼吸（引导入睡）</div>
+    <div class="bullet-item">☕ 下午崩溃 → 战式呼吸（快速提神）</div>
+  </div>
+  <div class="example-box"><div class="example-label">示例</div><div>把呼吸法当成你的随身工具箱——随时可用，零成本，无副作用。</div></div>
+</div>
+
+  <div class="slide-footer">
+    <div class="slide-number">12</div>
+    <div class="slide-tag">系列一 · 个人成长</div>
+  </div>
+</div>
+<div class="slide theme-dark-gold" data-slide="13">
+  <div class="deco deco-circle deco-circle-1"></div>
+  <div class="deco deco-circle deco-circle-2"></div>
+  <div class="deco deco-dots"></div>
+<div class="slide-inner">
+  <div class="main-title">一句话回顾</div>
+  <div class="chain-list">
+    <div class="chain-step">Step 1 → NSDR深度休息</div>
+    <div class="chain-arrow">↓</div>
+    <div class="chain-step">Step 2 → 光暴露管理</div>
+    <div class="chain-arrow">↓</div>
+    <div class="chain-step">Step 3 → 呼吸法切换</div>
+  </div>
+  <div class="cta-section"><div class="cta-text">选择1个工具从今天开始</div></div>
+</div>
+
+  <div class="slide-footer">
+    <div class="slide-number">13</div>
+    <div class="slide-tag">系列一 · 个人成长</div>
+  </div>
+</div>
+<div class="slide theme-dark-gold" data-slide="14">
+  <div class="deco deco-circle deco-circle-1"></div>
+  <div class="deco deco-circle deco-circle-2"></div>
+  <div class="deco deco-dots"></div>
+<div class="slide-inner">
+  <div class="main-title">核心洞察</div>
+  <div class="chain-list">
+    <div class="chain-step">Step 1 → NSDR深度休息</div>
+    <div class="chain-arrow">↓</div>
+    <div class="chain-step">Step 2 → 光暴露管理</div>
+    <div class="chain-arrow">↓</div>
+    <div class="chain-step">Step 3 → 呼吸法切换</div>
+  </div>
+  <div class="cta-section"><div class="cta-text">选择1个工具从今天开始</div></div>
+</div>
+
+  <div class="slide-footer">
+    <div class="slide-number">14</div>
+    <div class="slide-tag">系列一 · 个人成长</div>
+  </div>
+</div>
+<div class="slide theme-dark-gold" data-slide="15">
+  <div class="deco deco-circle deco-circle-1"></div>
+  <div class="deco deco-circle deco-circle-2"></div>
+  <div class="deco deco-dots"></div>
+<div class="slide-inner">
+  <div class="main-title">一句话回顾</div>
+  <div class="chain-list">
+    <div class="chain-step">Step 1 → NSDR深度休息</div>
+    <div class="chain-arrow">↓</div>
+    <div class="chain-step">Step 2 → 光暴露管理</div>
+    <div class="chain-arrow">↓</div>
+    <div class="chain-step">Step 3 → 呼吸法切换</div>
+  </div>
+  <div class="cta-section"><div class="cta-text">收藏这篇，下次疲惫时翻看</div></div>
+</div>
+
+  <div class="slide-footer">
+    <div class="slide-number">15</div>
+    <div class="slide-tag">系列一 · 个人成长</div>
+  </div>
+</div>
+</body>
+</html>

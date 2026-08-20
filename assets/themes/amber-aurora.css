@@ -1,0 +1,27 @@
+/* theme: amber-aurora — 扁豆紫蜜陀僧 · 国风治愈 */
+/* 暖紫橙渐变的黄昏国风治愈 */
+/* 自然 · 有机 */
+:root{
+  --bg:#F4D9B0;
+  --bg-soft:#FBF3E8;
+  --surface:#F4D9B0;
+  --surface-2:#888888;
+  --text-1:#222222;
+  --text-2:#222222;
+  --text-3:#888888;
+  --accent:#9E7059;
+  --accent-2:#EC954E;
+  --accent-3:#EC954E;
+  --good:#9E7059;
+  --warn:#EC954E;
+  --bad:#9E7059;
+  --grad:linear-gradient(135deg,#9E7059,#EC954E 55%,#EC954E);
+  --grad-soft:linear-gradient(135deg,#FBF3E8,#F4D9B0);
+  --shadow:0 4px 12px rgba(0,0,0,.1);
+  --shadow-lg:0 12px 30px rgba(0,0,0,.15);
+  --border:rgba(0,0,0,.1);
+  --border-strong:rgba(0,0,0,.22);
+  --radius:12px;--radius-sm:8px;--radius-lg:20px;
+  --font-sans:'Noto Serif SC','Songti SC','STSong',serif;
+  --font-display:'Noto Serif SC','STKaiti','Songti SC',serif;
+}

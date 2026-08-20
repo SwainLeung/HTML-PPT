@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<style>
+:root {
+  --bg: #0d0d14;
+  --surface: #12151a;
+  --ink: #f0efe8;
+  --muted: #8a8a96;
+  --accent: #e8c547;
+  --radius: 12px;
+  --safe-top: 80px;
+  --safe-bottom: 80px;
+  --safe-left: 60px;
+  --safe-right: 60px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40px 20px;
+  gap: 60px;
+}
+
+.slide {
+  width: 540px;
+  height: 960px;
+  background: var(--surface);
+  border-radius: var(--radius);
+  position: relative;
+  overflow: hidden;
+  flex-shrink: 0;
+  border: 1px solid #222;
+}
+
+.slide-inner {
+  padding: calc(var(--safe-top) + 40px) var(--safe-left) 0 var(--safe-left);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.series-tag {
+  font-size: 12px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 20px;
+}
+
+.step-badge {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  width: fit-content;
+  margin-bottom: 20px;
+  background: rgba(232,197,71,0.15);
+  color: var(--accent);
+  border: 1px solid rgba(232,197,71,0.3);
+}
+
+.main-title {
+  font-size: 42px;
+  font-weight: 800;
+  line-height: 1.25;
+  margin-bottom: 16px;
+}
+
+.main-title .highlight {
+  color: #e8c547;
+}
+
+.subtitle {
+  font-size: 20px;
+  color: var(--muted);
+  line-height: 1.5;
+  margin-bottom: 40px;
+}
+
+.insight-text {
+  font-size: 18px;
+  color: var(--muted);
+  line-height: 1.6;
+  margin-bottom: 30px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+
+.frames-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: auto;
+  margin-bottom: 40px;
+}
+
+.frame-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 15px;
+  color: var(--muted);
+}
+
+.frame-num {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.bullet-list {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin-bottom: 30px;
+}
+
+.bullet-item {
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--ink);
+}
+
+.example-box {
+  margin-top: auto;
+  padding: 18px;
+  background: rgba(255,255,255,0.03);
+  border-radius: 12px;
+  border-left: 3px solid #e8c547;
+}
+
+.example-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+.hook-quote {
+  font-size: 16px;
+  font-style: italic;
+  color: #e8c547;
+  padding: 16px;
+  border-left: 3px solid #e8c547;
+  background: rgba(232,197,71,0.08);
+  border-radius: 0 8px 8px 0;
+  line-height: 1.5;
+  margin-top: auto;
+  margin-bottom: 40px;
+}
+
+.chain-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin-bottom: 30px;
+}
+
+.chain-step {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 8px 0;
+}
+
+.chain-arrow {
+  text-align: center;
+  color: var(--muted);
+  font-size: 20px;
+  padding: 4px 0;
+}
+
+.cta-section {
+  margin-top: auto;
+  text-align: center;
+  padding: 24px;
+  border-top: 1px solid rgba(255,255,255,0.06);
+}
+
+.cta-text {
+  font-size: 16px;
+  color: var(--accent);
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.slide-footer {
+  position: absolute;
+  bottom: var(--safe-bottom);
+  left: var(--safe-left);
+  right: var(--safe-right);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.slide-number {
+  font-size: 48px;
+  font-weight: 800;
+  opacity: 0.15;
+  line-height: 1;
+}
+
+.slide-tag {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--muted);
+}
+
+.deco { pointer-events: none; }
+
+.deco-circle {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.04);
+}
+
+.deco-circle-1 {
+  width: 300px; height: 300px;
+  top: -100px; right: -100px;
+}
+
+.deco-circle-2 {
+  width: 200px; height: 200px;
+  bottom: 100px; left: -80px;
+}
+
+.deco-dots {
+  position: absolute;
+  bottom: 120px; right: var(--safe-left);
+  display: grid;
+  grid-template-columns: repeat(5, 8px);
+  gap: 8px;
+  opacity: 0.15;
+}
+
+.deco-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--ink);
+}
+
+.highlight { color: #e8c547; }
+
+</style>
+</head>
+<body>
+<div class="slide theme-dark-gold" data-slide="1">
+  <div class="deco deco-circle deco-circle-1"></div>
+  <div class="deco deco-circle deco-circle-2"></div>
+  <div class="deco deco-dots"></div>
+<div class="slide-inner">
+  <div class="series-tag">健康系列 #01</div>
+  <div class="main-title">3个科学方法&lt;br&gt;深度睡眠&lt;br&gt;&lt;span class="highlight"&gt;8小时如2小时&lt;/span&gt;</div>
+  <div class="subtitle">不是睡得更多，是睡得更深。用神经科学的方法优化你的睡眠。</div>
+  <div class="frames-list">
+    <div class="frame-item"><span class="frame-num">1</span><span>1. 温度控制 — 降低核心体温</span></div>
+    <div class="frame-item"><span class="frame-num">2</span><span>2. 光管理 — 控制昼夜节律</span></div>
+    <div class="frame-item"><span class="frame-num">3</span><span>3. 睡前仪式 — 切换副交感神经</span></div>
+  </div>
+  <div class="hook-quote">"睡眠是你每天最重要的投资"</div>
+</div>
+
+  <div class="slide-footer">
+    <div class="slide-number">1</div>
+    <div class="slide-tag">系列一 · 个人成长</div>
+  </div>
+</div>
+<div class="slide theme-dark-gold" data-slide="2">
+  <div class="deco deco-circle deco-circle-1"></div>
+  <div class="deco deco-circle deco-circle-2"></div>
+  <div class="deco deco-dots"></div>
+<div class="slide-inner">
+  <div class="series-tag">健康系列 #01</div>
+  <div class="main-title">3个科学方法&lt;br&gt;&lt;span class="highlight"&gt;深度睡眠&lt;/span&gt;</div>
+  <div class="subtitle">Huberman Lab的睡眠优化方案：温度、光线、节律。</div>
+  <div class="frames-list">
+    <div class="frame-item"><span class="frame-num">1</span><span>1. 温度控制：卧室18-19°C，睡前热水澡</span></div>
+    <div class="frame-item"><span class="frame-num">2</span><span>2. 光管理：早晨阳光 + 夜晚避蓝光</span></div>
+    <div class="frame-item"><span class="frame-num">3</span><span>3. 睡前仪式：呼吸+冥想+固定作息</span></div>
+  </div>
+  <div class="hook-quote">"好睡眠 = 好情绪 + 好记忆 + 好身体"</div>
+</div>
+
+  <div class="slide-footer">
+    <div class="slide-number">2</div>
+    <div class="slide-tag">系列一 · 个人成长</div>
+  </div>
+</div>
+<div class="slide theme-dark-gold" data-slide="3">
+  <div class="deco deco-circle deco-circle-1"></div>
+  <div class="deco deco-circle deco-circle-2"></div>
+  <div class="deco deco-dots"></div>
+<div class="slide-inner">
+  <div class="series-tag">健康系列 #01</div>
+  <div class="main-title">真相：&lt;br&gt;&lt;span class="highlight"&gt;你不是失眠&lt;/span&gt;</div>
+  <div class="subtitle">你是生物钟紊乱。90%的睡眠问题可以通过调整生活习惯解决。</div>
+  <div class="bullet-list">
+    <div class="bullet-item">深度睡眠占20-25%，是大脑清理毒素的关键时间</div>
+    <div class="bullet-item">睡前看手机 = 抑制褪黑素 = 入睡困难</div>
+    <div class="bullet-item">固定起床时间比固定睡觉时间更重要</div>
+  </div>
+  <div class="hook-quote">"先起床，再睡觉"</div>
+</div>
+
+  <div class="slide-footer">
+    <div class="slide-number">3</div>
+    <div class="slide-tag">系列一 · 个人成长</div>
+  </div>
+</div>
+<div class="slide theme-dark-gold" data-slide="4">
+  <div class="deco deco-circle deco-circle-1"></div>
+  <div class="deco deco-circle deco-circle-2"></div>
+  <div class="deco deco-dots"></div>
+<div class="slide-inner">
+  <div class="step-badge">STEP 1 / 3</div>
+  <div class="main-title">温度控制&lt;br&gt;&lt;span class="highlight"&gt;降低核心体温&lt;/span&gt;</div>
+  <div class="insight-text">人体需要降低核心体温1-2°C才能进入深度睡眠。通过环境温度和身体温度管理，可以显著提升睡眠质量。</div>
+  <div class="bullet-list">
+    <div class="bullet-item">🌡️ 卧室温度：18-19°C（最理想）</div>
+    <div class="bullet-item">🚿 睡前90分钟洗热水澡：血管扩张散热</div>
+    <div class="bullet-item">👕 轻薄透气床品：避免过热</div>
+  </div>
+  <div class="example-box"><div class="example-label">示例</div><div>洗完热水澡后体温自然下降 = 困意来袭。这是自然的睡眠信号。</div></div>
+</div>
+
+  <div class="slide-footer">
+    <div class="slide-number">4</div>
+    <div class="slide-tag">系列一 · 个人成长</div>
+  </div>
+</div>
+<div class="slide theme-dark-gold" data-slide="5">
+  <div class="deco deco-circle deco-circle-1"></div>
+  <div class="deco deco-circle deco-circle-2"></div>
+  <div class="deco deco-dots"></div>
+<div class="slide-inner">
+  <div class="step-badge">STEP 1 / 3</div>
+  <div class="main-title">温度控制&lt;br&gt;&lt;span class="highlight"&gt;实操清单&lt;/span&gt;</div>
+  <div class="insight-text">今晚就开始执行。</div>
+  <div class="bullet-list">
+    <div class="bullet-item">✅ 空调调到18-19°C</div>
+    <div class="bullet-item">✅ 睡前90分钟洗热水澡/泡脚</div>
+    <div class="bullet-item">✅ 换薄被子，穿透气睡衣</div>
+    <div class="bullet-item">❌ 睡前2小时不剧烈运动</div>
+    <div class="bullet-item">❌ 睡前不喝酒（破坏深度睡眠）</div>
+  </div>
+  <div class="example-box"><div class="example-label">示例</div><div>连续执行7天，入睡时间缩短50%，深度睡眠增加30%。</div></div>
+</div>
+
+  <div class="slide-footer">
+    <div class="slide-number">5</div>
+    <div class="slide-tag">系列一 · 个人成长</div>
+  </div>
+</div>
+<div class="slide theme-dark-gold" data-slide="6">
+  <div class="deco deco-circle deco-circle-1"></div>
+  <div class="deco deco-circle deco-circle-2"></div>
+  <div class="deco deco-dots"></div>
+<div class="slide-inner">
+  <div class="step-badge">STEP 1 / 3</div>
+  <div class="main-title">温度控制&lt;br&gt;&lt;span class="highlight"&gt;季节调整&lt;/span&gt;</div>
+  <div class="insight-text">不同季节的温度策略：</div>
+  <div class="bullet-list">
+    <div class="bullet-item">☀️ 夏季：空调+风扇组合，保持空气流通</div>
+    <div class="bullet-item">❄️ 冬季：保暖但不闷热，脚部特别保暖</div>
+    <div class="bullet-item">🍂 春秋：根据体感灵活调整</div>
+    <div class="bullet-item">🔄 全年通用：睡前90分钟热水澡</div>
+  </div>
+  <div class="example-box"><div class="example-label">示例</div><div>冬天穿厚袜子睡觉——脚部保暖反而促进全身散热。</div></div>
+</div>
+
+  <div class="slide-footer">
+    <div class="slide-number">6</div>
+    <div class="slide-tag">系列一 · 个人成长</div>
+  </div>
+</div>
+<div class="slide theme-dark-gold" data-slide="7">
+  <div class="deco deco-circle deco-circle-1"></div>
+  <div class="deco deco-circle deco-circle-2"></div>
+  <div class="deco deco-dots"></div>
+<div class="slide-inner">
+  <div class="step-badge">STEP 2 / 3</div>
+  <div class="main-title">光管理&lt;br&gt;&lt;span class="highlight"&gt;控制昼夜节律&lt;/span&gt;</div>
+  <div class="insight-text">光线是调节生物钟最强的信号。早晨接触自然光设定清醒时间，夜晚避开蓝光设定睡眠时间。</div>
+  <div class="bullet-list">
+    <div class="bullet-item">🌅 早晨：起床后10分钟内接触户外光10-30分钟</div>
+    <div class="bullet-item">🌇 傍晚：日落后减少强光暴露</div>
+    <div class="bullet-item">🌙 夜晚：睡前2小时使用暖色灯光，禁用屏幕</div>
+  </div>
+  <div class="example-box"><div class="example-label">示例</div><div>早上拉开窗帘晒太阳 = 生物钟重置 = 晚上自然困倦。</div></div>
+</div>
+
+  <div class="slide-footer">
+    <div class="slide-number">7</div>
+    <div class="slide-tag">系列一 · 个人成长</div>
+  </div>
+</div>
+<div class="slide theme-dark-gold" data-slide="8">
+  <div class="deco deco-circle deco-circle-1"></div>
+  <div class="deco deco-circle deco-circle-2"></div>
+  <div class="deco deco-dots"></div>
+<div class="slide-inner">
+  <div class="step-badge">STEP 2 / 3</div>
+  <div class="main-title">光管理&lt;br&gt;&lt;span class="highlight"&gt;夜间光照计划&lt;/span&gt;</div>
+  <div class="insight-text">从傍晚开始管理你的光照环境。</div>
+  <div class="bullet-list">
+    <div class="bullet-item">🌆 18:00 调暗室内灯光</div>
+    <div class="bullet-item">📱 20:00 开启手机护眼模式/夜间模式</div>
+    <div class="bullet-item">💡 21:00 改用暖色台灯（&lt;2700K）</div>
+    <div class="bullet-item">📵 22:00 完全远离电子屏幕</div>
+  </div>
+  <div class="example-box"><div class="example-label">示例</div><div>坚持一周后，你会发现晚上自然感到困倦的时间提前了1-2小时。</div></div>
+</div>
+
+  <div class="slide-footer">
+    <div class="slide-number">8</div>
+    <div class="slide-tag">系列一 · 个人成长</div>
+  </div>
+</div>
+<div class="slide theme-dark-gold" data-slide="9">
+  <div class="deco deco-circle deco-circle-1"></div>
+  <div class="deco deco-circle deco-circle-2"></div>
+  <div class="deco deco-dots"></div>
+<div class="slide-inner">
+  <div class="step-badge">STEP 2 / 3</div>
+  <div class="main-title">光管理&lt;br&gt;&lt;span class="highlight"&gt;常见问题&lt;/span&gt;</div>
+  <div class="insight-text">夜间必须用电脑怎么办？</div>
+  <div class="bullet-list">
+    <div class="bullet-item">💻 使用f.lux或Night Shift降低蓝光</div>
+    <div class="bullet-item">👓 佩戴防蓝光眼镜</div>
+    <div class="bullet-item">🔆 屏幕亮度调到最低</div>
+    <div class="bullet-item">📏 屏幕距离眼睛至少50cm</div>
+  </div>
+  <div class="example-box"><div class="example-label">示例</div><div>如果必须熬夜工作，第二天早晨务必晒太阳15分钟补偿。</div></div>
+</div>
+
+  <div class="slide-footer">
+    <div class="slide-number">9</div>
+    <div class="slide-tag">系列一 · 个人成长</div>
+  </div>
+</div>
+<div class="slide theme-dark-gold" data-slide="10">
+  <div class="deco deco-circle deco-circle-1"></div>
+  <div class="deco deco-circle deco-circle-2"></div>
+  <div class="deco deco-dots"></div>
+<div class="slide-inner">
+  <div class="step-badge">STEP 3 / 3</div>
+  <div class="main-title">睡前仪式&lt;br&gt;&lt;span class="highlight"&gt;切换副交感神经&lt;/span&gt;</div>
+  <div class="insight-text">大脑需要明确的信号来知道"该睡了"。建立固定的睡前仪式，让身体形成条件反射。</div>
+  <div class="bullet-list">
+    <div class="bullet-item">🧘 放松活动：阅读/冥想/拉伸</div>
+    <div class="bullet-item">📝 写日记：清空大脑，记录想法</div>
+    <div class="bullet-item">🎵 白噪音/轻音乐：屏蔽环境噪音</div>
+    <div class="bullet-item">⏰ 固定时间：每天同一时间上床</div>
+  </div>
+  <div class="example-box"><div class="example-label">示例</div><div>22:00上床 → 21:30开始睡前仪式 → 21:00关闭电子设备。</div></div>
+</div>
+
+  <div class="slide-footer">
+    <div class="slide-number">10</div>
+    <div class="slide-tag">系列一 · 个人成长</div>
+  </div>
+</div>
+<div class="slide theme-dark-gold" data-slide="11">
+  <div class="deco deco-circle deco-circle-1"></div>
+  <div class="deco deco-circle deco-circle-2"></div>
+  <div class="deco deco-dots"></div>
+<div class="slide-inner">
+  <div class="step-badge">STEP 3 / 3</div>
+  <div class="main-title">睡前仪式&lt;br&gt;&lt;span class="highlight"&gt;完美睡前流程&lt;/span&gt;</div>
+  <div class="insight-text">一个理想的90分钟睡前流程：</div>
+  <div class="bullet-list">
+    <div class="bullet-item">21:00 关闭所有屏幕</div>
+    <div class="bullet-item">21:10 泡脚/洗澡（降温身体）</div>
+    <div class="bullet-item">21:30 阅读纸质书/写感恩日记</div>
+    <div class="bullet-item">21:50 4-7-8呼吸法5分钟</div>
+    <div class="bullet-item">22:00 关灯睡觉</div>
+  </div>
+  <div class="example-box"><div class="example-label">示例</div><div>连续执行14天，入睡时间缩短到10分钟内，夜醒次数减少。</div></div>
+</div>
+
+  <div class="slide-footer">
+    <div class="slide-number">11</div>
+    <div class="slide-tag">系列一 · 个人成长</div>
+  </div>
+</div>
+<div class="slide theme-dark-gold" data-slide="12">
+  <div class="deco deco-circle deco-circle-1"></div>
+  <div class="deco deco-circle deco-circle-2"></div>
+  <div class="deco deco-dots"></div>
+<div class="slide-inner">
+  <div class="step-badge">STEP 3 / 3</div>
+  <div class="main-title">睡前仪式&lt;br&gt;&lt;span class="highlight"&gt;失眠应对&lt;/span&gt;</div>
+  <div class="insight-text">如果躺下20分钟还睡不着：</div>
+  <div class="bullet-list">
+    <div class="bullet-item">🛏️ 离开床：去另一个房间做安静的事</div>
+    <div class="bullet-item">📖 读纸质书（不要看屏幕）</div>
+    <div class="bullet-item">🧘 做深呼吸练习</div>
+    <div class="bullet-item">🕐 感到困倦再回床</div>
+    <div class="bullet-item">🔄 重复直到睡着</div>
+  </div>
+  <div class="example-box"><div class="example-label">示例</div><div>床只用于睡觉——建立床=睡眠的条件反射。不要在床上刷手机/工作或焦虑。</div></div>
+</div>
+
+  <div class="slide-footer">
+    <div class="slide-number">12</div>
+    <div class="slide-tag">系列一 · 个人成长</div>
+  </div>
+</div>
+<div class="slide theme-dark-gold" data-slide="13">
+  <div class="deco deco-circle deco-circle-1"></div>
+  <div class="deco deco-circle deco-circle-2"></div>
+  <div class="deco deco-dots"></div>
+<div class="slide-inner">
+  <div class="main-title">一句话回顾</div>
+  <div class="chain-list">
+    <div class="chain-step">Step 1 → 温度控制</div>
+    <div class="chain-arrow">↓</div>
+    <div class="chain-step">Step 2 → 光管理</div>
+    <div class="chain-arrow">↓</div>
+    <div class="chain-step">Step 3 → 睡前仪式</div>
+  </div>
+  <div class="cta-section"><div class="cta-text">选择1个方法今晚开始</div></div>
+</div>
+
+  <div class="slide-footer">
+    <div class="slide-number">13</div>
+    <div class="slide-tag">系列一 · 个人成长</div>
+  </div>
+</div>
+<div class="slide theme-dark-gold" data-slide="14">
+  <div class="deco deco-circle deco-circle-1"></div>
+  <div class="deco deco-circle deco-circle-2"></div>
+  <div class="deco deco-dots"></div>
+<div class="slide-inner">
+  <div class="main-title">核心洞察</div>
+  <div class="chain-list">
+    <div class="chain-step">Step 1 → 温度控制</div>
+    <div class="chain-arrow">↓</div>
+    <div class="chain-step">Step 2 → 光管理</div>
+    <div class="chain-arrow">↓</div>
+    <div class="chain-step">Step 3 → 睡前仪式</div>
+  </div>
+  <div class="cta-section"><div class="cta-text">选择1个方法今晚开始</div></div>
+</div>
+
+  <div class="slide-footer">
+    <div class="slide-number">14</div>
+    <div class="slide-tag">系列一 · 个人成长</div>
+  </div>
+</div>
+<div class="slide theme-dark-gold" data-slide="15">
+  <div class="deco deco-circle deco-circle-1"></div>
+  <div class="deco deco-circle deco-circle-2"></div>
+  <div class="deco deco-dots"></div>
+<div class="slide-inner">
+  <div class="main-title">一句话回顾</div>
+  <div class="chain-list">
+    <div class="chain-step">Step 1 → 温度控制</div>
+    <div class="chain-arrow">↓</div>
+    <div class="chain-step">Step 2 → 光管理</div>
+    <div class="chain-arrow">↓</div>
+    <div class="chain-step">Step 3 → 睡前仪式</div>
+  </div>
+  <div class="cta-section"><div class="cta-text">收藏这篇，下次失眠时翻看</div></div>
+</div>
+
+  <div class="slide-footer">
+    <div class="slide-number">15</div>
+    <div class="slide-tag">系列一 · 个人成长</div>
+  </div>
+</div>
+</body>
+</html>

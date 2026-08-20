@@ -1,0 +1,27 @@
+/* theme: cobalt-sunshine — 明黄钴蓝 · 活力专业 */
+/* 明黄与钴蓝的高饱和互补色撞色 */
+/* 大胆 · 宣言 */
+:root{
+  --bg:#FFFFFF;
+  --bg-soft:#ffffff;
+  --surface:#FFFFFF;
+  --surface-2:#F0F0F0;
+  --text-1:#0B2299;
+  --text-2:#000000;
+  --text-3:#888888;
+  --accent:#FFE470;
+  --accent-2:#FFE470;
+  --accent-3:#FFE470;
+  --good:#FFE470;
+  --warn:#FFE470;
+  --bad:#FFE470;
+  --grad:linear-gradient(135deg,#FFE470,#FFE470 55%,#FFE470);
+  --grad-soft:linear-gradient(135deg,#ffffff,#FFFFFF);
+  --shadow:0 4px 12px rgba(0,0,0,.1);
+  --shadow-lg:0 12px 30px rgba(0,0,0,.15);
+  --border:rgba(0,0,0,.1);
+  --border-strong:rgba(0,0,0,.22);
+  --radius:12px;--radius-sm:8px;--radius-lg:20px;
+  --font-sans:'Inter','Noto Sans SC',sans-serif;
+  --font-display:'ZCOOL XiaoWei','Ma Shan Zheng','Noto Sans SC',cursive;
+}

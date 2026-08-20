@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<style>
+:root {
+  --bg: #fdf8f0;
+  --surface: #ffffff;
+  --ink: #2c2420;
+  --muted: #6b5e55;
+  --accent: #8b5e3c;
+  --radius: 12px;
+  --safe-top: 80px;
+  --safe-bottom: 80px;
+  --safe-left: 60px;
+  --safe-right: 60px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40px 20px;
+  gap: 60px;
+}
+
+.slide {
+  width: 540px;
+  height: 960px;
+  background: var(--surface);
+  border-radius: var(--radius);
+  position: relative;
+  overflow: hidden;
+  flex-shrink: 0;
+  border: 1px solid #222;
+}
+
+.slide-inner {
+  padding: calc(var(--safe-top) + 40px) var(--safe-left) 0 var(--safe-left);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.series-tag {
+  font-size: 12px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 20px;
+}
+
+.step-badge {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  width: fit-content;
+  margin-bottom: 20px;
+  background: rgba(139,94,60,0.12);
+  color: var(--accent);
+  border: 1px solid rgba(139,94,60,0.3);
+}
+
+.main-title {
+  font-size: 42px;
+  font-weight: 800;
+  line-height: 1.25;
+  margin-bottom: 16px;
+}
+
+.main-title .highlight {
+  color: #8b5e3c;
+}
+
+.subtitle {
+  font-size: 20px;
+  color: var(--muted);
+  line-height: 1.5;
+  margin-bottom: 40px;
+}
+
+.insight-text {
+  font-size: 18px;
+  color: var(--muted);
+  line-height: 1.6;
+  margin-bottom: 30px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+
+.frames-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: auto;
+  margin-bottom: 40px;
+}
+
+.frame-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 15px;
+  color: var(--muted);
+}
+
+.frame-num {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgba(139,94,60,0.10);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.bullet-list {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin-bottom: 30px;
+}
+
+.bullet-item {
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--ink);
+}
+
+.example-box {
+  margin-top: auto;
+  padding: 18px;
+  background: rgba(139,94,60,0.04);
+  border-radius: 12px;
+  border-left: 3px solid #8b5e3c;
+}
+
+.example-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+.hook-quote {
+  font-size: 16px;
+  font-style: italic;
+  color: #8b5e3c;
+  padding: 16px;
+  border-left: 3px solid #8b5e3c;
+  background: rgba(139,94,60,0.06);
+  border-radius: 0 8px 8px 0;
+  line-height: 1.5;
+  margin-top: auto;
+  margin-bottom: 40px;
+}
+
+.chain-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin-bottom: 30px;
+}
+
+.chain-step {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 8px 0;
+}
+
+.chain-arrow {
+  text-align: center;
+  color: var(--muted);
+  font-size: 20px;
+  padding: 4px 0;
+}
+
+.cta-section {
+  margin-top: auto;
+  text-align: center;
+  padding: 24px;
+  border-top: 1px solid rgba(44,36,32,0.08);
+}
+
+.cta-text {
+  font-size: 16px;
+  color: var(--accent);
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.slide-footer {
+  position: absolute;
+  bottom: var(--safe-bottom);
+  left: var(--safe-left);
+  right: var(--safe-right);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.slide-number {
+  font-size: 48px;
+  font-weight: 800;
+  opacity: 0.15;
+  line-height: 1;
+}
+
+.slide-tag {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--muted);
+}
+
+.deco { pointer-events: none; }
+
+.deco-circle {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid rgba(44,36,32,0.06);
+}
+
+.deco-circle-1 {
+  width: 300px; height: 300px;
+  top: -100px; right: -100px;
+}
+
+.deco-circle-2 {
+  width: 200px; height: 200px;
+  bottom: 100px; left: -80px;
+}
+
+.deco-dots {
+  position: absolute;
+  bottom: 120px; right: var(--safe-left);
+  display: grid;
+  grid-template-columns: repeat(5, 8px);
+  gap: 8px;
+  opacity: 0.15;
+}
+
+.deco-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--ink);
+}
+
+.highlight { color: #8b5e3c; }
+
+</style>
+</head>
+<body>
+<div class="slide theme-dark-gold" data-slide="1">
+  <div class="deco deco-circle deco-circle-1"></div>
+  <div class="deco deco-circle deco-circle-2"></div>
+  <div class="deco deco-dots"></div>
+<div class="slide-inner">
+  <div class="series-tag">生活美学系列 #02</div>
+  <div class="main-title">3个数字极简&lt;br&gt;技巧&lt;br&gt;&lt;span class="highlight"&gt;找回注意力&lt;/span&gt;</div>
+  <div class="subtitle">不是不用手机，是重新掌控它。让科技为你服务，而不是控制你。</div>
+  <div class="frames-list">
+    <div class="frame-item"><span class="frame-num">1</span><span>1. 通知断舍离 — 关闭90%的通知</span></div>
+    <div class="frame-item"><span class="frame-num">2</span><span>2. 屏幕时间管理 — 设定每日限额</span></div>
+    <div class="frame-item"><span class="frame-num">3</span><span>3. 数字排毒 — 每周半天完全离线</span></div>
+  </div>
+  <div class="hook-quote">"你的注意力是你最宝贵的资产"</div>
+</div>
+
+  <div class="slide-footer">
+    <div class="slide-number">1</div>
+    <div class="slide-tag">系列一 · 个人成长</div>
+  </div>
+</div>
+<div class="slide theme-dark-gold" data-slide="2">
+  <div class="deco deco-circle deco-circle-1"></div>
+  <div class="deco deco-circle deco-circle-2"></div>
+  <div class="deco deco-dots"></div>
+<div class="slide-inner">
+  <div class="series-tag">生活美学系列 #02</div>
+  <div class="main-title">3个数字极简&lt;br&gt;&lt;span class="highlight"&gt;技巧&lt;/span&gt;</div>
+  <div class="subtitle">Cal Newport的数字极简主义：有意识地选择如何使用科技。</div>
+  <div class="frames-list">
+    <div class="frame-item"><span class="frame-num">1</span><span>1. 通知断舍离：只保留真正重要的通知</span></div>
+    <div class="frame-item"><span class="frame-num">2</span><span>2. 屏幕时间管理：用数据驱动改变</span></div>
+    <div class="frame-item"><span class="frame-num">3</span><span>3. 数字排毒：定期断开连接</span></div>
+  </div>
+  <div class="hook-quote">"少即是多"</div>
+</div>
+
+  <div class="slide-footer">
+    <div class="slide-number">2</div>
+    <div class="slide-tag">系列一 · 个人成长</div>
+  </div>
+</div>
+<div class="slide theme-dark-gold" data-slide="3">
+  <div class="deco deco-circle deco-circle-1"></div>
+  <div class="deco deco-circle deco-circle-2"></div>
+  <div class="deco deco-dots"></div>
+<div class="slide-inner">
+  <div class="series-tag">生活美学系列 #02</div>
+  <div class="main-title">真相：&lt;br&gt;&lt;span class="highlight"&gt;手机在偷走你的人生&lt;/span&gt;</div>
+  <div class="subtitle">平均每人每天看手机96次，花费3.5小时。一年 = 42天。</div>
+  <div class="bullet-list">
+    <div class="bullet-item">社交媒体设计就是为了让你上瘾</div>
+    <div class="bullet-item">注意力碎片化导致深度思考能力下降</div>
+    <div class="bullet-item">数字极简不是放弃科技，是有选择地使用</div>
+  </div>
+  <div class="hook-quote">"重新拿回你的注意力"</div>
+</div>
+
+  <div class="slide-footer">
+    <div class="slide-number">3</div>
+    <div class="slide-tag">系列一 · 个人成长</div>
+  </div>
+</div>
+<div class="slide theme-dark-gold" data-slide="4">
+  <div class="deco deco-circle deco-circle-1"></div>
+  <div class="deco deco-circle deco-circle-2"></div>
+  <div class="deco deco-dots"></div>
+<div class="slide-inner">
+  <div class="step-badge">STEP 1 / 3</div>
+  <div class="main-title">通知断舍离&lt;br&gt;&lt;span class="highlight"&gt;关闭90%的通知&lt;/span&gt;</div>
+  <div class="insight-text">每次通知都会打断你的专注力，恢复需要平均23分钟。关闭非必要的通知，是数字极简的第一步。</div>
+  <div class="bullet-list">
+    <div class="bullet-item">📵 关闭所有社交媒体的推送通知</div>
+    <div class="bullet-item">📧 只保留电话和短信通知</div>
+    <div class="bullet-item">✅ 手动检查邮件，而非被动接收</div>
+  </div>
+  <div class="example-box"><div class="example-label">示例</div><div>设置固定时间查看邮件（早晚各一次），而不是被邮件通知牵着走。</div></div>
+</div>
+
+  <div class="slide-footer">
+    <div class="slide-number">4</div>
+    <div class="slide-tag">系列一 · 个人成长</div>
+  </div>
+</div>
+<div class="slide theme-dark-gold" data-slide="5">
+  <div class="deco deco-circle deco-circle-1"></div>
+  <div class="deco deco-circle deco-circle-2"></div>
+  <div class="deco deco-dots"></div>
+<div class="slide-inner">
+  <div class="step-badge">STEP 1 / 3</div>
+  <div class="main-title">通知断舍离&lt;br&gt;&lt;span class="highlight"&gt;通知分级系统&lt;/span&gt;</div>
+  <div class="insight-text">不是所有通知都要关——建立分级。</div>
+  <div class="bullet-list">
+    <div class="bullet-item">🔴 必须保留：电话、短信、家人消息</div>
+    <div class="bullet-item">🟡 可以延迟：工作邮件（固定时间查看）</div>
+    <div class="bullet-item">⚫ 全部关闭：社交媒体、新闻、购物APP</div>
+  </div>
+  <div class="example-box"><div class="example-label">示例</div><div>关闭所有APP通知后，第一周会焦虑，第二周会发现效率翻倍。</div></div>
+</div>
+
+  <div class="slide-footer">
+    <div class="slide-number">5</div>
+    <div class="slide-tag">系列一 · 个人成长</div>
+  </div>
+</div>
+<div class="slide theme-dark-gold" data-slide="6">
+  <div class="deco deco-circle deco-circle-1"></div>
+  <div class="deco deco-circle deco-circle-2"></div>
+  <div class="deco deco-dots"></div>
+<div class="slide-inner">
+  <div class="step-badge">STEP 1 / 3</div>
+  <div class="main-title">通知断舍离&lt;br&gt;&lt;span class="highlight"&gt;一周挑战&lt;/span&gt;</div>
+  <div class="insight-text">用7天完成通知清理。</div>
+  <div class="bullet-list">
+    <div class="bullet-item">Day 1：关闭所有非必要通知</div>
+    <div class="bullet-item">Day 2-3：适应没有通知的生活</div>
+    <div class="bullet-item">Day 4-5：设置固定时间检查消息</div>
+    <div class="bullet-item">Day 6-7：评估变化——你省了多少时间？</div>
+  </div>
+  <div class="example-box"><div class="example-label">示例</div><div>一周后，你可能每天多出1-2小时的可用时间。</div></div>
+</div>
+
+  <div class="slide-footer">
+    <div class="slide-number">6</div>
+    <div class="slide-tag">系列一 · 个人成长</div>
+  </div>
+</div>
+<div class="slide theme-dark-gold" data-slide="7">
+  <div class="deco deco-circle deco-circle-1"></div>
+  <div class="deco deco-circle deco-circle-2"></div>
+  <div class="deco deco-dots"></div>
+<div class="slide-inner">
+  <div class="step-badge">STEP 2 / 3</div>
+  <div class="main-title">屏幕时间管理&lt;br&gt;&lt;span class="highlight"&gt;用数据驱动改变&lt;/span&gt;</div>
+  <div class="insight-text">你无法管理你不知道的东西。先追踪你的屏幕时间，找到时间黑洞，然后有针对性地减少。</div>
+  <div class="bullet-list">
+    <div class="bullet-item">📊 查看手机"屏幕使用时间"报告</div>
+    <div class="bullet-item">🎯 设定每日限额：社交媒体30分钟</div>
+    <div class="bullet-item">📉 每周对比数据，追踪进步</div>
+  </div>
+  <div class="example-box"><div class="example-label">示例</div><div>发现抖音日均使用2小时？设定限额1小时，一周后降到30分钟。</div></div>
+</div>
+
+  <div class="slide-footer">
+    <div class="slide-number">7</div>
+    <div class="slide-tag">系列一 · 个人成长</div>
+  </div>
+</div>
+<div class="slide theme-dark-gold" data-slide="8">
+  <div class="deco deco-circle deco-circle-1"></div>
+  <div class="deco deco-circle deco-circle-2"></div>
+  <div class="deco deco-dots"></div>
+<div class="slide-inner">
+  <div class="step-badge">STEP 2 / 3</div>
+  <div class="main-title">屏幕时间管理&lt;br&gt;&lt;span class="highlight"&gt;替代方案&lt;/span&gt;</div>
+  <div class="insight-text">减少屏幕时间的关键是找到替代品。</div>
+  <div class="bullet-list">
+    <div class="bullet-item">📖 刷手机 → 读纸质书</div>
+    <div class="bullet-item">🎮 玩游戏 → 运动/户外活动</div>
+    <div class="bullet-item">📺 看视频 → 和朋友聊天</div>
+    <div class="bullet-item">🛒 购物APP → 实体店体验</div>
+  </div>
+  <div class="example-box"><div class="example-label">示例</div><div>把手机放在另一个房间，拿起一本书——你会发现无聊感消失了。</div></div>
+</div>
+
+  <div class="slide-footer">
+    <div class="slide-number">8</div>
+    <div class="slide-tag">系列一 · 个人成长</div>
+  </div>
+</div>
+<div class="slide theme-dark-gold" data-slide="9">
+  <div class="deco deco-circle deco-circle-1"></div>
+  <div class="deco deco-circle deco-circle-2"></div>
+  <div class="deco deco-dots"></div>
+<div class="slide-inner">
+  <div class="step-badge">STEP 2 / 3</div>
+  <div class="main-title">屏幕时间管理&lt;br&gt;&lt;span class="highlight"&gt;实用工具&lt;/span&gt;</div>
+  <div class="insight-text">用这些工具帮助你管理屏幕时间。</div>
+  <div class="bullet-list">
+    <div class="bullet-item">📱 iOS Screen Time / Android Digital Wellbeing</div>
+    <div class="bullet-item">🕐 Forest APP：种树专注法</div>
+    <div class="bullet-item">⏰ Pomodoro Timer：番茄钟</div>
+    <div class="bullet-item">🚫 Freedom/Cold Turkey：网站屏蔽</div>
+  </div>
+  <div class="example-box"><div class="example-label">示例</div><div>使用Forest APP，每天专注4小时 = 种了4棵树 = 省下4小时高质量时间。</div></div>
+</div>
+
+  <div class="slide-footer">
+    <div class="slide-number">9</div>
+    <div class="slide-tag">系列一 · 个人成长</div>
+  </div>
+</div>
+<div class="slide theme-dark-gold" data-slide="10">
+  <div class="deco deco-circle deco-circle-1"></div>
+  <div class="deco deco-circle deco-circle-2"></div>
+  <div class="deco deco-dots"></div>
+<div class="slide-inner">
+  <div class="step-badge">STEP 3 / 3</div>
+  <div class="main-title">数字排毒&lt;br&gt;&lt;span class="highlight"&gt;每周半天完全离线&lt;/span&gt;</div>
+  <div class="insight-text">定期断开连接，让大脑重置。研究表明，即使短期的数字排毒也能显著降低压力水平，提升创造力和幸福感。</div>
+  <div class="bullet-list">
+    <div class="bullet-item">🌿 选择半天或一天完全离线</div>
+    <div class="bullet-item">📵 关闭所有电子设备</div>
+    <div class="bullet-item">🏃 做线下活动：散步、阅读、运动</div>
+  </div>
+  <div class="example-box"><div class="example-label">示例</div><div>每周六上午不碰手机，去公园散步+读书，一周后精神状态完全不同。</div></div>
+</div>
+
+  <div class="slide-footer">
+    <div class="slide-number">10</div>
+    <div class="slide-tag">系列一 · 个人成长</div>
+  </div>
+</div>
+<div class="slide theme-dark-gold" data-slide="11">
+  <div class="deco deco-circle deco-circle-1"></div>
+  <div class="deco deco-circle deco-circle-2"></div>
+  <div class="deco deco-dots"></div>
+<div class="slide-inner">
+  <div class="step-badge">STEP 3 / 3</div>
+  <div class="main-title">数字排毒&lt;br&gt;&lt;span class="highlight"&gt;排毒方式&lt;/span&gt;</div>
+  <div class="insight-text">从轻度到深度，选择适合你的方式。</div>
+  <div class="bullet-list">
+    <div class="bullet-item">🌤️ 轻度：每天睡前1小时不用手机</div>
+    <div class="bullet-item">🌥️ 中度：每周半天离线</div>
+    <div class="bullet-item">☁️ 深度：每月一天完全断网</div>
+    <div class="bullet-item">🌪️ 极深：周末远离所有电子设备</div>
+  </div>
+  <div class="example-box"><div class="example-label">示例</div><div>先从轻度开始，逐步增加难度。</div></div>
+</div>
+
+  <div class="slide-footer">
+    <div class="slide-number">11</div>
+    <div class="slide-tag">系列一 · 个人成长</div>
+  </div>
+</div>
+<div class="slide theme-dark-gold" data-slide="12">
+  <div class="deco deco-circle deco-circle-1"></div>
+  <div class="deco deco-circle deco-circle-2"></div>
+  <div class="deco deco-dots"></div>
+<div class="slide-inner">
+  <div class="step-badge">STEP 3 / 3</div>
+  <div class="main-title">数字排毒&lt;br&gt;&lt;span class="highlight"&gt;排毒日计划&lt;/span&gt;</div>
+  <div class="insight-text">一个理想的数字排毒日：</div>
+  <div class="bullet-list">
+    <div class="bullet-item">🌅 早晨：自然醒，不碰手机</div>
+    <div class="bullet-item">🍳 早餐：慢慢吃，享受食物</div>
+    <div class="bullet-item">📖 上午：读书/写作/手工</div>
+    <div class="bullet-item">🚶 下午：散步/运动/社交</div>
+    <div class="bullet-item">🌙 晚上：与家人聊天，早睡</div>
+  </div>
+  <div class="example-box"><div class="example-label">示例</div><div>排毒一天后，你会惊讶地发现：没有手机的世界其实更美好。</div></div>
+</div>
+
+  <div class="slide-footer">
+    <div class="slide-number">12</div>
+    <div class="slide-tag">系列一 · 个人成长</div>
+  </div>
+</div>
+<div class="slide theme-dark-gold" data-slide="13">
+  <div class="deco deco-circle deco-circle-1"></div>
+  <div class="deco deco-circle deco-circle-2"></div>
+  <div class="deco deco-dots"></div>
+<div class="slide-inner">
+  <div class="main-title">一句话回顾</div>
+  <div class="chain-list">
+    <div class="chain-step">Step 1 → 通知断舍离</div>
+    <div class="chain-arrow">↓</div>
+    <div class="chain-step">Step 2 → 屏幕时间管理</div>
+    <div class="chain-arrow">↓</div>
+    <div class="chain-step">Step 3 → 数字排毒</div>
+  </div>
+  <div class="cta-section"><div class="cta-text">选择1个方法从今天开始</div></div>
+</div>
+
+  <div class="slide-footer">
+    <div class="slide-number">13</div>
+    <div class="slide-tag">系列一 · 个人成长</div>
+  </div>
+</div>
+<div class="slide theme-dark-gold" data-slide="14">
+  <div class="deco deco-circle deco-circle-1"></div>
+  <div class="deco deco-circle deco-circle-2"></div>
+  <div class="deco deco-dots"></div>
+<div class="slide-inner">
+  <div class="main-title">核心洞察</div>
+  <div class="chain-list">
+    <div class="chain-step">Step 1 → 通知断舍离</div>
+    <div class="chain-arrow">↓</div>
+    <div class="chain-step">Step 2 → 屏幕时间管理</div>
+    <div class="chain-arrow">↓</div>
+    <div class="chain-step">Step 3 → 数字排毒</div>
+  </div>
+  <div class="cta-section"><div class="cta-text">选择1个方法从今天开始</div></div>
+</div>
+
+  <div class="slide-footer">
+    <div class="slide-number">14</div>
+    <div class="slide-tag">系列一 · 个人成长</div>
+  </div>
+</div>
+<div class="slide theme-dark-gold" data-slide="15">
+  <div class="deco deco-circle deco-circle-1"></div>
+  <div class="deco deco-circle deco-circle-2"></div>
+  <div class="deco deco-dots"></div>
+<div class="slide-inner">
+  <div class="main-title">一句话回顾</div>
+  <div class="chain-list">
+    <div class="chain-step">Step 1 → 通知断舍离</div>
+    <div class="chain-arrow">↓</div>
+    <div class="chain-step">Step 2 → 屏幕时间管理</div>
+    <div class="chain-arrow">↓</div>
+    <div class="chain-step">Step 3 → 数字排毒</div>
+  </div>
+  <div class="cta-section"><div class="cta-text">收藏这篇，下次想刷手机时翻看</div></div>
+</div>
+
+  <div class="slide-footer">
+    <div class="slide-number">15</div>
+    <div class="slide-tag">系列一 · 个人成长</div>
+  </div>
+</div>
+</body>
+</html>

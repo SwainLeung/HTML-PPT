@@ -1,0 +1,27 @@
+/* theme: hand-drawn-autumn — 手绘秋日旅行手账 */
+/* 温暖秋日色调的手绘插画风格，充满童趣与旅行感。 */
+/* 插画手账 */
+:root{
+  --bg:#F5E6C8;
+  --bg-soft:#ffffff;
+  --surface:#F5E6C8;
+  --surface-2:#888888;
+  --text-1:#4A3728;
+  --text-2:#222222;
+  --text-3:#888888;
+  --accent:#8B5E3C;
+  --accent-2:#C04851;
+  --accent-3:#E87D3E;
+  --good:#8B5E3C;
+  --warn:#C04851;
+  --bad:#8B5E3C;
+  --grad:linear-gradient(135deg,#8B5E3C,#C04851 55%,#E87D3E);
+  --grad-soft:linear-gradient(135deg,#ffffff,#F5E6C8);
+  --shadow:0 4px 12px rgba(0,0,0,.1);
+  --shadow-lg:0 12px 30px rgba(0,0,0,.15);
+  --border:rgba(0,0,0,.1);
+  --border-strong:rgba(0,0,0,.22);
+  --radius:12px;--radius-sm:8px;--radius-lg:20px;
+  --font-sans:'Inter','Noto Sans SC',sans-serif;
+  --font-display:'ZCOOL XiaoWei','Ma Shan Zheng','Noto Sans SC',cursive;
+}

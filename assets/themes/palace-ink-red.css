@@ -1,0 +1,27 @@
+/* theme: palace-ink-red — 故宫墨红 */
+/* 厚重墨红配宣纸米灰，新中式高级感的东方力量 */
+/* 国风商务 */
+:root{
+  --bg:#ffffff;
+  --bg-soft:#ffffff;
+  --surface:#ffffff;
+  --surface-2:#363636;
+  --text-1:#8C3232;
+  --text-2:#2F2F2F;
+  --text-3:#CAD2C5;
+  --accent:#3366ff;
+  --accent-2:#3366ff;
+  --accent-3:#3366ff;
+  --good:#3366ff;
+  --warn:#3366ff;
+  --bad:#3366ff;
+  --grad:linear-gradient(135deg,#3366ff,#3366ff 55%,#3366ff);
+  --grad-soft:linear-gradient(135deg,#ffffff,#ffffff);
+  --shadow:0 4px 12px rgba(0,0,0,.1);
+  --shadow-lg:0 12px 30px rgba(0,0,0,.15);
+  --border:rgba(0,0,0,.1);
+  --border-strong:rgba(0,0,0,.22);
+  --radius:12px;--radius-sm:8px;--radius-lg:20px;
+  --font-sans:'Noto Serif SC','Songti SC','STSong',serif;
+  --font-display:'Noto Serif SC','STKaiti','Songti SC',serif;
+}

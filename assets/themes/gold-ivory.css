@@ -1,0 +1,27 @@
+/* theme: gold-ivory — 鎏金象牙 · 高级质感 */
+/* 鎏金棕与象牙白的古典奢华风 */
+/* 浅色 · 沉静 */
+:root{
+  --bg:#E8DCC8;
+  --bg-soft:#ffffff;
+  --surface:#E8DCC8;
+  --surface-2:#888888;
+  --text-1:#7A4E1D;
+  --text-2:#4A2E15;
+  --text-3:#888888;
+  --accent:#C9A876;
+  --accent-2:#C9A876;
+  --accent-3:#C9A876;
+  --good:#C9A876;
+  --warn:#C9A876;
+  --bad:#C9A876;
+  --grad:linear-gradient(135deg,#C9A876,#C9A876 55%,#C9A876);
+  --grad-soft:linear-gradient(135deg,#ffffff,#E8DCC8);
+  --shadow:0 4px 12px rgba(0,0,0,.1);
+  --shadow-lg:0 12px 30px rgba(0,0,0,.15);
+  --border:rgba(0,0,0,.1);
+  --border-strong:rgba(0,0,0,.22);
+  --radius:12px;--radius-sm:8px;--radius-lg:20px;
+  --font-sans:'Noto Serif SC','Songti SC','STSong',serif;
+  --font-display:'Noto Serif SC','STKaiti','Songti SC',serif;
+}

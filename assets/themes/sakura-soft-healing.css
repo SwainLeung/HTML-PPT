@@ -1,0 +1,27 @@
+/* theme: sakura-soft-healing — 樱花治愈 */
+/* 莫兰迪低饱和樱花慢生活 */
+/* 粉彩 · 治愈 */
+:root{
+  --bg:#FBC0CB;
+  --bg-soft:#ffffff;
+  --surface:#FBC0CB;
+  --surface-2:#F7E7DD;
+  --text-1:#3A2A22;
+  --text-2:#222222;
+  --text-3:#888888;
+  --accent:#CC6F88;
+  --accent-2:#72AB60;
+  --accent-3:#5BA0AD;
+  --good:#CC6F88;
+  --warn:#72AB60;
+  --bad:#CC6F88;
+  --grad:linear-gradient(135deg,#CC6F88,#72AB60 55%,#5BA0AD);
+  --grad-soft:linear-gradient(135deg,#ffffff,#FBC0CB);
+  --shadow:0 4px 12px rgba(0,0,0,.1);
+  --shadow-lg:0 12px 30px rgba(0,0,0,.15);
+  --border:rgba(0,0,0,.1);
+  --border-strong:rgba(0,0,0,.22);
+  --radius:12px;--radius-sm:8px;--radius-lg:20px;
+  --font-sans:'Noto Serif SC','Songti SC','STSong',serif;
+  --font-display:'Noto Serif SC','STKaiti','Songti SC',serif;
+}

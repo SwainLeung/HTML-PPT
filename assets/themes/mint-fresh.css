@@ -1,0 +1,27 @@
+/* theme: mint-fresh — 薄荷清新 · 高级绿 */
+/* 低饱和高明度的高级感绿色系 */
+/* 自然 · 有机 */
+:root{
+  --bg:#B5D7C3;
+  --bg-soft:#A3C4A9;
+  --surface:#B5D7C3;
+  --surface-2:#8FA89A;
+  --text-1:#222222;
+  --text-2:#222222;
+  --text-3:#E8F0E5;
+  --accent:#3366ff;
+  --accent-2:#3366ff;
+  --accent-3:#3366ff;
+  --good:#3366ff;
+  --warn:#3366ff;
+  --bad:#3366ff;
+  --grad:linear-gradient(135deg,#3366ff,#3366ff 55%,#3366ff);
+  --grad-soft:linear-gradient(135deg,#A3C4A9,#B5D7C3);
+  --shadow:0 4px 12px rgba(0,0,0,.1);
+  --shadow-lg:0 12px 30px rgba(0,0,0,.15);
+  --border:rgba(0,0,0,.1);
+  --border-strong:rgba(0,0,0,.22);
+  --radius:12px;--radius-sm:8px;--radius-lg:20px;
+  --font-sans:'Noto Serif SC','Songti SC','STSong',serif;
+  --font-display:'Noto Serif SC','STKaiti','Songti SC',serif;
+}

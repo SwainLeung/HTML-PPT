@@ -1,0 +1,27 @@
+/* theme: chinese-porcelain-rose — 中国传统色·凝脂杨妃 */
+/* 凝脂杨妃双主色，瓷韵典雅国风 */
+/* 浅色 · 沉静 */
+:root{
+  --bg:#F5F2E9;
+  --bg-soft:#F5BFC8;
+  --surface:#F5F2E9;
+  --surface-2:#333333;
+  --text-1:#222222;
+  --text-2:#222222;
+  --text-3:#666666;
+  --accent:#F091A0;
+  --accent-2:#B23A48;
+  --accent-3:#D4A574;
+  --good:#F091A0;
+  --warn:#B23A48;
+  --bad:#F091A0;
+  --grad:linear-gradient(135deg,#F091A0,#B23A48 55%,#D4A574);
+  --grad-soft:linear-gradient(135deg,#F5BFC8,#F5F2E9);
+  --shadow:0 4px 12px rgba(0,0,0,.1);
+  --shadow-lg:0 12px 30px rgba(0,0,0,.15);
+  --border:rgba(0,0,0,.1);
+  --border-strong:rgba(0,0,0,.22);
+  --radius:12px;--radius-sm:8px;--radius-lg:20px;
+  --font-sans:'Noto Serif SC','Songti SC','STSong',serif;
+  --font-display:'Noto Serif SC','STKaiti','Songti SC',serif;
+}

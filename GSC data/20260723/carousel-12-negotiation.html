@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<style>
+:root {
+  --bg: #0d0d14;
+  --surface: #12151a;
+  --ink: #f0efe8;
+  --muted: #8a8a96;
+  --accent: #e8c547;
+  --radius: 12px;
+  --safe-top: 80px;
+  --safe-bottom: 80px;
+  --safe-left: 60px;
+  --safe-right: 60px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40px 20px;
+  gap: 60px;
+}
+
+.slide {
+  width: 540px;
+  height: 960px;
+  background: var(--surface);
+  border-radius: var(--radius);
+  position: relative;
+  overflow: hidden;
+  flex-shrink: 0;
+  border: 1px solid #222;
+}
+
+.slide-inner {
+  padding: calc(var(--safe-top) + 40px) var(--safe-left) 0 var(--safe-left);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.series-tag {
+  font-size: 12px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 20px;
+}
+
+.step-badge {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  width: fit-content;
+  margin-bottom: 20px;
+  background: rgba(232,197,71,0.15);
+  color: var(--accent);
+  border: 1px solid rgba(232,197,71,0.3);
+}
+
+.main-title {
+  font-size: 42px;
+  font-weight: 800;
+  line-height: 1.25;
+  margin-bottom: 16px;
+}
+
+.main-title .highlight {
+  color: #e8c547;
+}
+
+.subtitle {
+  font-size: 20px;
+  color: var(--muted);
+  line-height: 1.5;
+  margin-bottom: 40px;
+}
+
+.insight-text {
+  font-size: 18px;
+  color: var(--muted);
+  line-height: 1.6;
+  margin-bottom: 30px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+
+.frames-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: auto;
+  margin-bottom: 40px;
+}
+
+.frame-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 15px;
+  color: var(--muted);
+}
+
+.frame-num {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.bullet-list {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin-bottom: 30px;
+}
+
+.bullet-item {
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--ink);
+}
+
+.example-box {
+  margin-top: auto;
+  padding: 18px;
+  background: rgba(255,255,255,0.03);
+  border-radius: 12px;
+  border-left: 3px solid #e8c547;
+}
+
+.example-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+.hook-quote {
+  font-size: 16px;
+  font-style: italic;
+  color: #e8c547;
+  padding: 16px;
+  border-left: 3px solid #e8c547;
+  background: rgba(232,197,71,0.08);
+  border-radius: 0 8px 8px 0;
+  line-height: 1.5;
+  margin-top: auto;
+  margin-bottom: 40px;
+}
+
+.chain-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin-bottom: 30px;
+}
+
+.chain-step {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 8px 0;
+}
+
+.chain-arrow {
+  text-align: center;
+  color: var(--muted);
+  font-size: 20px;
+  padding: 4px 0;
+}
+
+.cta-section {
+  margin-top: auto;
+  text-align: center;
+  padding: 24px;
+  border-top: 1px solid rgba(255,255,255,0.06);
+}
+
+.cta-text {
+  font-size: 16px;
+  color: var(--accent);
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.slide-footer {
+  position: absolute;
+  bottom: var(--safe-bottom);
+  left: var(--safe-left);
+  right: var(--safe-right);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.slide-number {
+  font-size: 48px;
+  font-weight: 800;
+  opacity: 0.15;
+  line-height: 1;
+}
+
+.slide-tag {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--muted);
+}
+
+.deco { pointer-events: none; }
+
+.deco-circle {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.04);
+}
+
+.deco-circle-1 {
+  width: 300px; height: 300px;
+  top: -100px; right: -100px;
+}
+
+.deco-circle-2 {
+  width: 200px; height: 200px;
+  bottom: 100px; left: -80px;
+}
+
+.deco-dots {
+  position: absolute;
+  bottom: 120px; right: var(--safe-left);
+  display: grid;
+  grid-template-columns: repeat(5, 8px);
+  gap: 8px;
+  opacity: 0.15;
+}
+
+.deco-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--ink);
+}
+
+.highlight { color: #e8c547; }
+
+</style>
+</head>
+<body>
+<div class="slide theme-dark-gold" data-slide="1">
+  <div class="deco deco-circle deco-circle-1"></div>
+  <div class="deco deco-circle deco-circle-2"></div>
+  <div class="deco deco-dots"></div>
+<div class="slide-inner">
+  <div class="series-tag">职业管理系列 #03</div>
+  <div class="main-title">3个谈判技巧&lt;br&gt;让你薪资&lt;br&gt;&lt;span class="highlight"&gt;提升30%&lt;/span&gt;</div>
+  <div class="subtitle">不是乞求加薪，是价值交换。掌握谈判心理学，让你的努力得到应有回报。</div>
+  <div class="frames-list">
+    <div class="frame-item"><span class="frame-num">1</span><span>1. 准备阶段 — 了解市场价值和你的底线</span></div>
+    <div class="frame-item"><span class="frame-num">2</span><span>2. 沟通策略 — 用数据说话，而非情绪</span></div>
+    <div class="frame-item"><span class="frame-num">3</span><span>3. 替代方案 — BATNA决定你的话语权</span></div>
+  </div>
+  <div class="hook-quote">"谈判不是对抗，是共同创造价值"</div>
+</div>
+
+  <div class="slide-footer">
+    <div class="slide-number">1</div>
+    <div class="slide-tag">系列一 · 个人成长</div>
+  </div>
+</div>
+<div class="slide theme-dark-gold" data-slide="2">
+  <div class="deco deco-circle deco-circle-1"></div>
+  <div class="deco deco-circle deco-circle-2"></div>
+  <div class="deco deco-dots"></div>
+<div class="slide-inner">
+  <div class="series-tag">职业管理系列 #03</div>
+  <div class="main-title">3个谈判技巧&lt;br&gt;&lt;span class="highlight"&gt;让你薪资提升30%&lt;/span&gt;</div>
+  <div class="subtitle">FBI谈判专家Chris Voss的方法论在职场中的应用。</div>
+  <div class="frames-list">
+    <div class="frame-item"><span class="frame-num">1</span><span>1. 准备阶段 — 研究市场行情，明确自己的价值</span></div>
+    <div class="frame-item"><span class="frame-num">2</span><span>2. 沟通策略 — 镜像反射 + 标注情绪</span></div>
+    <div class="frame-item"><span class="frame-num">3</span><span>3. BATNA — 最好的替代方案是你的底气</span></div>
+  </div>
+  <div class="hook-quote">"永远不要接受第一个报价"</div>
+</div>
+
+  <div class="slide-footer">
+    <div class="slide-number">2</div>
+    <div class="slide-tag">系列一 · 个人成长</div>
+  </div>
+</div>
+<div class="slide theme-dark-gold" data-slide="3">
+  <div class="deco deco-circle deco-circle-1"></div>
+  <div class="deco deco-circle deco-circle-2"></div>
+  <div class="deco deco-dots"></div>
+<div class="slide-inner">
+  <div class="series-tag">职业管理系列 #03</div>
+  <div class="main-title">真相：&lt;br&gt;&lt;span class="highlight"&gt;你的薪资不是你应得的&lt;/span&gt;</div>
+  <div class="subtitle">薪资是由你的稀缺性和谈判能力决定的，不是由你的辛苦程度决定的。</div>
+  <div class="bullet-list">
+    <div class="bullet-item">75%的人从未正式谈过薪资</div>
+    <div class="bullet-item">敢于谈判的人平均薪资高23%</div>
+    <div class="bullet-item">谈判不是争吵，是价值交换的艺术</div>
+  </div>
+  <div class="hook-quote">"沉默是最强大的谈判工具"</div>
+</div>
+
+  <div class="slide-footer">
+    <div class="slide-number">3</div>
+    <div class="slide-tag">系列一 · 个人成长</div>
+  </div>
+</div>
+<div class="slide theme-dark-gold" data-slide="4">
+  <div class="deco deco-circle deco-circle-1"></div>
+  <div class="deco deco-circle deco-circle-2"></div>
+  <div class="deco deco-dots"></div>
+<div class="slide-inner">
+  <div class="step-badge">STEP 1 / 3</div>
+  <div class="main-title">准备阶段&lt;br&gt;&lt;span class="highlight"&gt;了解市场价值和你的底线&lt;/span&gt;</div>
+  <div class="insight-text">谈判的成功80%取决于准备。了解行业标准、公司预算、你的替代方案，才能有信心谈判。</div>
+  <div class="bullet-list">
+    <div class="bullet-item">📊 研究薪资范围：Glassdoor/脉脉/猎头</div>
+    <div class="bullet-item">💰 确定你的底线：最低接受多少</div>
+    <div class="bullet-item">🎯 设定目标价：理想价格是多少</div>
+  </div>
+  <div class="example-box"><div class="example-label">示例</div><div>面试前查清楚该岗位的市场价，你的要价就有依据。</div></div>
+</div>
+
+  <div class="slide-footer">
+    <div class="slide-number">4</div>
+    <div class="slide-tag">系列一 · 个人成长</div>
+  </div>
+</div>
+<div class="slide theme-dark-gold" data-slide="5">
+  <div class="deco deco-circle deco-circle-1"></div>
+  <div class="deco deco-circle deco-circle-2"></div>
+  <div class="deco deco-dots"></div>
+<div class="slide-inner">
+  <div class="step-badge">STEP 1 / 3</div>
+  <div class="main-title">准备阶段&lt;br&gt;&lt;span class="highlight"&gt;价值证明清单&lt;/span&gt;</div>
+  <div class="insight-text">准备好你的价值证据包。</div>
+  <div class="bullet-list">
+    <div class="bullet-item">📈 量化成果：完成的项目、带来的收入</div>
+    <div class="bullet-item">🏆 奖项认证：获得的荣誉和证书</div>
+    <div class="bullet-item">👥 同事评价：上级/同事的正面反馈</div>
+    <div class="bullet-item">📚 技能提升：新掌握的核心技能</div>
+  </div>
+  <div class="example-box"><div class="example-label">示例</div><div>"我主导的项目为公司节省30%成本"比"我很努力"有力得多。</div></div>
+</div>
+
+  <div class="slide-footer">
+    <div class="slide-number">5</div>
+    <div class="slide-tag">系列一 · 个人成长</div>
+  </div>
+</div>
+<div class="slide theme-dark-gold" data-slide="6">
+  <div class="deco deco-circle deco-circle-1"></div>
+  <div class="deco deco-circle deco-circle-2"></div>
+  <div class="deco deco-dots"></div>
+<div class="slide-inner">
+  <div class="step-badge">STEP 1 / 3</div>
+  <div class="main-title">准备阶段&lt;br&gt;&lt;span class="highlight"&gt;谈判剧本&lt;/span&gt;</div>
+  <div class="insight-text">提前演练可能的对话。</div>
+  <div class="bullet-list">
+    <div class="bullet-item">💬 对方说"预算有限"→ 回应："我理解，那是否可以调整其他福利？"</div>
+    <div class="bullet-item">💬 对方说"你需要更多经验"→ 回应："我的项目成果已经证明了能力"</div>
+    <div class="bullet-item">💬 对方沉默 → 保持沉默，让对方先开口</div>
+  </div>
+  <div class="example-box"><div class="example-label">示例</div><div>预演3轮对话，你会在真实谈判中更从容。</div></div>
+</div>
+
+  <div class="slide-footer">
+    <div class="slide-number">6</div>
+    <div class="slide-tag">系列一 · 个人成长</div>
+  </div>
+</div>
+<div class="slide theme-dark-gold" data-slide="7">
+  <div class="deco deco-circle deco-circle-1"></div>
+  <div class="deco deco-circle deco-circle-2"></div>
+  <div class="deco deco-dots"></div>
+<div class="slide-inner">
+  <div class="step-badge">STEP 2 / 3</div>
+  <div class="main-title">沟通策略&lt;br&gt;&lt;span class="highlight"&gt;用数据说话，而非情绪&lt;/span&gt;</div>
+  <div class="insight-text">FBI谈判专家Chris Voss提出"战术同理心"——理解对方立场，但不被情绪左右。用数据和事实支撑你的要求。</div>
+  <div class="bullet-list">
+    <div class="bullet-item">🎭 镜像反射：重复对方最后几个词，引导更多信息</div>
+    <div class="bullet-item">🏷️ 标注情绪："听起来你担心超预算"</div>
+    <div class="bullet-item">❓ 校准问题："我该如何做到既满足需求又在预算内？"</div>
+  </div>
+  <div class="example-box"><div class="example-label">示例</div><div>对方："我们给不了那么多。"你："具体来说，是哪个部分超出预期？"</div></div>
+</div>
+
+  <div class="slide-footer">
+    <div class="slide-number">7</div>
+    <div class="slide-tag">系列一 · 个人成长</div>
+  </div>
+</div>
+<div class="slide theme-dark-gold" data-slide="8">
+  <div class="deco deco-circle deco-circle-1"></div>
+  <div class="deco deco-circle deco-circle-2"></div>
+  <div class="deco deco-dots"></div>
+<div class="slide-inner">
+  <div class="step-badge">STEP 2 / 3</div>
+  <div class="main-title">沟通策略&lt;br&gt;&lt;span class="highlight"&gt;谈判话术模板&lt;/span&gt;</div>
+  <div class="insight-text">掌握这些关键话术。</div>
+  <div class="bullet-list">
+    <div class="bullet-item">🗣️ "基于我的经验和市场数据，我认为X是合理的"</div>
+    <div class="bullet-item">🤝 "我希望找到双方都满意的方案"</div>
+    <div class="bullet-item">⏸️ （沉默3秒）——让对方先回应</div>
+    <div class="bullet-item">🔄 "如果基础薪资无法调整，是否可以增加绩效奖金？"</div>
+  </div>
+  <div class="example-box"><div class="example-label">示例</div><div>谈判不是争输赢，是找到共赢点。</div></div>
+</div>
+
+  <div class="slide-footer">
+    <div class="slide-number">8</div>
+    <div class="slide-tag">系列一 · 个人成长</div>
+  </div>
+</div>
+<div class="slide theme-dark-gold" data-slide="9">
+  <div class="deco deco-circle deco-circle-1"></div>
+  <div class="deco deco-circle deco-circle-2"></div>
+  <div class="deco deco-dots"></div>
+<div class="slide-inner">
+  <div class="step-badge">STEP 2 / 3</div>
+  <div class="main-title">沟通策略&lt;br&gt;&lt;span class="highlight"&gt;实战场景&lt;/span&gt;</div>
+  <div class="insight-text">加薪谈判完整对话示例：</div>
+  <div class="bullet-list">
+    <div class="bullet-item">你："过去半年我主导了3个项目，带来20%增长。我想讨论一下薪资调整。"</div>
+    <div class="bullet-item">老板："公司有预算限制。"</div>
+    <div class="bullet-item">你："我理解。根据市场调研，这个岗位的中位数是X。我可以接受基础薪资Y，但希望增加绩效奖金Z。"</div>
+    <div class="bullet-item">老板："让我考虑一下。"</div>
+    <div class="bullet-item">你：（沉默，微笑）</div>
+  </div>
+  <div class="example-box"><div class="example-label">示例</div><div>保持冷静，给对方时间思考，不要急于补充。</div></div>
+</div>
+
+  <div class="slide-footer">
+    <div class="slide-number">9</div>
+    <div class="slide-tag">系列一 · 个人成长</div>
+  </div>
+</div>
+<div class="slide theme-dark-gold" data-slide="10">
+  <div class="deco deco-circle deco-circle-1"></div>
+  <div class="deco deco-circle deco-circle-2"></div>
+  <div class="deco deco-dots"></div>
+<div class="slide-inner">
+  <div class="step-badge">STEP 3 / 3</div>
+  <div class="main-title">BATNA&lt;br&gt;&lt;span class="highlight"&gt;最好的替代方案&lt;/span&gt;</div>
+  <div class="insight-text">BATNA（Best Alternative to a Negotiated Agreement）是你的备选方案。BATNA越强，谈判话语权越大。没有BATNA，你就没有退路。</div>
+  <div class="bullet-list">
+    <div class="bullet-item">🔄 始终维护你的BATNA：保持面试、保持学习</div>
+    <div class="bullet-item">💪 BATNA是你的底气，不是威胁</div>
+    <div class="bullet-item">📊 评估对方的BATNA，找到平衡点</div>
+  </div>
+  <div class="example-box"><div class="example-label">示例</div><div>手握2个offer时，你的谈判地位完全不同。</div></div>
+</div>
+
+  <div class="slide-footer">
+    <div class="slide-number">10</div>
+    <div class="slide-tag">系列一 · 个人成长</div>
+  </div>
+</div>
+<div class="slide theme-dark-gold" data-slide="11">
+  <div class="deco deco-circle deco-circle-1"></div>
+  <div class="deco deco-circle deco-circle-2"></div>
+  <div class="deco deco-dots"></div>
+<div class="slide-inner">
+  <div class="step-badge">STEP 3 / 3</div>
+  <div class="main-title">BATNA&lt;br&gt;&lt;span class="highlight"&gt;如何增强BATNA&lt;/span&gt;</div>
+  <div class="insight-text">持续投资自己，扩大选择权。</div>
+  <div class="bullet-list">
+    <div class="bullet-item">📚 持续学习：保持技能竞争力</div>
+    <div class="bullet-item">🌐 扩展人脉：让机会主动来找你</div>
+    <div class="bullet-item">💼 保持面试：即使不跳槽也要了解市场</div>
+    <div class="bullet-item">🏆 建立作品集：证明你的能力</div>
+  </div>
+  <div class="example-box"><div class="example-label">示例</div><div>每年至少面试2次，了解自身市场价值，同时保持竞争意识。</div></div>
+</div>
+
+  <div class="slide-footer">
+    <div class="slide-number">11</div>
+    <div class="slide-tag">系列一 · 个人成长</div>
+  </div>
+</div>
+<div class="slide theme-dark-gold" data-slide="12">
+  <div class="deco deco-circle deco-circle-1"></div>
+  <div class="deco deco-circle deco-circle-2"></div>
+  <div class="deco deco-dots"></div>
+<div class="slide-inner">
+  <div class="step-badge">STEP 3 / 3</div>
+  <div class="main-title">BATNA&lt;br&gt;&lt;span class="highlight"&gt;决策框架&lt;/span&gt;</div>
+  <div class="insight-text">当面临谈判时，问自己3个问题：</div>
+  <div class="bullet-list">
+    <div class="bullet-item">1. 我的BATNA是什么？（如果谈不成怎么办）</div>
+    <div class="bullet-item">2. 对方的BATNA是什么？（他们失去我的代价）</div>
+    <div class="bullet-item">3. ZOPA在哪里？（可能达成协议的范围）</div>
+  </div>
+  <div class="example-box"><div class="example-label">示例</div><div>如果你的BATNA是现有工作，而对方找不到合适替代者，你就有优势。</div></div>
+</div>
+
+  <div class="slide-footer">
+    <div class="slide-number">12</div>
+    <div class="slide-tag">系列一 · 个人成长</div>
+  </div>
+</div>
+<div class="slide theme-dark-gold" data-slide="13">
+  <div class="deco deco-circle deco-circle-1"></div>
+  <div class="deco deco-circle deco-circle-2"></div>
+  <div class="deco deco-dots"></div>
+<div class="slide-inner">
+  <div class="main-title">一句话回顾</div>
+  <div class="chain-list">
+    <div class="chain-step">Step 1 → 充分准备</div>
+    <div class="chain-arrow">↓</div>
+    <div class="chain-step">Step 2 → 战术沟通</div>
+    <div class="chain-arrow">↓</div>
+    <div class="chain-step">Step 3 → 强化BATNA</div>
+  </div>
+  <div class="cta-section"><div class="cta-text">选择1个技巧下次谈判使用</div></div>
+</div>
+
+  <div class="slide-footer">
+    <div class="slide-number">13</div>
+    <div class="slide-tag">系列一 · 个人成长</div>
+  </div>
+</div>
+<div class="slide theme-dark-gold" data-slide="14">
+  <div class="deco deco-circle deco-circle-1"></div>
+  <div class="deco deco-circle deco-circle-2"></div>
+  <div class="deco deco-dots"></div>
+<div class="slide-inner">
+  <div class="main-title">核心洞察</div>
+  <div class="chain-list">
+    <div class="chain-step">Step 1 → 充分准备</div>
+    <div class="chain-arrow">↓</div>
+    <div class="chain-step">Step 2 → 战术沟通</div>
+    <div class="chain-arrow">↓</div>
+    <div class="chain-step">Step 3 → 强化BATNA</div>
+  </div>
+  <div class="cta-section"><div class="cta-text">选择1个技巧下次谈判使用</div></div>
+</div>
+
+  <div class="slide-footer">
+    <div class="slide-number">14</div>
+    <div class="slide-tag">系列一 · 个人成长</div>
+  </div>
+</div>
+<div class="slide theme-dark-gold" data-slide="15">
+  <div class="deco deco-circle deco-circle-1"></div>
+  <div class="deco deco-circle deco-circle-2"></div>
+  <div class="deco deco-dots"></div>
+<div class="slide-inner">
+  <div class="main-title">一句话回顾</div>
+  <div class="chain-list">
+    <div class="chain-step">Step 1 → 充分准备</div>
+    <div class="chain-arrow">↓</div>
+    <div class="chain-step">Step 2 → 战术沟通</div>
+    <div class="chain-arrow">↓</div>
+    <div class="chain-step">Step 3 → 强化BATNA</div>
+  </div>
+  <div class="cta-section"><div class="cta-text">收藏这篇，下次谈判时翻看</div></div>
+</div>
+
+  <div class="slide-footer">
+    <div class="slide-number">15</div>
+    <div class="slide-tag">系列一 · 个人成长</div>
+  </div>
+</div>
+</body>
+</html>

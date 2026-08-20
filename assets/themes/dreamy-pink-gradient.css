@@ -1,0 +1,27 @@
+/* theme: dreamy-pink-gradient — 渐变美学·樱粉雾蓝 */
+/* 樱粉雾紫深靛渐变，梦幻浪漫诗意 */
+/* 活力 · 创意 */
+:root{
+  --bg:#FFCDE1;
+  --bg-soft:#FFB3D1;
+  --surface:#FFCDE1;
+  --surface-2:#888888;
+  --text-1:#2E4B8F;
+  --text-2:#1E2D5C;
+  --text-3:#888888;
+  --accent:#7C96FF;
+  --accent-2:#FF6B9D;
+  --accent-3:#FF6B9D;
+  --good:#7C96FF;
+  --warn:#FF6B9D;
+  --bad:#7C96FF;
+  --grad:linear-gradient(135deg,#7C96FF,#FF6B9D 55%,#FF6B9D);
+  --grad-soft:linear-gradient(135deg,#FFB3D1,#FFCDE1);
+  --shadow:0 4px 12px rgba(0,0,0,.1);
+  --shadow-lg:0 12px 30px rgba(0,0,0,.15);
+  --border:rgba(0,0,0,.1);
+  --border-strong:rgba(0,0,0,.22);
+  --radius:12px;--radius-sm:8px;--radius-lg:20px;
+  --font-sans:'Playfair Display','Noto Serif SC',serif;
+  --font-display:'Playfair Display','Noto Serif SC',serif;
+}

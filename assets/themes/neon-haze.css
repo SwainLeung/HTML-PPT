@@ -1,0 +1,27 @@
+/* theme: neon-haze — 深色弥散 · 氛围拉满 */
+/* 深蓝紫底叠加霓虹弥散光的氛围感 */
+/* 深色 · 沉稳 */
+:root{
+  --bg:#F5F0FF;
+  --bg-soft:#ffffff;
+  --surface:#F5F0FF;
+  --surface-2:#888888;
+  --text-1:#3C2466;
+  --text-2:#1A1235;
+  --text-3:#888888;
+  --accent:#B23A8C;
+  --accent-2:#4A6FE3;
+  --accent-3:#E94C89;
+  --good:#B23A8C;
+  --warn:#4A6FE3;
+  --bad:#B23A8C;
+  --grad:linear-gradient(135deg,#B23A8C,#4A6FE3 55%,#E94C89);
+  --grad-soft:linear-gradient(135deg,#ffffff,#F5F0FF);
+  --shadow:0 4px 12px rgba(0,0,0,.1);
+  --shadow-lg:0 12px 30px rgba(0,0,0,.15);
+  --border:rgba(0,0,0,.1);
+  --border-strong:rgba(0,0,0,.22);
+  --radius:12px;--radius-sm:8px;--radius-lg:20px;
+  --font-sans:'Fira Code','JetBrains Mono','Noto Sans SC',monospace;
+  --font-display:'Space Mono','Fira Code',monospace;
+}

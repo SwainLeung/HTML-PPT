@@ -1,0 +1,27 @@
+/* theme: healing-color-card — 情绪疗愈色卡 */
+/* 薰衣草暖桃薄荷，柔软治愈情绪色 */
+/* 浅色 · 沉静 */
+:root{
+  --bg:#C8B8D9;
+  --bg-soft:#E8CEC8;
+  --surface:#C8B8D9;
+  --surface-2:#4A4448;
+  --text-1:#222222;
+  --text-2:#222222;
+  --text-3:#6B5D5F;
+  --accent:#9B7FB5;
+  --accent-2:#9B7FB5;
+  --accent-3:#9B7FB5;
+  --good:#9B7FB5;
+  --warn:#9B7FB5;
+  --bad:#9B7FB5;
+  --grad:linear-gradient(135deg,#9B7FB5,#9B7FB5 55%,#9B7FB5);
+  --grad-soft:linear-gradient(135deg,#E8CEC8,#C8B8D9);
+  --shadow:0 4px 12px rgba(0,0,0,.1);
+  --shadow-lg:0 12px 30px rgba(0,0,0,.15);
+  --border:rgba(0,0,0,.1);
+  --border-strong:rgba(0,0,0,.22);
+  --radius:12px;--radius-sm:8px;--radius-lg:20px;
+  --font-sans:'Inter','Noto Sans SC',sans-serif;
+  --font-display:'ZCOOL XiaoWei','Ma Shan Zheng','Noto Sans SC',cursive;
+}

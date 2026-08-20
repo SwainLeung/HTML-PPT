@@ -1,0 +1,27 @@
+/* theme: chinese-cream-blossom — 中国传统色·米白樱粉 */
+/* 宣纸米白配樱粉，温柔雅致国风 */
+/* 浅色 · 沉静 */
+:root{
+  --bg:#F5BFC8;
+  --bg-soft:#F5F2E9;
+  --surface:#F5BFC8;
+  --surface-2:#3D3D3D;
+  --text-1:#222222;
+  --text-2:#222222;
+  --text-3:#7A6B5D;
+  --accent:#F091A0;
+  --accent-2:#B23A48;
+  --accent-3:#D4A574;
+  --good:#F091A0;
+  --warn:#B23A48;
+  --bad:#F091A0;
+  --grad:linear-gradient(135deg,#F091A0,#B23A48 55%,#D4A574);
+  --grad-soft:linear-gradient(135deg,#F5F2E9,#F5BFC8);
+  --shadow:0 4px 12px rgba(0,0,0,.1);
+  --shadow-lg:0 12px 30px rgba(0,0,0,.15);
+  --border:rgba(0,0,0,.1);
+  --border-strong:rgba(0,0,0,.22);
+  --radius:12px;--radius-sm:8px;--radius-lg:20px;
+  --font-sans:'Noto Serif SC','Songti SC','STSong',serif;
+  --font-display:'Noto Serif SC','STKaiti','Songti SC',serif;
+}

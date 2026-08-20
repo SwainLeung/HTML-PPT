@@ -1,0 +1,27 @@
+/* theme: macaron-mist — 柔雾甜梦 */
+/* 薄荷粉珊瑚薰衣草紫的柔雾甜点风 */
+/* 活力 · 创意 */
+:root{
+  --bg:#8FD9D5;
+  --bg-soft:#FFC2B0;
+  --surface:#8FD9D5;
+  --surface-2:#8A8090;
+  --text-1:#222222;
+  --text-2:#222222;
+  --text-3:#888888;
+  --accent:#3366ff;
+  --accent-2:#3366ff;
+  --accent-3:#3366ff;
+  --good:#3366ff;
+  --warn:#3366ff;
+  --bad:#3366ff;
+  --grad:linear-gradient(135deg,#3366ff,#3366ff 55%,#3366ff);
+  --grad-soft:linear-gradient(135deg,#FFC2B0,#8FD9D5);
+  --shadow:0 4px 12px rgba(0,0,0,.1);
+  --shadow-lg:0 12px 30px rgba(0,0,0,.15);
+  --border:rgba(0,0,0,.1);
+  --border-strong:rgba(0,0,0,.22);
+  --radius:12px;--radius-sm:8px;--radius-lg:20px;
+  --font-sans:'Inter','Noto Sans SC',sans-serif;
+  --font-display:'ZCOOL XiaoWei','Ma Shan Zheng','Noto Sans SC',cursive;
+}

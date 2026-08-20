@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<style>
+:root {
+  --bg: #000000;
+  --surface: #111111;
+  --ink: #ffffff;
+  --muted: #888888;
+  --accent: #ffd700;
+  --radius: 12px;
+  --safe-top: 80px;
+  --safe-bottom: 80px;
+  --safe-left: 60px;
+  --safe-right: 60px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40px 20px;
+  gap: 60px;
+}
+
+.slide {
+  width: 540px;
+  height: 960px;
+  background: var(--surface);
+  border-radius: var(--radius);
+  position: relative;
+  overflow: hidden;
+  flex-shrink: 0;
+  border: 1px solid #222;
+}
+
+.slide-inner {
+  padding: calc(var(--safe-top) + 40px) var(--safe-left) 0 var(--safe-left);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.series-tag {
+  font-size: 12px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 20px;
+}
+
+.step-badge {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  width: fit-content;
+  margin-bottom: 20px;
+  background: rgba(255,215,0,0.20);
+  color: var(--accent);
+  border: 1px solid rgba(255,215,0,0.4);
+}
+
+.main-title {
+  font-size: 42px;
+  font-weight: 800;
+  line-height: 1.25;
+  margin-bottom: 16px;
+}
+
+.main-title .highlight {
+  color: #ffd700;
+}
+
+.subtitle {
+  font-size: 20px;
+  color: var(--muted);
+  line-height: 1.5;
+  margin-bottom: 40px;
+}
+
+.insight-text {
+  font-size: 18px;
+  color: var(--muted);
+  line-height: 1.6;
+  margin-bottom: 30px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+
+.frames-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: auto;
+  margin-bottom: 40px;
+}
+
+.frame-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 15px;
+  color: var(--muted);
+}
+
+.frame-num {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.10);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.bullet-list {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin-bottom: 30px;
+}
+
+.bullet-item {
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--ink);
+}
+
+.example-box {
+  margin-top: auto;
+  padding: 18px;
+  background: rgba(255,255,255,0.05);
+  border-radius: 12px;
+  border-left: 3px solid #ffd700;
+}
+
+.example-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+.hook-quote {
+  font-size: 16px;
+  font-style: italic;
+  color: #ffd700;
+  padding: 16px;
+  border-left: 3px solid #ffd700;
+  background: rgba(255,215,0,0.10);
+  border-radius: 0 8px 8px 0;
+  line-height: 1.5;
+  margin-top: auto;
+  margin-bottom: 40px;
+}
+
+.chain-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin-bottom: 30px;
+}
+
+.chain-step {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 8px 0;
+}
+
+.chain-arrow {
+  text-align: center;
+  color: var(--muted);
+  font-size: 20px;
+  padding: 4px 0;
+}
+
+.cta-section {
+  margin-top: auto;
+  text-align: center;
+  padding: 24px;
+  border-top: 1px solid rgba(255,255,255,0.10);
+}
+
+.cta-text {
+  font-size: 16px;
+  color: var(--accent);
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.slide-footer {
+  position: absolute;
+  bottom: var(--safe-bottom);
+  left: var(--safe-left);
+  right: var(--safe-right);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.slide-number {
+  font-size: 48px;
+  font-weight: 800;
+  opacity: 0.15;
+  line-height: 1;
+}
+
+.slide-tag {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--muted);
+}
+
+.deco { pointer-events: none; }
+
+.deco-circle {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.08);
+}
+
+.deco-circle-1 {
+  width: 300px; height: 300px;
+  top: -100px; right: -100px;
+}
+
+.deco-circle-2 {
+  width: 200px; height: 200px;
+  bottom: 100px; left: -80px;
+}
+
+.deco-dots {
+  position: absolute;
+  bottom: 120px; right: var(--safe-left);
+  display: grid;
+  grid-template-columns: repeat(5, 8px);
+  gap: 8px;
+  opacity: 0.15;
+}
+
+.deco-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--ink);
+}
+
+.highlight { color: #ffd700; }
+
+</style>
+</head>
+<body>
+<div class="slide theme-dark-gold" data-slide="1">
+  <div class="deco deco-circle deco-circle-1"></div>
+  <div class="deco deco-circle deco-circle-2"></div>
+  <div class="deco deco-dots"></div>
+<div class="slide-inner">
+  <div class="series-tag">职业管理系列 #04</div>
+  <div class="main-title">3个财务自由&lt;br&gt;的底层逻辑&lt;br&gt;&lt;span class="highlight"&gt;越早开始越好&lt;/span&gt;</div>
+  <div class="subtitle">不是有钱人才需要理财，是理财才能让你有钱。</div>
+  <div class="frames-list">
+    <div class="frame-item"><span class="frame-num">1</span><span>1. 收入结构 — 从单一到多元</span></div>
+    <div class="frame-item"><span class="frame-num">2</span><span>2. 储蓄率 — 存钱比赚钱更重要</span></div>
+    <div class="frame-item"><span class="frame-num">3</span><span>3. 投资复利 — 让钱为你工作</span></div>
+  </div>
+  <div class="hook-quote">"财务自由不是有钱，是不用为钱工作"</div>
+</div>
+
+  <div class="slide-footer">
+    <div class="slide-number">1</div>
+    <div class="slide-tag">系列一 · 个人成长</div>
+  </div>
+</div>
+<div class="slide theme-dark-gold" data-slide="2">
+  <div class="deco deco-circle deco-circle-1"></div>
+  <div class="deco deco-circle deco-circle-2"></div>
+  <div class="deco deco-dots"></div>
+<div class="slide-inner">
+  <div class="series-tag">职业管理系列 #04</div>
+  <div class="main-title">3个财务自由&lt;br&gt;&lt;span class="highlight"&gt;的底层逻辑&lt;/span&gt;</div>
+  <div class="subtitle">从月光族到财务自由的3个关键转变。</div>
+  <div class="frames-list">
+    <div class="frame-item"><span class="frame-num">1</span><span>1. 收入结构：主动收入 → 被动收入</span></div>
+    <div class="frame-item"><span class="frame-num">2</span><span>2. 储蓄率：先存后花，目标50%+</span></div>
+    <div class="frame-item"><span class="frame-num">3</span><span>3. 投资复利：指数基金定投，长期持有</span></div>
+  </div>
+  <div class="hook-quote">"财富 = 收入 - 支出 + 复利"</div>
+</div>
+
+  <div class="slide-footer">
+    <div class="slide-number">2</div>
+    <div class="slide-tag">系列一 · 个人成长</div>
+  </div>
+</div>
+<div class="slide theme-dark-gold" data-slide="3">
+  <div class="deco deco-circle deco-circle-1"></div>
+  <div class="deco deco-circle deco-circle-2"></div>
+  <div class="deco deco-dots"></div>
+<div class="slide-inner">
+  <div class="series-tag">职业管理系列 #04</div>
+  <div class="main-title">真相：&lt;br&gt;&lt;span class="highlight"&gt;月光族永远自由不了&lt;/span&gt;</div>
+  <div class="subtitle">90%的人没有储蓄。不是赚得少，是花得多。</div>
+  <div class="bullet-list">
+    <div class="bullet-item">每月存收入的10% vs 50%，30年后差距10倍</div>
+    <div class="bullet-item">复利的力量：年化8%，20年翻4.7倍</div>
+    <div class="bullet-item">财务自由 = 被动收入 &gt; 日常支出</div>
+  </div>
+  <div class="hook-quote">"今天不理财，明天理无力"</div>
+</div>
+
+  <div class="slide-footer">
+    <div class="slide-number">3</div>
+    <div class="slide-tag">系列一 · 个人成长</div>
+  </div>
+</div>
+<div class="slide theme-dark-gold" data-slide="4">
+  <div class="deco deco-circle deco-circle-1"></div>
+  <div class="deco deco-circle deco-circle-2"></div>
+  <div class="deco deco-dots"></div>
+<div class="slide-inner">
+  <div class="step-badge">STEP 1 / 3</div>
+  <div class="main-title">收入结构&lt;br&gt;&lt;span class="highlight"&gt;从单一到多元&lt;/span&gt;</div>
+  <div class="insight-text">只靠工资很难实现财务自由。建立多元收入结构：主动收入（工作）+ 被动收入（投资）+ 半被动收入（副业）。</div>
+  <div class="bullet-list">
+    <div class="bullet-item">💼 主动收入：工资/奖金/加班费</div>
+    <div class="bullet-item">📈 被动收入：股息/租金/版税</div>
+    <div class="bullet-item">🔄 半被动：副业/咨询/知识付费</div>
+  </div>
+  <div class="example-box"><div class="example-label">示例</div><div>月薪1万 + 月分红2000 + 月副业3000 = 月收入1.5万，抗风险能力翻倍。</div></div>
+</div>
+
+  <div class="slide-footer">
+    <div class="slide-number">4</div>
+    <div class="slide-tag">系列一 · 个人成长</div>
+  </div>
+</div>
+<div class="slide theme-dark-gold" data-slide="5">
+  <div class="deco deco-circle deco-circle-1"></div>
+  <div class="deco deco-circle deco-circle-2"></div>
+  <div class="deco deco-dots"></div>
+<div class="slide-inner">
+  <div class="step-badge">STEP 1 / 3</div>
+  <div class="main-title">收入结构&lt;br&gt;&lt;span class="highlight"&gt;如何开始副业&lt;/span&gt;</div>
+  <div class="insight-text">从你的技能和兴趣出发。</div>
+  <div class="bullet-list">
+    <div class="bullet-item">💻 技能变现：设计/编程/写作/翻译</div>
+    <div class="bullet-item">🎓 知识付费：课程/咨询/社群</div>
+    <div class="bullet-item">🛒 电商/带货：小红书/抖音/淘宝</div>
+    <div class="bullet-item">📝 内容创作：博客/YouTube/播客</div>
+  </div>
+  <div class="example-box"><div class="example-label">示例</div><div>每周花10小时做副业，一年后可能产生与主业相当的收入。</div></div>
+</div>
+
+  <div class="slide-footer">
+    <div class="slide-number">5</div>
+    <div class="slide-tag">系列一 · 个人成长</div>
+  </div>
+</div>
+<div class="slide theme-dark-gold" data-slide="6">
+  <div class="deco deco-circle deco-circle-1"></div>
+  <div class="deco deco-circle deco-circle-2"></div>
+  <div class="deco deco-dots"></div>
+<div class="slide-inner">
+  <div class="step-badge">STEP 1 / 3</div>
+  <div class="main-title">收入结构&lt;br&gt;&lt;span class="highlight"&gt;收入多元化路径&lt;/span&gt;</div>
+  <div class="insight-text">从0到1的路径：</div>
+  <div class="bullet-list">
+    <div class="bullet-item">Phase 1：专注主业，提升收入（1-2年）</div>
+    <div class="bullet-item">Phase 2：发展副业，测试方向（2-3年）</div>
+    <div class="bullet-item">Phase 3：副业转正，建立被动收入（3-5年）</div>
+    <div class="bullet-item">Phase 4：多元收入，实现自由（5年+）</div>
+  </div>
+  <div class="example-box"><div class="example-label">示例</div><div>从程序员到独立开发者：主业稳定收入，副业开发SaaS产品，被动收入覆盖生活支出。</div></div>
+</div>
+
+  <div class="slide-footer">
+    <div class="slide-number">6</div>
+    <div class="slide-tag">系列一 · 个人成长</div>
+  </div>
+</div>
+<div class="slide theme-dark-gold" data-slide="7">
+  <div class="deco deco-circle deco-circle-1"></div>
+  <div class="deco deco-circle deco-circle-2"></div>
+  <div class="deco deco-dots"></div>
+<div class="slide-inner">
+  <div class="step-badge">STEP 2 / 3</div>
+  <div class="main-title">储蓄率&lt;br&gt;&lt;span class="highlight"&gt;存钱比赚钱更重要&lt;/span&gt;</div>
+  <div class="insight-text">财务自由的关键指标不是收入，是储蓄率。储蓄率50%的人比储蓄率10%的人早5-10年实现财务自由。</div>
+  <div class="bullet-list">
+    <div class="bullet-item">📊 储蓄率 = （收入-支出）/ 收入</div>
+    <div class="bullet-item">🎯 目标：至少50%</div>
+    <div class="bullet-item">📉 降低支出，提高储蓄率</div>
+  </div>
+  <div class="example-box"><div class="example-label">示例</div><div>月入1万，存5000 = 50%储蓄率。月入2万，存5000 = 25%储蓄率。后者更穷。</div></div>
+</div>
+
+  <div class="slide-footer">
+    <div class="slide-number">7</div>
+    <div class="slide-tag">系列一 · 个人成长</div>
+  </div>
+</div>
+<div class="slide theme-dark-gold" data-slide="8">
+  <div class="deco deco-circle deco-circle-1"></div>
+  <div class="deco deco-circle deco-circle-2"></div>
+  <div class="deco deco-dots"></div>
+<div class="slide-inner">
+  <div class="step-badge">STEP 2 / 3</div>
+  <div class="main-title">储蓄率&lt;br&gt;&lt;span class="highlight"&gt;省钱技巧&lt;/span&gt;</div>
+  <div class="insight-text">从最大支出项开始削减。</div>
+  <div class="bullet-list">
+    <div class="bullet-item">🏠 住房：合租/小一点/远一点</div>
+    <div class="bullet-item">🍱 饮食：自己做饭 &gt; 外卖</div>
+    <div class="bullet-item">🚗 交通：公共交通 &gt; 打车</div>
+    <div class="bullet-item">🛍️ 购物：需求驱动 &gt; 冲动消费</div>
+    <div class="bullet-item">📱 订阅：取消不用的会员</div>
+  </div>
+  <div class="example-box"><div class="example-label">示例</div><div>每月省¥3000（吃饭+交通+订阅），一年就是¥36,000。</div></div>
+</div>
+
+  <div class="slide-footer">
+    <div class="slide-number">8</div>
+    <div class="slide-tag">系列一 · 个人成长</div>
+  </div>
+</div>
+<div class="slide theme-dark-gold" data-slide="9">
+  <div class="deco deco-circle deco-circle-1"></div>
+  <div class="deco deco-circle deco-circle-2"></div>
+  <div class="deco deco-dots"></div>
+<div class="slide-inner">
+  <div class="step-badge">STEP 2 / 3</div>
+  <div class="main-title">储蓄率&lt;br&gt;&lt;span class="highlight"&gt;记账方法&lt;/span&gt;</div>
+  <div class="insight-text">不知道钱花在哪？先记账30天。</div>
+  <div class="bullet-list">
+    <div class="bullet-item">📝 记录每一笔支出（APP或Excel）</div>
+    <div class="bullet-item">📊 分类统计：住房/饮食/交通/娱乐</div>
+    <div class="bullet-item">🎯 找出3个可以削减的类别</div>
+    <div class="bullet-item">📉 设定下月预算，严格执行</div>
+  </div>
+  <div class="example-box"><div class="example-label">示例</div><div>记账后发现每月奶茶¥800——省下来就是¥9600/年。</div></div>
+</div>
+
+  <div class="slide-footer">
+    <div class="slide-number">9</div>
+    <div class="slide-tag">系列一 · 个人成长</div>
+  </div>
+</div>
+<div class="slide theme-dark-gold" data-slide="10">
+  <div class="deco deco-circle deco-circle-1"></div>
+  <div class="deco deco-circle deco-circle-2"></div>
+  <div class="deco deco-dots"></div>
+<div class="slide-inner">
+  <div class="step-badge">STEP 3 / 3</div>
+  <div class="main-title">投资复利&lt;br&gt;&lt;span class="highlight"&gt;让钱为你工作&lt;/span&gt;</div>
+  <div class="insight-text">爱因斯坦说复利是世界第八大奇迹。每月定投指数基金，年化8%，30年后本金50万 → 资产约560万。</div>
+  <div class="bullet-list">
+    <div class="bullet-item">📈 指数基金：低成本、分散化、长期上涨</div>
+    <div class="bullet-item">🔄 定投策略：固定时间固定金额</div>
+    <div class="bullet-item">⏳ 长期持有：不要频繁交易</div>
+  </div>
+  <div class="example-box"><div class="example-label">示例</div><div>每月定投¥2000，年化8%，30年后 ≈ ¥310万。</div></div>
+</div>
+
+  <div class="slide-footer">
+    <div class="slide-number">10</div>
+    <div class="slide-tag">系列一 · 个人成长</div>
+  </div>
+</div>
+<div class="slide theme-dark-gold" data-slide="11">
+  <div class="deco deco-circle deco-circle-1"></div>
+  <div class="deco deco-circle deco-circle-2"></div>
+  <div class="deco deco-dots"></div>
+<div class="slide-inner">
+  <div class="step-badge">STEP 3 / 3</div>
+  <div class="main-title">投资复利&lt;br&gt;&lt;span class="highlight"&gt;投资原则&lt;/span&gt;</div>
+  <div class="insight-text">记住这5条铁律。</div>
+  <div class="bullet-list">
+    <div class="bullet-item">1️⃣ 不要预测市场：时间在市场 &gt; 择时</div>
+    <div class="bullet-item">2️⃣ 不要追涨杀跌：保持纪律</div>
+    <div class="bullet-item">3️⃣ 不要借钱投资：只用闲钱</div>
+    <div class="bullet-item">4️⃣ 不要频繁交易：手续费吃掉利润</div>
+    <div class="bullet-item">5️⃣ 不要追求高回报：稳健才是王道</div>
+  </div>
+  <div class="example-box"><div class="example-label">示例</div><div>年化10%坚持30年 &gt; 某年赚100%次年亏50%。</div></div>
+</div>
+
+  <div class="slide-footer">
+    <div class="slide-number">11</div>
+    <div class="slide-tag">系列一 · 个人成长</div>
+  </div>
+</div>
+<div class="slide theme-dark-gold" data-slide="12">
+  <div class="deco deco-circle deco-circle-1"></div>
+  <div class="deco deco-circle deco-circle-2"></div>
+  <div class="deco deco-dots"></div>
+<div class="slide-inner">
+  <div class="step-badge">STEP 3 / 3</div>
+  <div class="main-title">投资复利&lt;br&gt;&lt;span class="highlight"&gt;起步指南&lt;/span&gt;</div>
+  <div class="insight-text">第一步：开立证券账户。第二步：选择指数基金。</div>
+  <div class="bullet-list">
+    <div class="bullet-item">📋 推荐标的：沪深300指数基金 / 标普500 ETF</div>
+    <div class="bullet-item">💰 每月发薪日自动定投</div>
+    <div class="bullet-item">📅 设置提醒：每季度复盘一次</div>
+    <div class="bullet-item">🚫 不看每日涨跌：关注年度表现</div>
+  </div>
+  <div class="example-box"><div class="example-label">示例</div><div>从第一个¥1000开始。重要的不是金额，是开始。</div></div>
+</div>
+
+  <div class="slide-footer">
+    <div class="slide-number">12</div>
+    <div class="slide-tag">系列一 · 个人成长</div>
+  </div>
+</div>
+<div class="slide theme-dark-gold" data-slide="13">
+  <div class="deco deco-circle deco-circle-1"></div>
+  <div class="deco deco-circle deco-circle-2"></div>
+  <div class="deco deco-dots"></div>
+<div class="slide-inner">
+  <div class="main-title">一句话回顾</div>
+  <div class="chain-list">
+    <div class="chain-step">Step 1 → 收入多元化</div>
+    <div class="chain-arrow">↓</div>
+    <div class="chain-step">Step 2 → 提高储蓄率</div>
+    <div class="chain-arrow">↓</div>
+    <div class="chain-step">Step 3 → 投资复利</div>
+  </div>
+  <div class="cta-section"><div class="cta-text">选择1个方法从今天开始</div></div>
+</div>
+
+  <div class="slide-footer">
+    <div class="slide-number">13</div>
+    <div class="slide-tag">系列一 · 个人成长</div>
+  </div>
+</div>
+<div class="slide theme-dark-gold" data-slide="14">
+  <div class="deco deco-circle deco-circle-1"></div>
+  <div class="deco deco-circle deco-circle-2"></div>
+  <div class="deco deco-dots"></div>
+<div class="slide-inner">
+  <div class="main-title">核心洞察</div>
+  <div class="chain-list">
+    <div class="chain-step">Step 1 → 收入多元化</div>
+    <div class="chain-arrow">↓</div>
+    <div class="chain-step">Step 2 → 提高储蓄率</div>
+    <div class="chain-arrow">↓</div>
+    <div class="chain-step">Step 3 → 投资复利</div>
+  </div>
+  <div class="cta-section"><div class="cta-text">选择1个方法从今天开始</div></div>
+</div>
+
+  <div class="slide-footer">
+    <div class="slide-number">14</div>
+    <div class="slide-tag">系列一 · 个人成长</div>
+  </div>
+</div>
+<div class="slide theme-dark-gold" data-slide="15">
+  <div class="deco deco-circle deco-circle-1"></div>
+  <div class="deco deco-circle deco-circle-2"></div>
+  <div class="deco deco-dots"></div>
+<div class="slide-inner">
+  <div class="main-title">一句话回顾</div>
+  <div class="chain-list">
+    <div class="chain-step">Step 1 → 收入多元化</div>
+    <div class="chain-arrow">↓</div>
+    <div class="chain-step">Step 2 → 提高储蓄率</div>
+    <div class="chain-arrow">↓</div>
+    <div class="chain-step">Step 3 → 投资复利</div>
+  </div>
+  <div class="cta-section"><div class="cta-text">收藏这篇，下次想买时翻看</div></div>
+</div>
+
+  <div class="slide-footer">
+    <div class="slide-number">15</div>
+    <div class="slide-tag">系列一 · 个人成长</div>
+  </div>
+</div>
+</body>
+</html>

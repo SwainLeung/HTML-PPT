@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<style>
+:root {
+  --bg: #000000;
+  --surface: #111111;
+  --ink: #ffffff;
+  --muted: #888888;
+  --accent: #ffd700;
+  --radius: 12px;
+  --safe-top: 80px;
+  --safe-bottom: 80px;
+  --safe-left: 60px;
+  --safe-right: 60px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40px 20px;
+  gap: 60px;
+}
+
+.slide {
+  width: 540px;
+  height: 960px;
+  background: var(--surface);
+  border-radius: var(--radius);
+  position: relative;
+  overflow: hidden;
+  flex-shrink: 0;
+  border: 1px solid #222;
+}
+
+.slide-inner {
+  padding: calc(var(--safe-top) + 40px) var(--safe-left) 0 var(--safe-left);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.series-tag {
+  font-size: 12px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 20px;
+}
+
+.step-badge {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  width: fit-content;
+  margin-bottom: 20px;
+  background: rgba(255,215,0,0.20);
+  color: var(--accent);
+  border: 1px solid rgba(255,215,0,0.4);
+}
+
+.main-title {
+  font-size: 42px;
+  font-weight: 800;
+  line-height: 1.25;
+  margin-bottom: 16px;
+}
+
+.main-title .highlight {
+  color: #ffd700;
+}
+
+.subtitle {
+  font-size: 20px;
+  color: var(--muted);
+  line-height: 1.5;
+  margin-bottom: 40px;
+}
+
+.insight-text {
+  font-size: 18px;
+  color: var(--muted);
+  line-height: 1.6;
+  margin-bottom: 30px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+
+.frames-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: auto;
+  margin-bottom: 40px;
+}
+
+.frame-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 15px;
+  color: var(--muted);
+}
+
+.frame-num {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.10);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.bullet-list {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin-bottom: 30px;
+}
+
+.bullet-item {
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--ink);
+}
+
+.example-box {
+  margin-top: auto;
+  padding: 18px;
+  background: rgba(255,255,255,0.05);
+  border-radius: 12px;
+  border-left: 3px solid #ffd700;
+}
+
+.example-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+.hook-quote {
+  font-size: 16px;
+  font-style: italic;
+  color: #ffd700;
+  padding: 16px;
+  border-left: 3px solid #ffd700;
+  background: rgba(255,215,0,0.10);
+  border-radius: 0 8px 8px 0;
+  line-height: 1.5;
+  margin-top: auto;
+  margin-bottom: 40px;
+}
+
+.chain-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin-bottom: 30px;
+}
+
+.chain-step {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 8px 0;
+}
+
+.chain-arrow {
+  text-align: center;
+  color: var(--muted);
+  font-size: 20px;
+  padding: 4px 0;
+}
+
+.cta-section {
+  margin-top: auto;
+  text-align: center;
+  padding: 24px;
+  border-top: 1px solid rgba(255,255,255,0.10);
+}
+
+.cta-text {
+  font-size: 16px;
+  color: var(--accent);
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.slide-footer {
+  position: absolute;
+  bottom: var(--safe-bottom);
+  left: var(--safe-left);
+  right: var(--safe-right);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.slide-number {
+  font-size: 48px;
+  font-weight: 800;
+  opacity: 0.15;
+  line-height: 1;
+}
+
+.slide-tag {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--muted);
+}
+
+.deco { pointer-events: none; }
+
+.deco-circle {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.08);
+}
+
+.deco-circle-1 {
+  width: 300px; height: 300px;
+  top: -100px; right: -100px;
+}
+
+.deco-circle-2 {
+  width: 200px; height: 200px;
+  bottom: 100px; left: -80px;
+}
+
+.deco-dots {
+  position: absolute;
+  bottom: 120px; right: var(--safe-left);
+  display: grid;
+  grid-template-columns: repeat(5, 8px);
+  gap: 8px;
+  opacity: 0.15;
+}
+
+.deco-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--ink);
+}
+
+.highlight { color: #ffd700; }
+
+</style>
+</head>
+<body>
+<div class="slide theme-dark-gold" data-slide="1">
+  <div class="deco deco-circle deco-circle-1"></div>
+  <div class="deco deco-circle deco-circle-2"></div>
+  <div class="deco deco-dots"></div>
+<div class="slide-inner">
+  <div class="series-tag">观点输出系列 #02</div>
+  <div class="main-title">5个AI工具&lt;br&gt;每天省2小时&lt;br&gt;&lt;span class="highlight"&gt;免费&lt;/span&gt;</div>
+  <div class="subtitle">不是取代你，是让你更强。掌握这些工具，你就是团队里最高效的人。</div>
+  <div class="frames-list">
+    <div class="frame-item"><span class="frame-num">1</span><span>1. ChatGPT/Claude — 写作/分析/编程助手</span></div>
+    <div class="frame-item"><span class="frame-num">2</span><span>2. Notion AI — 知识管理+项目管理</span></div>
+    <div class="frame-item"><span class="frame-num">3</span><span>3. Midjourney/DALL-E — 图像生成</span></div>
+  </div>
+  <div class="hook-quote">"AI不会取代你，但会用AI的人会"</div>
+</div>
+
+  <div class="slide-footer">
+    <div class="slide-number">1</div>
+    <div class="slide-tag">系列一 · 个人成长</div>
+  </div>
+</div>
+<div class="slide theme-dark-gold" data-slide="2">
+  <div class="deco deco-circle deco-circle-1"></div>
+  <div class="deco deco-circle deco-circle-2"></div>
+  <div class="deco deco-dots"></div>
+<div class="slide-inner">
+  <div class="series-tag">观点输出系列 #02</div>
+  <div class="main-title">5个AI工具&lt;br&gt;&lt;span class="highlight"&gt;每天省2小时&lt;/span&gt;</div>
+  <div class="subtitle">从写作到设计，从编程到研究，AI已经可以替代80%的重复性工作。</div>
+  <div class="frames-list">
+    <div class="frame-item"><span class="frame-num">1</span><span>1. 写作：ChatGPT/Claude — 写文案/邮件/报告</span></div>
+    <div class="frame-item"><span class="frame-num">2</span><span>2. 研究：Perplexity — 快速获取高质量信息</span></div>
+    <div class="frame-item"><span class="frame-num">3</span><span>3. 设计：Midjourney — 一键生成配图</span></div>
+  </div>
+  <div class="hook-quote">"工具决定效率上限"</div>
+</div>
+
+  <div class="slide-footer">
+    <div class="slide-number">2</div>
+    <div class="slide-tag">系列一 · 个人成长</div>
+  </div>
+</div>
+<div class="slide theme-dark-gold" data-slide="3">
+  <div class="deco deco-circle deco-circle-1"></div>
+  <div class="deco deco-circle deco-circle-2"></div>
+  <div class="deco deco-dots"></div>
+<div class="slide-inner">
+  <div class="series-tag">观点输出系列 #02</div>
+  <div class="main-title">真相：&lt;br&gt;&lt;span class="highlight"&gt;你不是在偷懒&lt;/span&gt;</div>
+  <div class="subtitle">你在用杠杆。就像计算器没有让数学家变懒，AI让你把时间花在真正重要的事上。</div>
+  <div class="bullet-list">
+    <div class="bullet-item">高效工作者平均每天花1.5小时在AI工具上</div>
+    <div class="bullet-item">AI可以帮助完成：写作60%、研究70%、设计50%</div>
+    <div class="bullet-item">关键不是用什么工具，是怎么用</div>
+  </div>
+  <div class="hook-quote">"AI不是替代，是放大"</div>
+</div>
+
+  <div class="slide-footer">
+    <div class="slide-number">3</div>
+    <div class="slide-tag">系列一 · 个人成长</div>
+  </div>
+</div>
+<div class="slide theme-dark-gold" data-slide="4">
+  <div class="deco deco-circle deco-circle-1"></div>
+  <div class="deco deco-circle deco-circle-2"></div>
+  <div class="deco deco-dots"></div>
+<div class="slide-inner">
+  <div class="step-badge">STEP 1 / 3</div>
+  <div class="main-title">写作AI&lt;br&gt;&lt;span class="highlight"&gt;ChatGPT/Claude&lt;/span&gt;</div>
+  <div class="insight-text">AI写作工具不是替你写，是帮你写得更快更好。从草稿到润色，AI可以覆盖写作全流程。</div>
+  <div class="bullet-list">
+    <div class="bullet-item">✍️ 起草：给主题和要点，AI生成初稿</div>
+    <div class="bullet-item">📝 润色：调整语气/风格/长度</div>
+    <div class="bullet-item">🔍 校对：语法/逻辑/一致性检查</div>
+  </div>
+  <div class="example-box"><div class="example-label">示例</div><div>"帮我写一封商务邮件，语气专业但不生硬，表达感谢并邀请下次合作" → 30秒出稿。</div></div>
+</div>
+
+  <div class="slide-footer">
+    <div class="slide-number">4</div>
+    <div class="slide-tag">系列一 · 个人成长</div>
+  </div>
+</div>
+<div class="slide theme-dark-gold" data-slide="5">
+  <div class="deco deco-circle deco-circle-1"></div>
+  <div class="deco deco-circle deco-circle-2"></div>
+  <div class="deco deco-dots"></div>
+<div class="slide-inner">
+  <div class="step-badge">STEP 1 / 3</div>
+  <div class="main-title">写作AI&lt;br&gt;&lt;span class="highlight"&gt;提示词技巧&lt;/span&gt;</div>
+  <div class="insight-text">好提示词 = 好结果。</div>
+  <div class="bullet-list">
+    <div class="bullet-item">🎯 角色设定："你是一个资深编辑..."</div>
+    <div class="bullet-item">📋 具体要求："写300字，分3段，每段一个要点"</div>
+    <div class="bullet-item">🔄 迭代优化："这个版本太正式，改成更轻松的语气"</div>
+  </div>
+  <div class="example-box"><div class="example-label">示例</div><div>"写一段产品介绍" → 差。"写一段面向年轻职场人的 productivity app 介绍，语气轻松有趣，突出3个核心功能" → 好。</div></div>
+</div>
+
+  <div class="slide-footer">
+    <div class="slide-number">5</div>
+    <div class="slide-tag">系列一 · 个人成长</div>
+  </div>
+</div>
+<div class="slide theme-dark-gold" data-slide="6">
+  <div class="deco deco-circle deco-circle-1"></div>
+  <div class="deco deco-circle deco-circle-2"></div>
+  <div class="deco deco-dots"></div>
+<div class="slide-inner">
+  <div class="step-badge">STEP 1 / 3</div>
+  <div class="main-title">写作AI&lt;br&gt;&lt;span class="highlight"&gt;常见场景&lt;/span&gt;</div>
+  <div class="insight-text">AI写作最适合的场景：</div>
+  <div class="bullet-list">
+    <div class="bullet-item">📧 邮件/消息：回复模板、商务沟通</div>
+    <div class="bullet-item">📰 社交媒体：推文/微博/小红书文案</div>
+    <div class="bullet-item">📊 报告/PPT：数据解读、结构化输出</div>
+    <div class="bullet-item">📖 博客/文章：大纲→初稿→润色</div>
+  </div>
+  <div class="example-box"><div class="example-label">示例</div><div>每天节省1小时写作时间 = 每周5小时 = 每月20小时 = 每年240小时。</div></div>
+</div>
+
+  <div class="slide-footer">
+    <div class="slide-number">6</div>
+    <div class="slide-tag">系列一 · 个人成长</div>
+  </div>
+</div>
+<div class="slide theme-dark-gold" data-slide="7">
+  <div class="deco deco-circle deco-circle-1"></div>
+  <div class="deco deco-circle deco-circle-2"></div>
+  <div class="deco deco-dots"></div>
+<div class="slide-inner">
+  <div class="step-badge">STEP 2 / 3</div>
+  <div class="main-title">研究AI&lt;br&gt;&lt;span class="highlight"&gt;Perplexity&lt;/span&gt;</div>
+  <div class="insight-text">传统搜索给你10个链接，你需要自己判断哪个有用。Perplexity直接给你答案+引用来源，节省80%的研究时间。</div>
+  <div class="bullet-list">
+    <div class="bullet-item">🔎 直接回答：不是链接列表，是完整答案</div>
+    <div class="bullet-item">📚 引用来源：每个论点都有出处</div>
+    <div class="bullet-item">⚡ 速度：30秒完成过去30分钟的研究</div>
+  </div>
+  <div class="example-box"><div class="example-label">示例</div><div>"2024年远程工作趋势" → 直接得到结构化总结+数据来源。</div></div>
+</div>
+
+  <div class="slide-footer">
+    <div class="slide-number">7</div>
+    <div class="slide-tag">系列一 · 个人成长</div>
+  </div>
+</div>
+<div class="slide theme-dark-gold" data-slide="8">
+  <div class="deco deco-circle deco-circle-1"></div>
+  <div class="deco deco-circle deco-circle-2"></div>
+  <div class="deco deco-dots"></div>
+<div class="slide-inner">
+  <div class="step-badge">STEP 2 / 3</div>
+  <div class="main-title">研究AI&lt;br&gt;&lt;span class="highlight"&gt;高效研究流程&lt;/span&gt;</div>
+  <div class="insight-text">用AI加速你的研究过程。</div>
+  <div class="bullet-list">
+    <div class="bullet-item">📝 定义问题：明确你要找什么</div>
+    <div class="bullet-item">🔍 AI搜索：获取初步答案和来源</div>
+    <div class="bullet-item">📊 交叉验证：检查2-3个来源</div>
+    <div class="bullet-item">📋 整理输出：让AI帮你总结</div>
+  </div>
+  <div class="example-box"><div class="example-label">示例</div><div>做市场调研：AI搜索 → 获取数据 → AI总结为表格 → 人工审核。</div></div>
+</div>
+
+  <div class="slide-footer">
+    <div class="slide-number">8</div>
+    <div class="slide-tag">系列一 · 个人成长</div>
+  </div>
+</div>
+<div class="slide theme-dark-gold" data-slide="9">
+  <div class="deco deco-circle deco-circle-1"></div>
+  <div class="deco deco-circle deco-circle-2"></div>
+  <div class="deco deco-dots"></div>
+<div class="slide-inner">
+  <div class="step-badge">STEP 2 / 3</div>
+  <div class="main-title">研究AI&lt;br&gt;&lt;span class="highlight"&gt;对比案例&lt;/span&gt;</div>
+  <div class="insight-text">传统搜索 vs AI搜索：</div>
+  <div class="bullet-list">
+    <div class="bullet-item">❌ 传统：搜关键词 → 打开10个链接 → 阅读全文 → 总结</div>
+    <div class="bullet-item">✅ AI：提问 → 获得答案+来源 → 追问细节</div>
+    <div class="bullet-item">⏱️ 时间：传统30分钟 → AI 3分钟</div>
+    <div class="bullet-item">📈 质量：AI答案通常更结构化、更全面</div>
+  </div>
+  <div class="example-box"><div class="example-label">示例</div><div>用Perplexity做竞品分析：输入"XX行业的Top5玩家及其优劣势"，30秒得到完整回答。</div></div>
+</div>
+
+  <div class="slide-footer">
+    <div class="slide-number">9</div>
+    <div class="slide-tag">系列一 · 个人成长</div>
+  </div>
+</div>
+<div class="slide theme-dark-gold" data-slide="10">
+  <div class="deco deco-circle deco-circle-1"></div>
+  <div class="deco deco-circle deco-circle-2"></div>
+  <div class="deco deco-dots"></div>
+<div class="slide-inner">
+  <div class="step-badge">STEP 3 / 3</div>
+  <div class="main-title">设计AI&lt;br&gt;&lt;span class="highlight"&gt;Midjourney/DALL-E&lt;/span&gt;</div>
+  <div class="insight-text">不需要设计师，AI可以在30秒内生成高质量配图。从概念图到成品，AI正在改变视觉内容创作。</div>
+  <div class="bullet-list">
+    <div class="bullet-item">🎨 配图生成：文字描述 → 图片</div>
+    <div class="bullet-item">📐 布局设计：AI生成排版方案</div>
+    <div class="bullet-item">🖼️ 风格迁移：统一视觉风格</div>
+  </div>
+  <div class="example-box"><div class="example-label">示例</div><div>"dark theme dashboard UI, minimalist, blue accent" → 30秒出4张设计方案。</div></div>
+</div>
+
+  <div class="slide-footer">
+    <div class="slide-number">10</div>
+    <div class="slide-tag">系列一 · 个人成长</div>
+  </div>
+</div>
+<div class="slide theme-dark-gold" data-slide="11">
+  <div class="deco deco-circle deco-circle-1"></div>
+  <div class="deco deco-circle deco-circle-2"></div>
+  <div class="deco deco-dots"></div>
+<div class="slide-inner">
+  <div class="step-badge">STEP 3 / 3</div>
+  <div class="main-title">设计AI&lt;br&gt;&lt;span class="highlight"&gt;提示词公式&lt;/span&gt;</div>
+  <div class="insight-text">好的AI绘画提示词结构。</div>
+  <div class="bullet-list">
+    <div class="bullet-item">🎯 主体：描述主要元素</div>
+    <div class="bullet-item">🎨 风格：写实/插画/极简/赛博朋克</div>
+    <div class="bullet-item">🌈 配色：颜色方案</div>
+    <div class="bullet-item">📐 构图：视角/比例/布局</div>
+    <div class="bullet-item">✨ 细节：光线/质感/氛围</div>
+  </div>
+  <div class="example-box"><div class="example-label">示例</div><div>"A cozy reading nook, warm lighting, watercolor style, soft pastel colors, wide angle view" → 高质量插画。</div></div>
+</div>
+
+  <div class="slide-footer">
+    <div class="slide-number">11</div>
+    <div class="slide-tag">系列一 · 个人成长</div>
+  </div>
+</div>
+<div class="slide theme-dark-gold" data-slide="12">
+  <div class="deco deco-circle deco-circle-1"></div>
+  <div class="deco deco-circle deco-circle-2"></div>
+  <div class="deco deco-dots"></div>
+<div class="slide-inner">
+  <div class="step-badge">STEP 3 / 3</div>
+  <div class="main-title">设计AI&lt;br&gt;&lt;span class="highlight"&gt;实用场景&lt;/span&gt;</div>
+  <div class="insight-text">AI设计在哪些场景最有用：</div>
+  <div class="bullet-list">
+    <div class="bullet-item">📱 社交媒体配图：封面/海报/信息图</div>
+    <div class="bullet-item">📊 演示文稿：背景图/图标/插图</div>
+    <div class="bullet-item">🌐 网站设计：banner/hero image</div>
+    <div class="bullet-item">📦 产品设计：概念图/用户界面原型</div>
+  </div>
+  <div class="example-box"><div class="example-label">示例</div><div>用AI生成100张配图，比请设计师便宜90%，速度快10倍。</div></div>
+</div>
+
+  <div class="slide-footer">
+    <div class="slide-number">12</div>
+    <div class="slide-tag">系列一 · 个人成长</div>
+  </div>
+</div>
+<div class="slide theme-dark-gold" data-slide="13">
+  <div class="deco deco-circle deco-circle-1"></div>
+  <div class="deco deco-circle deco-circle-2"></div>
+  <div class="deco deco-dots"></div>
+<div class="slide-inner">
+  <div class="main-title">一句话回顾</div>
+  <div class="chain-list">
+    <div class="chain-step">Step 1 → 写作AI</div>
+    <div class="chain-arrow">↓</div>
+    <div class="chain-step">Step 2 → 研究AI</div>
+    <div class="chain-arrow">↓</div>
+    <div class="chain-step">Step 3 → 设计AI</div>
+  </div>
+  <div class="cta-section"><div class="cta-text">选择1个工具今天开始用</div></div>
+</div>
+
+  <div class="slide-footer">
+    <div class="slide-number">13</div>
+    <div class="slide-tag">系列一 · 个人成长</div>
+  </div>
+</div>
+<div class="slide theme-dark-gold" data-slide="14">
+  <div class="deco deco-circle deco-circle-1"></div>
+  <div class="deco deco-circle deco-circle-2"></div>
+  <div class="deco deco-dots"></div>
+<div class="slide-inner">
+  <div class="main-title">核心洞察</div>
+  <div class="chain-list">
+    <div class="chain-step">Step 1 → 写作AI</div>
+    <div class="chain-arrow">↓</div>
+    <div class="chain-step">Step 2 → 研究AI</div>
+    <div class="chain-arrow">↓</div>
+    <div class="chain-step">Step 3 → 设计AI</div>
+  </div>
+  <div class="cta-section"><div class="cta-text">选择1个工具今天开始用</div></div>
+</div>
+
+  <div class="slide-footer">
+    <div class="slide-number">14</div>
+    <div class="slide-tag">系列一 · 个人成长</div>
+  </div>
+</div>
+<div class="slide theme-dark-gold" data-slide="15">
+  <div class="deco deco-circle deco-circle-1"></div>
+  <div class="deco deco-circle deco-circle-2"></div>
+  <div class="deco deco-dots"></div>
+<div class="slide-inner">
+  <div class="main-title">一句话回顾</div>
+  <div class="chain-list">
+    <div class="chain-step">Step 1 → 写作AI</div>
+    <div class="chain-arrow">↓</div>
+    <div class="chain-step">Step 2 → 研究AI</div>
+    <div class="chain-arrow">↓</div>
+    <div class="chain-step">Step 3 → 设计AI</div>
+  </div>
+  <div class="cta-section"><div class="cta-text">收藏这篇，下次工作时翻看</div></div>
+</div>
+
+  <div class="slide-footer">
+    <div class="slide-number">15</div>
+    <div class="slide-tag">系列一 · 个人成长</div>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,22 @@
+# Generated decks, screenshots, reports and local run state
+output/
+build/output/
+*.png
+*.jpg
+*.jpeg
+*.webp
+.pipeline.lock
+.pipeline/
+.hermes/
+
+# Python caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+
+# Local environment/editor files
+.venv/
+.env
+.DS_Store
+Thumbs.db

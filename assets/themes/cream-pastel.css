@@ -1,0 +1,27 @@
+/* theme: cream-pastel — 奶油温柔 · 高级感 */
+/* 奶油白豆沙粉抹茶绿的温柔高级风 */
+/* 浅色 · 沉静 */
+:root{
+  --bg:#FBF7F2;
+  --bg-soft:#ffffff;
+  --surface:#FBF7F2;
+  --surface-2:#F4E9E8;
+  --text-1:#222222;
+  --text-2:#222222;
+  --text-3:#9A9488;
+  --accent:#A3B18A;
+  --accent-2:#C9A876;
+  --accent-3:#C9A876;
+  --good:#A3B18A;
+  --warn:#C9A876;
+  --bad:#A3B18A;
+  --grad:linear-gradient(135deg,#A3B18A,#C9A876 55%,#C9A876);
+  --grad-soft:linear-gradient(135deg,#ffffff,#FBF7F2);
+  --shadow:0 4px 12px rgba(0,0,0,.1);
+  --shadow-lg:0 12px 30px rgba(0,0,0,.15);
+  --border:rgba(0,0,0,.1);
+  --border-strong:rgba(0,0,0,.22);
+  --radius:12px;--radius-sm:8px;--radius-lg:20px;
+  --font-sans:'Noto Serif SC','Songti SC','STSong',serif;
+  --font-display:'Noto Serif SC','STKaiti','Songti SC',serif;
+}

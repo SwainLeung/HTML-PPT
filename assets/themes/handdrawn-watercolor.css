@@ -1,0 +1,27 @@
+/* theme: handdrawn-watercolor — 治愈手绘水彩 */
+/* 低饱和暖色与海洋蓝交织，治愈感从纸面上流淌而出 */
+/* 自然 · 有机 */
+:root{
+  --bg:#87CEEB;
+  --bg-soft:#F5F5DC;
+  --surface:#87CEEB;
+  --surface-2:#888888;
+  --text-1:#222222;
+  --text-2:#222222;
+  --text-3:#888888;
+  --accent:#FF7F50;
+  --accent-2:#FF7F50;
+  --accent-3:#FF7F50;
+  --good:#FF7F50;
+  --warn:#FF7F50;
+  --bad:#FF7F50;
+  --grad:linear-gradient(135deg,#FF7F50,#FF7F50 55%,#FF7F50);
+  --grad-soft:linear-gradient(135deg,#F5F5DC,#87CEEB);
+  --shadow:0 4px 12px rgba(0,0,0,.4);
+  --shadow-lg:0 12px 30px rgba(0,0,0,.6);
+  --border:rgba(255,255,255,.12);
+  --border-strong:rgba(255,255,255,.24);
+  --radius:12px;--radius-sm:8px;--radius-lg:20px;
+  --font-sans:'Inter','Noto Sans SC',sans-serif;
+  --font-display:'ZCOOL XiaoWei','Ma Shan Zheng','Noto Sans SC',cursive;
+}

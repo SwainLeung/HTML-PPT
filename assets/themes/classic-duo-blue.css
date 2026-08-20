@@ -1,0 +1,27 @@
+/* theme: classic-duo-blue — 经典双色·米黄深蓝 */
+/* 暖米黄配深海蓝，高级沉稳书卷气 */
+/* 浅色 · 沉静 */
+:root{
+  --bg:#F9F2E0;
+  --bg-soft:#FCF6E8;
+  --surface:#F9F2E0;
+  --surface-2:#888888;
+  --text-1:#0D3D6E;
+  --text-2:#2C2416;
+  --text-3:#888888;
+  --accent:#1660AB;
+  --accent-2:#B8860B;
+  --accent-3:#B8860B;
+  --good:#1660AB;
+  --warn:#B8860B;
+  --bad:#1660AB;
+  --grad:linear-gradient(135deg,#1660AB,#B8860B 55%,#B8860B);
+  --grad-soft:linear-gradient(135deg,#FCF6E8,#F9F2E0);
+  --shadow:0 4px 12px rgba(0,0,0,.1);
+  --shadow-lg:0 12px 30px rgba(0,0,0,.15);
+  --border:rgba(0,0,0,.1);
+  --border-strong:rgba(0,0,0,.22);
+  --radius:12px;--radius-sm:8px;--radius-lg:20px;
+  --font-sans:'Noto Serif SC','Songti SC','STSong',serif;
+  --font-display:'Noto Serif SC','STKaiti','Songti SC',serif;
+}

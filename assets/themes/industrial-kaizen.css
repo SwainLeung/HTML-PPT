@@ -1,0 +1,27 @@
+/* theme: industrial-kaizen — 表格 · 现代周报 */
+/* 克制的中性色表格驱动商务风 */
+/* 浅色 · 沉静 */
+:root{
+  --bg:#FBFAF6;
+  --bg-soft:#ffffff;
+  --surface:#FBFAF6;
+  --surface-2:#EDE9DC;
+  --text-1:#1F1E1A;
+  --text-2:#2A2924;
+  --text-3:#8B8478;
+  --accent:#3366ff;
+  --accent-2:#3366ff;
+  --accent-3:#3366ff;
+  --good:#3366ff;
+  --warn:#3366ff;
+  --bad:#3366ff;
+  --grad:linear-gradient(135deg,#3366ff,#3366ff 55%,#3366ff);
+  --grad-soft:linear-gradient(135deg,#ffffff,#FBFAF6);
+  --shadow:0 4px 12px rgba(0,0,0,.1);
+  --shadow-lg:0 12px 30px rgba(0,0,0,.15);
+  --border:rgba(0,0,0,.1);
+  --border-strong:rgba(0,0,0,.22);
+  --radius:12px;--radius-sm:8px;--radius-lg:20px;
+  --font-sans:'Fira Code','JetBrains Mono','Noto Sans SC',monospace;
+  --font-display:'Space Mono','Fira Code',monospace;
+}

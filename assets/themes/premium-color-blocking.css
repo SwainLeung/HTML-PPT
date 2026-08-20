@@ -1,0 +1,27 @@
+/* theme: premium-color-blocking — 高级撞色 */
+/* 暖橙撞墨蓝的时尚编辑大片气质 */
+/* 大胆 · 杂志 */
+:root{
+  --bg:#ffffff;
+  --bg-soft:#ffffff;
+  --surface:#ffffff;
+  --surface-2:#F4EFE6;
+  --text-1:#1B2A4A;
+  --text-2:#0F3B4C;
+  --text-3:#EDE4D3;
+  --accent:#FF6B47;
+  --accent-2:#F5A623;
+  --accent-3:#E63946;
+  --good:#FF6B47;
+  --warn:#F5A623;
+  --bad:#FF6B47;
+  --grad:linear-gradient(135deg,#FF6B47,#F5A623 55%,#E63946);
+  --grad-soft:linear-gradient(135deg,#ffffff,#ffffff);
+  --shadow:0 4px 12px rgba(0,0,0,.1);
+  --shadow-lg:0 12px 30px rgba(0,0,0,.15);
+  --border:rgba(0,0,0,.1);
+  --border-strong:rgba(0,0,0,.22);
+  --radius:12px;--radius-sm:8px;--radius-lg:20px;
+  --font-sans:'Playfair Display','Noto Serif SC',serif;
+  --font-display:'Playfair Display','Noto Serif SC',serif;
+}

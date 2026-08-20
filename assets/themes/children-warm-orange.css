@@ -1,0 +1,27 @@
+/* theme: children-warm-orange — 童趣橙暖 */
+/* 活泼可爱的儿童节橙暖风 */
+/* 暖色 · 童趣 */
+:root{
+  --bg:#FFADDD;
+  --bg-soft:#A6B0FF;
+  --surface:#FFADDD;
+  --surface-2:#888888;
+  --text-1:#5A3A1A;
+  --text-2:#222222;
+  --text-3:#888888;
+  --accent:#FF7F00;
+  --accent-2:#FFA500;
+  --accent-3:#70D422;
+  --good:#FF7F00;
+  --warn:#FFA500;
+  --bad:#FF7F00;
+  --grad:linear-gradient(135deg,#FF7F00,#FFA500 55%,#70D422);
+  --grad-soft:linear-gradient(135deg,#A6B0FF,#FFADDD);
+  --shadow:0 4px 12px rgba(0,0,0,.1);
+  --shadow-lg:0 12px 30px rgba(0,0,0,.15);
+  --border:rgba(0,0,0,.1);
+  --border-strong:rgba(0,0,0,.22);
+  --radius:12px;--radius-sm:8px;--radius-lg:20px;
+  --font-sans:'Inter','Noto Sans SC',sans-serif;
+  --font-display:'ZCOOL XiaoWei','Ma Shan Zheng','Noto Sans SC',cursive;
+}

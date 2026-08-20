@@ -1,0 +1,27 @@
+/* theme: dopamine-clash — 多巴胺活力撞色 */
+/* 淡紫亮绿玫粉的高饱和年轻撞色 */
+/* 活力 · 创意 */
+:root{
+  --bg:#FFFFFF;
+  --bg-soft:#ffffff;
+  --surface:#FFFFFF;
+  --surface-2:#888888;
+  --text-1:#000000;
+  --text-2:#222222;
+  --text-3:#888888;
+  --accent:#A299F4;
+  --accent-2:#CCEC6D;
+  --accent-3:#F454AE;
+  --good:#A299F4;
+  --warn:#CCEC6D;
+  --bad:#A299F4;
+  --grad:linear-gradient(135deg,#A299F4,#CCEC6D 55%,#F454AE);
+  --grad-soft:linear-gradient(135deg,#ffffff,#FFFFFF);
+  --shadow:0 4px 12px rgba(0,0,0,.1);
+  --shadow-lg:0 12px 30px rgba(0,0,0,.15);
+  --border:rgba(0,0,0,.1);
+  --border-strong:rgba(0,0,0,.22);
+  --radius:12px;--radius-sm:8px;--radius-lg:20px;
+  --font-sans:'Noto Serif SC','Songti SC','STSong',serif;
+  --font-display:'Noto Serif SC','STKaiti','Songti SC',serif;
+}

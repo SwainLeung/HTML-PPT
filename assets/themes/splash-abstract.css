@@ -1,0 +1,27 @@
+/* theme: splash-abstract — 泼彩抽象·多巴胺 */
+/* 五色泼墨多巴胺，张扬活力创意 */
+/* 活力 · 创意 */
+:root{
+  --bg:#FFFFFF;
+  --bg-soft:#FFF8F0;
+  --surface:#FFFFFF;
+  --surface-2:#888888;
+  --text-1:#1A1A2E;
+  --text-2:#2D1B69;
+  --text-3:#888888;
+  --accent:#FF4500;
+  --accent-2:#FF1493;
+  --accent-3:#9370DB;
+  --good:#FF4500;
+  --warn:#FF1493;
+  --bad:#FF4500;
+  --grad:linear-gradient(135deg,#FF4500,#FF1493 55%,#9370DB);
+  --grad-soft:linear-gradient(135deg,#FFF8F0,#FFFFFF);
+  --shadow:0 4px 12px rgba(0,0,0,.1);
+  --shadow-lg:0 12px 30px rgba(0,0,0,.15);
+  --border:rgba(0,0,0,.1);
+  --border-strong:rgba(0,0,0,.22);
+  --radius:12px;--radius-sm:8px;--radius-lg:20px;
+  --font-sans:'Playfair Display','Noto Serif SC',serif;
+  --font-display:'Playfair Display','Noto Serif SC',serif;
+}

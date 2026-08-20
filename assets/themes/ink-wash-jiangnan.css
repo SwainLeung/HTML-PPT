@@ -1,0 +1,27 @@
+/* theme: ink-wash-jiangnan — 水墨江南 */
+/* 水墨意境，江南烟雨的东方诗意 */
+/* 浅色 · 沉静 */
+:root{
+  --bg:#F5F5DC;
+  --bg-soft:#FAF7F0;
+  --surface:#F5F5DC;
+  --surface-2:#A9A9A9;
+  --text-1:#1A1A1A;
+  --text-2:#000000;
+  --text-3:#696969;
+  --accent:#8FBC8F;
+  --accent-2:#6B8E6B;
+  --accent-3:#DC143C;
+  --good:#8FBC8F;
+  --warn:#6B8E6B;
+  --bad:#8FBC8F;
+  --grad:linear-gradient(135deg,#8FBC8F,#6B8E6B 55%,#DC143C);
+  --grad-soft:linear-gradient(135deg,#FAF7F0,#F5F5DC);
+  --shadow:0 4px 12px rgba(0,0,0,.1);
+  --shadow-lg:0 12px 30px rgba(0,0,0,.15);
+  --border:rgba(0,0,0,.1);
+  --border-strong:rgba(0,0,0,.22);
+  --radius:12px;--radius-sm:8px;--radius-lg:20px;
+  --font-sans:'Noto Serif SC','Songti SC','STSong',serif;
+  --font-display:'Noto Serif SC','STKaiti','Songti SC',serif;
+}

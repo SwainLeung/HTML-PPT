@@ -1,0 +1,4 @@
+[submodule "1HTMLPPThtml-ppt-skill"]
+	path = 1HTMLPPThtml-ppt-skill
+	url = https://github.com/lewislulu/html-ppt-skill.git
+	ignore = dirty

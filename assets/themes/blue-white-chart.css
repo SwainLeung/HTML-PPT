@@ -1,0 +1,27 @@
+/* theme: blue-white-chart — 蓝白商务图表 */
+/* 冷静专业的数据汇报风 */
+/* 浅色 · 沉静 */
+:root{
+  --bg:#A0B8E2;
+  --bg-soft:#B4C6E7;
+  --surface:#A0B8E2;
+  --surface-2:#404040;
+  --text-1:#000000;
+  --text-2:#262626;
+  --text-3:#888888;
+  --accent:#305598;
+  --accent-2:#4472C4;
+  --accent-3:#5B80D1;
+  --good:#305598;
+  --warn:#4472C4;
+  --bad:#305598;
+  --grad:linear-gradient(135deg,#305598,#4472C4 55%,#5B80D1);
+  --grad-soft:linear-gradient(135deg,#B4C6E7,#A0B8E2);
+  --shadow:0 4px 12px rgba(0,0,0,.1);
+  --shadow-lg:0 12px 30px rgba(0,0,0,.15);
+  --border:rgba(0,0,0,.1);
+  --border-strong:rgba(0,0,0,.22);
+  --radius:12px;--radius-sm:8px;--radius-lg:20px;
+  --font-sans:'Inter','Noto Sans SC',sans-serif;
+  --font-display:'ZCOOL XiaoWei','Ma Shan Zheng','Noto Sans SC',cursive;
+}

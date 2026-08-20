@@ -1,0 +1,29 @@
+# HTML PPT Studio — Harness Rules
+
+## 规则清单
+
+### P0 Core Rules (Must Obey)
+
+| ID  | Rule                     | Description                                          |
+|-----|--------------------------|------------------------------------------------------|
+| 001 | template-first           | Always start from a template, never author from scratch |
+| 002 | token-driven-design      | Use CSS variables, never hardcode color values       |
+| 003 | keyboard-first-runtime   | Every deck must include runtime.js                   |
+| 004 | one-slide-per-page       | Each logical page = one .slide element               |
+| 005 | provide-notes            | Every slide must have <div class="notes"> script     |
+| 006 | presenter-mode-if-needed | User mentions speaking/presentation → use presenter-mode-reveal |
+
+### P1 Site Rules
+
+| ID  | Rule                     | Description                                          |
+|-----|--------------------------|------------------------------------------------------|
+| 101 | theme-selection-strategy | Recommend theme based on content type                |
+| 102 | animation-guidelines     | CSS anim vs Canvas FX selection                      |
+| 103 | chrome-render-export     | PNG export via render.sh                             |
+
+### P2 Reference Rules
+
+| ID  | Rule                     | Description                                          |
+|-----|--------------------------|------------------------------------------------------|
+| 201 | design-philosophy        | Less is more, visual hierarchy, color discipline     |
+| 202 | layout-diversity         | Layout variety patterns                              |

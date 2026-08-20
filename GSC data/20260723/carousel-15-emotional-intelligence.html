@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<style>
+:root {
+  --bg: #fdf8f0;
+  --surface: #ffffff;
+  --ink: #2c2420;
+  --muted: #6b5e55;
+  --accent: #8b5e3c;
+  --radius: 12px;
+  --safe-top: 80px;
+  --safe-bottom: 80px;
+  --safe-left: 60px;
+  --safe-right: 60px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40px 20px;
+  gap: 60px;
+}
+
+.slide {
+  width: 540px;
+  height: 960px;
+  background: var(--surface);
+  border-radius: var(--radius);
+  position: relative;
+  overflow: hidden;
+  flex-shrink: 0;
+  border: 1px solid #222;
+}
+
+.slide-inner {
+  padding: calc(var(--safe-top) + 40px) var(--safe-left) 0 var(--safe-left);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.series-tag {
+  font-size: 12px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 20px;
+}
+
+.step-badge {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  width: fit-content;
+  margin-bottom: 20px;
+  background: rgba(139,94,60,0.12);
+  color: var(--accent);
+  border: 1px solid rgba(139,94,60,0.3);
+}
+
+.main-title {
+  font-size: 42px;
+  font-weight: 800;
+  line-height: 1.25;
+  margin-bottom: 16px;
+}
+
+.main-title .highlight {
+  color: #8b5e3c;
+}
+
+.subtitle {
+  font-size: 20px;
+  color: var(--muted);
+  line-height: 1.5;
+  margin-bottom: 40px;
+}
+
+.insight-text {
+  font-size: 18px;
+  color: var(--muted);
+  line-height: 1.6;
+  margin-bottom: 30px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+
+.frames-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: auto;
+  margin-bottom: 40px;
+}
+
+.frame-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 15px;
+  color: var(--muted);
+}
+
+.frame-num {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgba(139,94,60,0.10);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.bullet-list {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin-bottom: 30px;
+}
+
+.bullet-item {
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--ink);
+}
+
+.example-box {
+  margin-top: auto;
+  padding: 18px;
+  background: rgba(139,94,60,0.04);
+  border-radius: 12px;
+  border-left: 3px solid #8b5e3c;
+}
+
+.example-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+.hook-quote {
+  font-size: 16px;
+  font-style: italic;
+  color: #8b5e3c;
+  padding: 16px;
+  border-left: 3px solid #8b5e3c;
+  background: rgba(139,94,60,0.06);
+  border-radius: 0 8px 8px 0;
+  line-height: 1.5;
+  margin-top: auto;
+  margin-bottom: 40px;
+}
+
+.chain-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin-bottom: 30px;
+}
+
+.chain-step {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 8px 0;
+}
+
+.chain-arrow {
+  text-align: center;
+  color: var(--muted);
+  font-size: 20px;
+  padding: 4px 0;
+}
+
+.cta-section {
+  margin-top: auto;
+  text-align: center;
+  padding: 24px;
+  border-top: 1px solid rgba(44,36,32,0.08);
+}
+
+.cta-text {
+  font-size: 16px;
+  color: var(--accent);
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.slide-footer {
+  position: absolute;
+  bottom: var(--safe-bottom);
+  left: var(--safe-left);
+  right: var(--safe-right);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.slide-number {
+  font-size: 48px;
+  font-weight: 800;
+  opacity: 0.15;
+  line-height: 1;
+}
+
+.slide-tag {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--muted);
+}
+
+.deco { pointer-events: none; }
+
+.deco-circle {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid rgba(44,36,32,0.06);
+}
+
+.deco-circle-1 {
+  width: 300px; height: 300px;
+  top: -100px; right: -100px;
+}
+
+.deco-circle-2 {
+  width: 200px; height: 200px;
+  bottom: 100px; left: -80px;
+}
+
+.deco-dots {
+  position: absolute;
+  bottom: 120px; right: var(--safe-left);
+  display: grid;
+  grid-template-columns: repeat(5, 8px);
+  gap: 8px;
+  opacity: 0.15;
+}
+
+.deco-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--ink);
+}
+
+.highlight { color: #8b5e3c; }
+
+</style>
+</head>
+<body>
+<div class="slide theme-dark-gold" data-slide="1">
+  <div class="deco deco-circle deco-circle-1"></div>
+  <div class="deco deco-circle deco-circle-2"></div>
+  <div class="deco deco-dots"></div>
+<div class="slide-inner">
+  <div class="series-tag">内在成长系列 #03</div>
+  <div class="main-title">3个提升&lt;br&gt;情绪智力的方法&lt;br&gt;&lt;span class="highlight"&gt;高情商不是讨好&lt;/span&gt;</div>
+  <div class="subtitle">是理解自己、管理关系、做出更好决策的能力。</div>
+  <div class="frames-list">
+    <div class="frame-item"><span class="frame-num">1</span><span>1. 自我觉察 — 识别自己的情绪模式</span></div>
+    <div class="frame-item"><span class="frame-num">2</span><span>2. 情绪调节 — 不被情绪绑架</span></div>
+    <div class="frame-item"><span class="frame-num">3</span><span>3. 共情能力 — 读懂他人感受</span></div>
+  </div>
+  <div class="hook-quote">"情商决定你人生的高度"</div>
+</div>
+
+  <div class="slide-footer">
+    <div class="slide-number">1</div>
+    <div class="slide-tag">系列一 · 个人成长</div>
+  </div>
+</div>
+<div class="slide theme-dark-gold" data-slide="2">
+  <div class="deco deco-circle deco-circle-1"></div>
+  <div class="deco deco-circle deco-circle-2"></div>
+  <div class="deco deco-dots"></div>
+<div class="slide-inner">
+  <div class="series-tag">内在成长系列 #03</div>
+  <div class="main-title">3个提升&lt;br&gt;&lt;span class="highlight"&gt;情绪智力的方法&lt;/span&gt;</div>
+  <div class="subtitle">Daniel Goleman的情商理论：EQ &gt; IQ in predicting life success.</div>
+  <div class="frames-list">
+    <div class="frame-item"><span class="frame-num">1</span><span>1. 自我觉察 — 知道自己在想什么、感受什么</span></div>
+    <div class="frame-item"><span class="frame-num">2</span><span>2. 情绪调节 — 在刺激和回应之间选择</span></div>
+    <div class="frame-item"><span class="frame-num">3</span><span>3. 共情能力 — 理解他人的情绪和需求</span></div>
+  </div>
+  <div class="hook-quote">"能管理情绪的人，才能管理人生"</div>
+</div>
+
+  <div class="slide-footer">
+    <div class="slide-number">2</div>
+    <div class="slide-tag">系列一 · 个人成长</div>
+  </div>
+</div>
+<div class="slide theme-dark-gold" data-slide="3">
+  <div class="deco deco-circle deco-circle-1"></div>
+  <div class="deco deco-circle deco-circle-2"></div>
+  <div class="deco deco-dots"></div>
+<div class="slide-inner">
+  <div class="series-tag">内在成长系列 #03</div>
+  <div class="main-title">真相：&lt;br&gt;&lt;span class="highlight"&gt;智商不是成功的保证&lt;/span&gt;</div>
+  <div class="subtitle">哈佛研究：成功人士中，89%的高情商者 vs 只有11%的高智商者。情商是可以训练的。</div>
+  <div class="bullet-list">
+    <div class="bullet-item">高情商者薪资平均高29%</div>
+    <div class="bullet-item">情商决定领导力和人际关系质量</div>
+    <div class="bullet-item">情绪智力 = 自我觉察 + 自我管理 + 社会意识</div>
+  </div>
+  <div class="hook-quote">"先认识自己，再认识世界"</div>
+</div>
+
+  <div class="slide-footer">
+    <div class="slide-number">3</div>
+    <div class="slide-tag">系列一 · 个人成长</div>
+  </div>
+</div>
+<div class="slide theme-dark-gold" data-slide="4">
+  <div class="deco deco-circle deco-circle-1"></div>
+  <div class="deco deco-circle deco-circle-2"></div>
+  <div class="deco deco-dots"></div>
+<div class="slide-inner">
+  <div class="step-badge">STEP 1 / 3</div>
+  <div class="main-title">自我觉察&lt;br&gt;&lt;span class="highlight"&gt;识别自己的情绪模式&lt;/span&gt;</div>
+  <div class="insight-text">情绪觉察是情商的基础。不知道自己的情绪，就无法管理它们。每天花5分钟记录情绪变化，找到触发点和模式。</div>
+  <div class="bullet-list">
+    <div class="bullet-item">📝 情绪日记：记录每天的情绪波动</div>
+    <div class="bullet-item">🔍 触发点分析：什么事件引发了什么情绪？</div>
+    <div class="bullet-item">🔄 模式识别：哪些情况让你反复情绪化？</div>
+  </div>
+  <div class="example-box"><div class="example-label">示例</div><div>发现每次被否定都会愤怒——这是触发点，可以提前准备应对策略。</div></div>
+</div>
+
+  <div class="slide-footer">
+    <div class="slide-number">4</div>
+    <div class="slide-tag">系列一 · 个人成长</div>
+  </div>
+</div>
+<div class="slide theme-dark-gold" data-slide="5">
+  <div class="deco deco-circle deco-circle-1"></div>
+  <div class="deco deco-circle deco-circle-2"></div>
+  <div class="deco deco-dots"></div>
+<div class="slide-inner">
+  <div class="step-badge">STEP 1 / 3</div>
+  <div class="main-title">自我觉察&lt;br&gt;&lt;span class="highlight"&gt;情绪词汇表&lt;/span&gt;</div>
+  <div class="insight-text">你能准确命名情绪，就能更好地管理它。</div>
+  <div class="bullet-list">
+    <div class="bullet-item">😊 正面：快乐/满足/感激/平静/兴奋</div>
+    <div class="bullet-item">😢 负面：悲伤/失望/焦虑/嫉妒/孤独</div>
+    <div class="bullet-item">😤 愤怒：挫败/委屈/不公/无力</div>
+    <div class="bullet-item">⚠️ 高级：内疚/羞愧/敬畏/期待/困惑</div>
+  </div>
+  <div class="example-box"><div class="example-label">示例</div><div>不说"我感觉不好"，说"我感到焦虑和不安全"。精确命名 = 更好的管理。</div></div>
+</div>
+
+  <div class="slide-footer">
+    <div class="slide-number">5</div>
+    <div class="slide-tag">系列一 · 个人成长</div>
+  </div>
+</div>
+<div class="slide theme-dark-gold" data-slide="6">
+  <div class="deco deco-circle deco-circle-1"></div>
+  <div class="deco deco-circle deco-circle-2"></div>
+  <div class="deco deco-dots"></div>
+<div class="slide-inner">
+  <div class="step-badge">STEP 1 / 3</div>
+  <div class="main-title">自我觉察&lt;br&gt;&lt;span class="highlight"&gt;一周情绪追踪&lt;/span&gt;</div>
+  <div class="insight-text">用7天建立情绪觉察习惯。</div>
+  <div class="bullet-list">
+    <div class="bullet-item">Day 1-2：记录每次强烈情绪（什么时间、什么事件、什么感受）</div>
+    <div class="bullet-item">Day 3-4：找共同模式（哪些人/事总是触发你）</div>
+    <div class="bullet-item">Day 5-6：尝试不同的应对方式</div>
+    <div class="bullet-item">Day 7：回顾——你发现了什么？</div>
+  </div>
+  <div class="example-box"><div class="example-label">示例</div><div>一周后，你会对自己的情绪模式有更深的理解。</div></div>
+</div>
+
+  <div class="slide-footer">
+    <div class="slide-number">6</div>
+    <div class="slide-tag">系列一 · 个人成长</div>
+  </div>
+</div>
+<div class="slide theme-dark-gold" data-slide="7">
+  <div class="deco deco-circle deco-circle-1"></div>
+  <div class="deco deco-circle deco-circle-2"></div>
+  <div class="deco deco-dots"></div>
+<div class="slide-inner">
+  <div class="step-badge">STEP 2 / 3</div>
+  <div class="main-title">情绪调节&lt;br&gt;&lt;span class="highlight"&gt;在刺激和回应之间选择&lt;/span&gt;</div>
+  <div class="insight-text">Viktor Frankl说过："在刺激和回应之间，有一个空间。在那个空间里，我们有自由选择的权力。"情绪调节就是扩大这个空间。</div>
+  <div class="bullet-list">
+    <div class="bullet-item">⏸️ 暂停：感到情绪涌动时，先停3秒</div>
+    <div class="bullet-item">🧘 深呼吸：激活副交感神经系统</div>
+    <div class="bullet-item">🔄 重构：换个角度看问题</div>
+  </div>
+  <div class="example-box"><div class="example-label">示例</div><div>被批评时，不立刻反驳。深呼吸，问自己："这个批评有道理吗？"</div></div>
+</div>
+
+  <div class="slide-footer">
+    <div class="slide-number">7</div>
+    <div class="slide-tag">系列一 · 个人成长</div>
+  </div>
+</div>
+<div class="slide theme-dark-gold" data-slide="8">
+  <div class="deco deco-circle deco-circle-1"></div>
+  <div class="deco deco-circle deco-circle-2"></div>
+  <div class="deco deco-dots"></div>
+<div class="slide-inner">
+  <div class="step-badge">STEP 2 / 3</div>
+  <div class="main-title">情绪调节&lt;br&gt;&lt;span class="highlight"&gt;5种调节技巧&lt;/span&gt;</div>
+  <div class="insight-text">掌握这些工具，应对各种情绪。</div>
+  <div class="bullet-list">
+    <div class="bullet-item">🧘 正念冥想：观察情绪而不评判</div>
+    <div class="bullet-item">📝 写下来：把情绪转化为文字</div>
+    <div class="bullet-item">🏃 运动：释放压力激素</div>
+    <div class="bullet-item">🎵 音乐：调节情绪状态</div>
+    <div class="bullet-item">🗣️ 倾诉：和信任的人聊聊</div>
+  </div>
+  <div class="example-box"><div class="example-label">示例</div><div>焦虑时用"5-4-3-2-1"技巧：找出5样看到的、4样摸到的、3样听到的、2样闻到的、1样尝到的。</div></div>
+</div>
+
+  <div class="slide-footer">
+    <div class="slide-number">8</div>
+    <div class="slide-tag">系列一 · 个人成长</div>
+  </div>
+</div>
+<div class="slide theme-dark-gold" data-slide="9">
+  <div class="deco deco-circle deco-circle-1"></div>
+  <div class="deco deco-circle deco-circle-2"></div>
+  <div class="deco deco-dots"></div>
+<div class="slide-inner">
+  <div class="step-badge">STEP 2 / 3</div>
+  <div class="main-title">情绪调节&lt;br&gt;&lt;span class="highlight"&gt;愤怒管理&lt;/span&gt;</div>
+  <div class="insight-text">当愤怒来袭时：</div>
+  <div class="bullet-list">
+    <div class="bullet-item">1️⃣ 识别身体信号：心跳加速、肌肉紧张</div>
+    <div class="bullet-item">2️⃣ 暂停：离开现场或深呼吸</div>
+    <div class="bullet-item">3️⃣ 问自己："这个反应能解决问题吗？"</div>
+    <div class="bullet-item">4️⃣ 选择回应方式：表达感受而非攻击</div>
+    <div class="bullet-item">5️⃣ 事后复盘：下次如何做得更好？</div>
+  </div>
+  <div class="example-box"><div class="example-label">示例</div><div>"我很生气因为你没有尊重我的时间"比"你就是个不负责任的人"有效100倍。</div></div>
+</div>
+
+  <div class="slide-footer">
+    <div class="slide-number">9</div>
+    <div class="slide-tag">系列一 · 个人成长</div>
+  </div>
+</div>
+<div class="slide theme-dark-gold" data-slide="10">
+  <div class="deco deco-circle deco-circle-1"></div>
+  <div class="deco deco-circle deco-circle-2"></div>
+  <div class="deco deco-dots"></div>
+<div class="slide-inner">
+  <div class="step-badge">STEP 3 / 3</div>
+  <div class="main-title">共情能力&lt;br&gt;&lt;span class="highlight"&gt;读懂他人感受&lt;/span&gt;</div>
+  <div class="insight-text">共情不是同情。同情是"我为你难过"，共情是"我理解你的感受"。真正的共情能让你在人际关系的每个领域都更出色。</div>
+  <div class="bullet-list">
+    <div class="bullet-item">👂 深度倾听：不只是听内容，听情绪</div>
+    <div class="bullet-item">🪞 镜像反射：复述对方的感受和观点</div>
+    <div class="bullet-item">💭 换位思考：如果我是他，我会怎么想？</div>
+  </div>
+  <div class="example-box"><div class="example-label">示例</div><div>朋友抱怨工作压力大，不要说"别想太多"。说"听起来你真的很有压力，我能理解"。</div></div>
+</div>
+
+  <div class="slide-footer">
+    <div class="slide-number">10</div>
+    <div class="slide-tag">系列一 · 个人成长</div>
+  </div>
+</div>
+<div class="slide theme-dark-gold" data-slide="11">
+  <div class="deco deco-circle deco-circle-1"></div>
+  <div class="deco deco-circle deco-circle-2"></div>
+  <div class="deco deco-dots"></div>
+<div class="slide-inner">
+  <div class="step-badge">STEP 3 / 3</div>
+  <div class="main-title">共情能力&lt;br&gt;&lt;span class="highlight"&gt;共情四层次&lt;/span&gt;</div>
+  <div class="insight-text">从低到高，逐步提升共情能力。</div>
+  <div class="bullet-list">
+    <div class="bullet-item">🥇 认知共情：理解对方在想什么</div>
+    <div class="bullet-item">❤️ 情感共情：感受对方的情绪</div>
+    <div class="bullet-item">🤝 行为共情：做出适当的回应</div>
+    <div class="bullet-item">🌟 终极共情：在不失自我的前提下完全理解</div>
+  </div>
+  <div class="example-box"><div class="example-label">示例</div><div>同事离职时说"我理解你的决定，祝你一切顺利" &gt; "你为什么要走？"</div></div>
+</div>
+
+  <div class="slide-footer">
+    <div class="slide-number">11</div>
+    <div class="slide-tag">系列一 · 个人成长</div>
+  </div>
+</div>
+<div class="slide theme-dark-gold" data-slide="12">
+  <div class="deco deco-circle deco-circle-1"></div>
+  <div class="deco deco-circle deco-circle-2"></div>
+  <div class="deco deco-dots"></div>
+<div class="slide-inner">
+  <div class="step-badge">STEP 3 / 3</div>
+  <div class="main-title">共情能力&lt;br&gt;&lt;span class="highlight"&gt;日常练习&lt;/span&gt;</div>
+  <div class="insight-text">每天做一件事提升共情力。</div>
+  <div class="bullet-list">
+    <div class="bullet-item">🎧 今天：在对话中不打断对方</div>
+    <div class="bullet-item">📖 明天：读一本不同背景的人写的书</div>
+    <div class="bullet-item">🗣️ 后天：主动询问别人的感受</div>
+    <div class="bullet-item">🤝 大后天：给一个久未联系的朋友发信息</div>
+    <div class="bullet-item">💭 大后天：在冲突中先说"我理解你的感受"</div>
+  </div>
+  <div class="example-box"><div class="example-label">示例</div><div>持续练习30天，你会发现人际关系质量显著提升。</div></div>
+</div>
+
+  <div class="slide-footer">
+    <div class="slide-number">12</div>
+    <div class="slide-tag">系列一 · 个人成长</div>
+  </div>
+</div>
+<div class="slide theme-dark-gold" data-slide="13">
+  <div class="deco deco-circle deco-circle-1"></div>
+  <div class="deco deco-circle deco-circle-2"></div>
+  <div class="deco deco-dots"></div>
+<div class="slide-inner">
+  <div class="main-title">一句话回顾</div>
+  <div class="chain-list">
+    <div class="chain-step">Step 1 → 自我觉察</div>
+    <div class="chain-arrow">↓</div>
+    <div class="chain-step">Step 2 → 情绪调节</div>
+    <div class="chain-arrow">↓</div>
+    <div class="chain-step">Step 3 → 共情能力</div>
+  </div>
+  <div class="cta-section"><div class="cta-text">选择1个方法从今天开始</div></div>
+</div>
+
+  <div class="slide-footer">
+    <div class="slide-number">13</div>
+    <div class="slide-tag">系列一 · 个人成长</div>
+  </div>
+</div>
+<div class="slide theme-dark-gold" data-slide="14">
+  <div class="deco deco-circle deco-circle-1"></div>
+  <div class="deco deco-circle deco-circle-2"></div>
+  <div class="deco deco-dots"></div>
+<div class="slide-inner">
+  <div class="main-title">核心洞察</div>
+  <div class="chain-list">
+    <div class="chain-step">Step 1 → 自我觉察</div>
+    <div class="chain-arrow">↓</div>
+    <div class="chain-step">Step 2 → 情绪调节</div>
+    <div class="chain-arrow">↓</div>
+    <div class="chain-step">Step 3 → 共情能力</div>
+  </div>
+  <div class="cta-section"><div class="cta-text">选择1个方法从今天开始</div></div>
+</div>
+
+  <div class="slide-footer">
+    <div class="slide-number">14</div>
+    <div class="slide-tag">系列一 · 个人成长</div>
+  </div>
+</div>
+<div class="slide theme-dark-gold" data-slide="15">
+  <div class="deco deco-circle deco-circle-1"></div>
+  <div class="deco deco-circle deco-circle-2"></div>
+  <div class="deco deco-dots"></div>
+<div class="slide-inner">
+  <div class="main-title">一句话回顾</div>
+  <div class="chain-list">
+    <div class="chain-step">Step 1 → 自我觉察</div>
+    <div class="chain-arrow">↓</div>
+    <div class="chain-step">Step 2 → 情绪调节</div>
+    <div class="chain-arrow">↓</div>
+    <div class="chain-step">Step 3 → 共情能力</div>
+  </div>
+  <div class="cta-section"><div class="cta-text">收藏这篇，下次情绪失控时翻看</div></div>
+</div>
+
+  <div class="slide-footer">
+    <div class="slide-number">15</div>
+    <div class="slide-tag">系列一 · 个人成长</div>
+  </div>
+</div>
+</body>
+</html>

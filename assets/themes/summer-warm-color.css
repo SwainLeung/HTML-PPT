@@ -1,0 +1,27 @@
+/* theme: summer-warm-color — 夏日暖色 */
+/* 清新治愈的夏日绘本风 */
+/* 暖色 · 治愈 */
+:root{
+  --bg:#DAF5A7;
+  --bg-soft:#FFADDD;
+  --surface:#DAF5A7;
+  --surface-2:#3A3A3A;
+  --text-1:#222222;
+  --text-2:#222222;
+  --text-3:#888888;
+  --accent:#20A1EE;
+  --accent-2:#58C3F6;
+  --accent-3:#9DDF67;
+  --good:#20A1EE;
+  --warn:#58C3F6;
+  --bad:#20A1EE;
+  --grad:linear-gradient(135deg,#20A1EE,#58C3F6 55%,#9DDF67);
+  --grad-soft:linear-gradient(135deg,#FFADDD,#DAF5A7);
+  --shadow:0 4px 12px rgba(0,0,0,.1);
+  --shadow-lg:0 12px 30px rgba(0,0,0,.15);
+  --border:rgba(0,0,0,.1);
+  --border-strong:rgba(0,0,0,.22);
+  --radius:12px;--radius-sm:8px;--radius-lg:20px;
+  --font-sans:'Inter','Noto Sans SC',sans-serif;
+  --font-display:'ZCOOL XiaoWei','Ma Shan Zheng','Noto Sans SC',cursive;
+}

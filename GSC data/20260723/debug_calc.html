@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<style>
+  :root { --safe-top: 80px; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { width: 1080px; height: 1920px; background: #0d0d14; color: #f0efe8; font-family: "PingFang SC", sans-serif; display: block; }
+  .slide { width: 1080px !important; height: 1920px !important; position: relative; overflow: visible; }
+  .title { 
+    padding-top: calc(var(--safe-top) + 40px);
+    padding-left: 60px;
+    padding-right: 60px;
+    font-size: 72px;
+    font-weight: 800;
+    line-height: 1.2;
+  }
+</style>
+</head>
+<body>
+<div class="slide">
+  <div class="title">测试标题<br>Calc works?</div>
+</div>
+</body>
+</html>

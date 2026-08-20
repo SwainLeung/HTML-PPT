@@ -1,0 +1,27 @@
+/* theme: burgundy-premium — 勃艮第红高级感 */
+/* 沉稳奢华的红金黑配色 */
+/* 深色 · 奢华 */
+:root{
+  --bg:#ffffff;
+  --bg-soft:#ffffff;
+  --surface:#ffffff;
+  --surface-2:#363636;
+  --text-1:#81021F;
+  --text-2:#000000;
+  --text-3:#888888;
+  --accent:#F8B37F;
+  --accent-2:#FDD95F;
+  --accent-3:#FFD700;
+  --good:#F8B37F;
+  --warn:#FDD95F;
+  --bad:#F8B37F;
+  --grad:linear-gradient(135deg,#F8B37F,#FDD95F 55%,#FFD700);
+  --grad-soft:linear-gradient(135deg,#ffffff,#ffffff);
+  --shadow:0 4px 12px rgba(0,0,0,.1);
+  --shadow-lg:0 12px 30px rgba(0,0,0,.15);
+  --border:rgba(0,0,0,.1);
+  --border-strong:rgba(0,0,0,.22);
+  --radius:12px;--radius-sm:8px;--radius-lg:20px;
+  --font-sans:'Inter','Noto Sans SC',sans-serif;
+  --font-display:'ZCOOL XiaoWei','Ma Shan Zheng','Noto Sans SC',cursive;
+}

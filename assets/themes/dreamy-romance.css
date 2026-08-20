@@ -1,0 +1,27 @@
+/* theme: dreamy-romance — 梦幻浪漫 · 治愈系 */
+/* 雾紫樱花粉星空蓝的梦幻浪漫治愈风 */
+/* 活力 · 创意 */
+:root{
+  --bg:#D8C5E8;
+  --bg-soft:#F4C8D8;
+  --surface:#D8C5E8;
+  --surface-2:#888888;
+  --text-1:#222222;
+  --text-2:#222222;
+  --text-3:#888888;
+  --accent:#6B5A8A;
+  --accent-2:#6B5A8A;
+  --accent-3:#6B5A8A;
+  --good:#6B5A8A;
+  --warn:#6B5A8A;
+  --bad:#6B5A8A;
+  --grad:linear-gradient(135deg,#6B5A8A,#6B5A8A 55%,#6B5A8A);
+  --grad-soft:linear-gradient(135deg,#F4C8D8,#D8C5E8);
+  --shadow:0 4px 12px rgba(0,0,0,.1);
+  --shadow-lg:0 12px 30px rgba(0,0,0,.15);
+  --border:rgba(0,0,0,.1);
+  --border-strong:rgba(0,0,0,.22);
+  --radius:12px;--radius-sm:8px;--radius-lg:20px;
+  --font-sans:'Inter','Noto Sans SC',sans-serif;
+  --font-display:'ZCOOL XiaoWei','Ma Shan Zheng','Noto Sans SC',cursive;
+}

@@ -1,0 +1,27 @@
+/* theme: chinese-ink-landscape — 中式水墨意境·山水 */
+/* 青灰山色暖沙米，深远辽阔山水意境 */
+/* 自然 · 有机 */
+:root{
+  --bg:#D4C4A0;
+  --bg-soft:#C9B891;
+  --surface:#D4C4A0;
+  --surface-2:#EDE7DA;
+  --text-1:#2C3E50;
+  --text-2:#222222;
+  --text-3:#888888;
+  --accent:#4A90A4;
+  --accent-2:#8B9DC3;
+  --accent-3:#5D6D7E;
+  --good:#4A90A4;
+  --warn:#8B9DC3;
+  --bad:#4A90A4;
+  --grad:linear-gradient(135deg,#4A90A4,#8B9DC3 55%,#5D6D7E);
+  --grad-soft:linear-gradient(135deg,#C9B891,#D4C4A0);
+  --shadow:0 4px 12px rgba(0,0,0,.1);
+  --shadow-lg:0 12px 30px rgba(0,0,0,.15);
+  --border:rgba(0,0,0,.1);
+  --border-strong:rgba(0,0,0,.22);
+  --radius:12px;--radius-sm:8px;--radius-lg:20px;
+  --font-sans:'Noto Serif SC','Songti SC','STSong',serif;
+  --font-display:'Noto Serif SC','STKaiti','Songti SC',serif;
+}

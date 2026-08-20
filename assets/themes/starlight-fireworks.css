@@ -1,0 +1,27 @@
+/* theme: starlight-fireworks — 一半星河一半烟火 */
+/* 海军蓝暖焰橙对角，梦幻诗意二元 */
+/* 深色 · 沉稳 */
+:root{
+  --bg:#FFFFFF;
+  --bg-soft:#FFF3D6;
+  --surface:#FFFFFF;
+  --surface-2:#888888;
+  --text-1:#0A2E5C;
+  --text-2:#000000;
+  --text-3:#888888;
+  --accent:#FF8C42;
+  --accent-2:#4A90E2;
+  --accent-3:#FFD700;
+  --good:#FF8C42;
+  --warn:#4A90E2;
+  --bad:#FF8C42;
+  --grad:linear-gradient(135deg,#FF8C42,#4A90E2 55%,#FFD700);
+  --grad-soft:linear-gradient(135deg,#FFF3D6,#FFFFFF);
+  --shadow:0 4px 12px rgba(0,0,0,.1);
+  --shadow-lg:0 12px 30px rgba(0,0,0,.15);
+  --border:rgba(0,0,0,.1);
+  --border-strong:rgba(0,0,0,.22);
+  --radius:12px;--radius-sm:8px;--radius-lg:20px;
+  --font-sans:'Inter','Noto Sans SC',sans-serif;
+  --font-display:'ZCOOL XiaoWei','Ma Shan Zheng','Noto Sans SC',cursive;
+}

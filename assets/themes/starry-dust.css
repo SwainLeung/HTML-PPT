@@ -1,0 +1,27 @@
+/* theme: starry-dust — 星屑柔光 · 童话感 */
+/* 雾紫香槟粉星空蓝的柔光童话风 */
+/* 活力 · 创意 */
+:root{
+  --bg:#D8C5E8;
+  --bg-soft:#F4D9D0;
+  --surface:#D8C5E8;
+  --surface-2:#888888;
+  --text-1:#222222;
+  --text-2:#222222;
+  --text-3:#888888;
+  --accent:#3366ff;
+  --accent-2:#3366ff;
+  --accent-3:#3366ff;
+  --good:#3366ff;
+  --warn:#3366ff;
+  --bad:#3366ff;
+  --grad:linear-gradient(135deg,#3366ff,#3366ff 55%,#3366ff);
+  --grad-soft:linear-gradient(135deg,#F4D9D0,#D8C5E8);
+  --shadow:0 4px 12px rgba(0,0,0,.1);
+  --shadow-lg:0 12px 30px rgba(0,0,0,.15);
+  --border:rgba(0,0,0,.1);
+  --border-strong:rgba(0,0,0,.22);
+  --radius:12px;--radius-sm:8px;--radius-lg:20px;
+  --font-sans:'Inter','Noto Sans SC',sans-serif;
+  --font-display:'ZCOOL XiaoWei','Ma Shan Zheng','Noto Sans SC',cursive;
+}

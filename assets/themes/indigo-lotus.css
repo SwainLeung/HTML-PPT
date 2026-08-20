@@ -1,0 +1,27 @@
+/* theme: indigo-lotus — 青莲碧蓝 · 梦幻国风 */
+/* 紫蓝渐变的黄昏海天国风 */
+/* 自然 · 有机 */
+:root{
+  --bg:#FFFFFF;
+  --bg-soft:#ffffff;
+  --surface:#FFFFFF;
+  --surface-2:#E0E0E0;
+  --text-1:#5F469A;
+  --text-2:#222222;
+  --text-3:#888888;
+  --accent:#6BC4CA;
+  --accent-2:#6BC4CA;
+  --accent-3:#6BC4CA;
+  --good:#6BC4CA;
+  --warn:#6BC4CA;
+  --bad:#6BC4CA;
+  --grad:linear-gradient(135deg,#6BC4CA,#6BC4CA 55%,#6BC4CA);
+  --grad-soft:linear-gradient(135deg,#ffffff,#FFFFFF);
+  --shadow:0 4px 12px rgba(0,0,0,.1);
+  --shadow-lg:0 12px 30px rgba(0,0,0,.15);
+  --border:rgba(0,0,0,.1);
+  --border-strong:rgba(0,0,0,.22);
+  --radius:12px;--radius-sm:8px;--radius-lg:20px;
+  --font-sans:'Noto Serif SC','Songti SC','STSong',serif;
+  --font-display:'Noto Serif SC','STKaiti','Songti SC',serif;
+}

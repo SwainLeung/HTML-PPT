@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<style>
+:root {
+  --bg: #0d0d14;
+  --surface: #12151a;
+  --ink: #f0efe8;
+  --muted: #8a8a96;
+  --accent: #e8c547;
+  --radius: 12px;
+  --safe-top: 80px;
+  --safe-bottom: 80px;
+  --safe-left: 60px;
+  --safe-right: 60px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40px 20px;
+  gap: 60px;
+}
+
+.slide {
+  width: 540px;
+  height: 960px;
+  background: var(--surface);
+  border-radius: var(--radius);
+  position: relative;
+  overflow: hidden;
+  flex-shrink: 0;
+  border: 1px solid #222;
+}
+
+.slide-inner {
+  padding: calc(var(--safe-top) + 40px) var(--safe-left) 0 var(--safe-left);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.series-tag {
+  font-size: 12px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 20px;
+}
+
+.step-badge {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  width: fit-content;
+  margin-bottom: 20px;
+  background: rgba(232,197,71,0.15);
+  color: var(--accent);
+  border: 1px solid rgba(232,197,71,0.3);
+}
+
+.main-title {
+  font-size: 42px;
+  font-weight: 800;
+  line-height: 1.25;
+  margin-bottom: 16px;
+}
+
+.main-title .highlight {
+  color: #e8c547;
+}
+
+.subtitle {
+  font-size: 20px;
+  color: var(--muted);
+  line-height: 1.5;
+  margin-bottom: 40px;
+}
+
+.insight-text {
+  font-size: 18px;
+  color: var(--muted);
+  line-height: 1.6;
+  margin-bottom: 30px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+
+.frames-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: auto;
+  margin-bottom: 40px;
+}
+
+.frame-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 15px;
+  color: var(--muted);
+}
+
+.frame-num {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.bullet-list {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin-bottom: 30px;
+}
+
+.bullet-item {
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--ink);
+}
+
+.example-box {
+  margin-top: auto;
+  padding: 18px;
+  background: rgba(255,255,255,0.03);
+  border-radius: 12px;
+  border-left: 3px solid #e8c547;
+}
+
+.example-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+.hook-quote {
+  font-size: 16px;
+  font-style: italic;
+  color: #e8c547;
+  padding: 16px;
+  border-left: 3px solid #e8c547;
+  background: rgba(232,197,71,0.08);
+  border-radius: 0 8px 8px 0;
+  line-height: 1.5;
+  margin-top: auto;
+  margin-bottom: 40px;
+}
+
+.chain-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin-bottom: 30px;
+}
+
+.chain-step {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 8px 0;
+}
+
+.chain-arrow {
+  text-align: center;
+  color: var(--muted);
+  font-size: 20px;
+  padding: 4px 0;
+}
+
+.cta-section {
+  margin-top: auto;
+  text-align: center;
+  padding: 24px;
+  border-top: 1px solid rgba(255,255,255,0.06);
+}
+
+.cta-text {
+  font-size: 16px;
+  color: var(--accent);
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.slide-footer {
+  position: absolute;
+  bottom: var(--safe-bottom);
+  left: var(--safe-left);
+  right: var(--safe-right);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.slide-number {
+  font-size: 48px;
+  font-weight: 800;
+  opacity: 0.15;
+  line-height: 1;
+}
+
+.slide-tag {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--muted);
+}
+
+.deco { pointer-events: none; }
+
+.deco-circle {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.04);
+}
+
+.deco-circle-1 {
+  width: 300px; height: 300px;
+  top: -100px; right: -100px;
+}
+
+.deco-circle-2 {
+  width: 200px; height: 200px;
+  bottom: 100px; left: -80px;
+}
+
+.deco-dots {
+  position: absolute;
+  bottom: 120px; right: var(--safe-left);
+  display: grid;
+  grid-template-columns: repeat(5, 8px);
+  gap: 8px;
+  opacity: 0.15;
+}
+
+.deco-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--ink);
+}
+
+.highlight { color: #e8c547; }
+
+</style>
+</head>
+<body>
+<div class="slide theme-dark-gold" data-slide="1">
+  <div class="deco deco-circle deco-circle-1"></div>
+  <div class="deco deco-circle deco-circle-2"></div>
+  <div class="deco deco-dots"></div>
+<div class="slide-inner">
+  <div class="series-tag">个人成长系列 #06</div>
+  <div class="main-title">进入心流&lt;br&gt;3个关键条件&lt;br&gt;&lt;span class="highlight"&gt;效率提升5倍&lt;/span&gt;</div>
+  <div class="subtitle">米哈里·契克森米哈赖的心流理论：找到挑战与技能的平衡点。</div>
+  <div class="frames-list">
+    <div class="frame-item"><span class="frame-num">1</span><span>1. 挑战匹配 — 难度略高于当前技能</span></div>
+    <div class="frame-item"><span class="frame-num">2</span><span>2. 明确目标 — 知道下一步做什么</span></div>
+    <div class="frame-item"><span class="frame-num">3</span><span>3. 即时反馈 — 随时知道进展</span></div>
+  </div>
+  <div class="hook-quote">"心流不是天赋，是可以训练的状态"</div>
+</div>
+
+  <div class="slide-footer">
+    <div class="slide-number">1</div>
+    <div class="slide-tag">系列一 · 个人成长</div>
+  </div>
+</div>
+<div class="slide theme-dark-gold" data-slide="2">
+  <div class="deco deco-circle deco-circle-1"></div>
+  <div class="deco deco-circle deco-circle-2"></div>
+  <div class="deco deco-dots"></div>
+<div class="slide-inner">
+  <div class="series-tag">个人成长系列 #06</div>
+  <div class="main-title">进入心流&lt;br&gt;&lt;span class="highlight"&gt;3个关键条件&lt;/span&gt;</div>
+  <div class="subtitle">心流状态下的工作效率是平时的5倍，创造力提升4倍。</div>
+  <div class="frames-list">
+    <div class="frame-item"><span class="frame-num">1</span><span>1. 挑战匹配 — 焦虑区 vs 放松区 vs 心流区</span></div>
+    <div class="frame-item"><span class="frame-num">2</span><span>2. 明确目标 — 分解任务到可执行级别</span></div>
+    <div class="frame-item"><span class="frame-num">3</span><span>3. 即时反馈 — 建立进度追踪机制</span></div>
+  </div>
+  <div class="hook-quote">"当你忘记时间，你就在心流中"</div>
+</div>
+
+  <div class="slide-footer">
+    <div class="slide-number">2</div>
+    <div class="slide-tag">系列一 · 个人成长</div>
+  </div>
+</div>
+<div class="slide theme-dark-gold" data-slide="3">
+  <div class="deco deco-circle deco-circle-1"></div>
+  <div class="deco deco-circle deco-circle-2"></div>
+  <div class="deco deco-dots"></div>
+<div class="slide-inner">
+  <div class="series-tag">个人成长系列 #06</div>
+  <div class="main-title">真相：&lt;br&gt;&lt;span class="highlight"&gt;你不是不能专注&lt;/span&gt;</div>
+  <div class="subtitle">你只是没有找到适合你的挑战难度。太简单会无聊，太难会焦虑。</div>
+  <div class="bullet-list">
+    <div class="bullet-item">心流通道：挑战与技能平衡时的最佳状态</div>
+    <div class="bullet-item">78%的人从未体验过深度心流状态</div>
+    <div class="bullet-item">心流可以通过刻意练习获得</div>
+  </div>
+  <div class="hook-quote">"找到你的心流触发器"</div>
+</div>
+
+  <div class="slide-footer">
+    <div class="slide-number">3</div>
+    <div class="slide-tag">系列一 · 个人成长</div>
+  </div>
+</div>
+<div class="slide theme-dark-gold" data-slide="4">
+  <div class="deco deco-circle deco-circle-1"></div>
+  <div class="deco deco-circle deco-circle-2"></div>
+  <div class="deco deco-dots"></div>
+<div class="slide-inner">
+  <div class="step-badge">STEP 1 / 3</div>
+  <div class="main-title">挑战匹配&lt;br&gt;&lt;span class="highlight"&gt;难度略高于当前技能&lt;/span&gt;</div>
+  <div class="insight-text">心流发生在挑战难度略高于当前技能水平时（约4%差距）。太简单会无聊，太难的焦虑。找到这个甜蜜点，你就能进入心流。</div>
+  <div class="bullet-list">
+    <div class="bullet-item">📊 评估当前技能水平</div>
+    <div class="bullet-item">🎯 选择略高于水平的挑战</div>
+    <div class="bullet-item">🔄 随技能提升动态调整难度</div>
+  </div>
+  <div class="example-box"><div class="example-label">示例</div><div>编程初学者从修复小bug开始，而不是直接做完整项目。</div></div>
+</div>
+
+  <div class="slide-footer">
+    <div class="slide-number">4</div>
+    <div class="slide-tag">系列一 · 个人成长</div>
+  </div>
+</div>
+<div class="slide theme-dark-gold" data-slide="5">
+  <div class="deco deco-circle deco-circle-1"></div>
+  <div class="deco deco-circle deco-circle-2"></div>
+  <div class="deco deco-dots"></div>
+<div class="slide-inner">
+  <div class="step-badge">STEP 1 / 3</div>
+  <div class="main-title">挑战匹配&lt;br&gt;&lt;span class="highlight"&gt;心流区定位&lt;/span&gt;</div>
+  <div class="insight-text">使用心流地图找到自己的位置。</div>
+  <div class="bullet-list">
+    <div class="bullet-item">😌 放松区：低挑战 + 高技能 → 无聊</div>
+    <div class="bullet-item">😰 焦虑区：高挑战 + 低技能 → 压力</div>
+    <div class="bullet-item">🌊 心流区：高挑战 + 高技能 → 沉浸</div>
+    <div class="bullet-item">🎯 目标：保持在心流区边缘</div>
+  </div>
+  <div class="example-box"><div class="example-label">示例</div><div>如果你觉得工作无聊，增加难度；如果觉得焦虑，降低难度或提升技能。</div></div>
+</div>
+
+  <div class="slide-footer">
+    <div class="slide-number">5</div>
+    <div class="slide-tag">系列一 · 个人成长</div>
+  </div>
+</div>
+<div class="slide theme-dark-gold" data-slide="6">
+  <div class="deco deco-circle deco-circle-1"></div>
+  <div class="deco deco-circle deco-circle-2"></div>
+  <div class="deco deco-dots"></div>
+<div class="slide-inner">
+  <div class="step-badge">STEP 1 / 3</div>
+  <div class="main-title">挑战匹配&lt;br&gt;&lt;span class="highlight"&gt;实战调整&lt;/span&gt;</div>
+  <div class="insight-text">如何动态调整挑战难度：</div>
+  <div class="bullet-list">
+    <div class="bullet-item">📈 技能提升后：增加任务复杂度/缩短时限</div>
+    <div class="bullet-item">📉 感到焦虑时：分解任务/寻求指导</div>
+    <div class="bullet-item">🔄 定期复盘：每周评估挑战匹配度</div>
+  </div>
+  <div class="example-box"><div class="example-label">示例</div><div>设计师从模仿作品开始，逐步过渡到原创设计，保持适度的挑战性。</div></div>
+</div>
+
+  <div class="slide-footer">
+    <div class="slide-number">6</div>
+    <div class="slide-tag">系列一 · 个人成长</div>
+  </div>
+</div>
+<div class="slide theme-dark-gold" data-slide="7">
+  <div class="deco deco-circle deco-circle-1"></div>
+  <div class="deco deco-circle deco-circle-2"></div>
+  <div class="deco deco-dots"></div>
+<div class="slide-inner">
+  <div class="step-badge">STEP 2 / 3</div>
+  <div class="main-title">明确目标&lt;br&gt;&lt;span class="highlight"&gt;知道下一步做什么&lt;/span&gt;</div>
+  <div class="insight-text">心流状态需要清晰的目标和路径。模糊的目标导致决策疲劳，清晰的步骤让你直接进入执行状态。</div>
+  <div class="bullet-list">
+    <div class="bullet-item">🎯 将大目标分解为可执行的小步骤</div>
+    <div class="bullet-item">📋 每次只关注下一个具体动作</div>
+    <div class="bullet-item">⏱️ 设定明确的完成标准</div>
+  </div>
+  <div class="example-box"><div class="example-label">示例</div><div>"写报告"太模糊，"写引言部分（300字）"足够清晰。</div></div>
+</div>
+
+  <div class="slide-footer">
+    <div class="slide-number">7</div>
+    <div class="slide-tag">系列一 · 个人成长</div>
+  </div>
+</div>
+<div class="slide theme-dark-gold" data-slide="8">
+  <div class="deco deco-circle deco-circle-1"></div>
+  <div class="deco deco-circle deco-circle-2"></div>
+  <div class="deco deco-dots"></div>
+<div class="slide-inner">
+  <div class="step-badge">STEP 2 / 3</div>
+  <div class="main-title">明确目标&lt;br&gt;&lt;span class="highlight"&gt;目标拆解技巧&lt;/span&gt;</div>
+  <div class="insight-text">使用SMART原则拆解目标。</div>
+  <div class="bullet-list">
+    <div class="bullet-item">✅ Specific：具体明确</div>
+    <div class="bullet-item">✅ Measurable：可衡量</div>
+    <div class="bullet-item">✅ Achievable：可实现</div>
+    <div class="bullet-item">✅ Relevant：相关性强</div>
+    <div class="bullet-item">✅ Time-bound：有时限</div>
+  </div>
+  <div class="example-box"><div class="example-label">示例</div><div>"提升英语"→"每天背20个单词+读1篇英文文章"。</div></div>
+</div>
+
+  <div class="slide-footer">
+    <div class="slide-number">8</div>
+    <div class="slide-tag">系列一 · 个人成长</div>
+  </div>
+</div>
+<div class="slide theme-dark-gold" data-slide="9">
+  <div class="deco deco-circle deco-circle-1"></div>
+  <div class="deco deco-circle deco-circle-2"></div>
+  <div class="deco deco-dots"></div>
+<div class="slide-inner">
+  <div class="step-badge">STEP 2 / 3</div>
+  <div class="main-title">明确目标&lt;br&gt;&lt;span class="highlight"&gt;一日目标清单&lt;/span&gt;</div>
+  <div class="insight-text">每天开始前，列出3个明确目标。</div>
+  <div class="bullet-list">
+    <div class="bullet-item">🥇 最重要的事：必须完成的1件事</div>
+    <div class="bullet-item">🥈 重要事项：应该完成的2件事</div>
+    <div class="bullet-item">🥉 弹性事项：有空就做的额外任务</div>
+  </div>
+  <div class="example-box"><div class="example-label">示例</div><div>早上花5分钟规划今日目标，一天都有方向感，避免盲目忙碌。</div></div>
+</div>
+
+  <div class="slide-footer">
+    <div class="slide-number">9</div>
+    <div class="slide-tag">系列一 · 个人成长</div>
+  </div>
+</div>
+<div class="slide theme-dark-gold" data-slide="10">
+  <div class="deco deco-circle deco-circle-1"></div>
+  <div class="deco deco-circle deco-circle-2"></div>
+  <div class="deco deco-dots"></div>
+<div class="slide-inner">
+  <div class="step-badge">STEP 3 / 3</div>
+  <div class="main-title">即时反馈&lt;br&gt;&lt;span class="highlight"&gt;随时知道进展&lt;/span&gt;</div>
+  <div class="insight-text">游戏之所以让人上瘾，是因为即时反馈——每次操作都有视觉/听觉回报。将这种机制应用到工作和学习中。</div>
+  <div class="bullet-list">
+    <div class="bullet-item">📊 可视化进度条：看到进展带来动力</div>
+    <div class="bullet-item">🔔 里程碑奖励：完成阶段目标给自己奖励</div>
+    <div class="bullet-item">📝 每日复盘：记录成就和教训</div>
+  </div>
+  <div class="example-box"><div class="example-label">示例</div><div>使用Trello看板追踪任务进度，每完成一项就拖到"已完成"。</div></div>
+</div>
+
+  <div class="slide-footer">
+    <div class="slide-number">10</div>
+    <div class="slide-tag">系列一 · 个人成长</div>
+  </div>
+</div>
+<div class="slide theme-dark-gold" data-slide="11">
+  <div class="deco deco-circle deco-circle-1"></div>
+  <div class="deco deco-circle deco-circle-2"></div>
+  <div class="deco deco-dots"></div>
+<div class="slide-inner">
+  <div class="step-badge">STEP 3 / 3</div>
+  <div class="main-title">即时反馈&lt;br&gt;&lt;span class="highlight"&gt;建立反馈系统&lt;/span&gt;</div>
+  <div class="insight-text">三种反馈来源：</div>
+  <div class="bullet-list">
+    <div class="bullet-item">🤖 自动化反馈：代码编译、数据验证</div>
+    <div class="bullet-item">👥 社会反馈：同事/朋友的评价</div>
+    <div class="bullet-item">💭 自我反馈：每日复盘和自我评估</div>
+  </div>
+  <div class="example-box"><div class="example-label">示例</div><div>写作时设置番茄钟，每完成一个番茄钟就标记✓，积累成就感。</div></div>
+</div>
+
+  <div class="slide-footer">
+    <div class="slide-number">11</div>
+    <div class="slide-tag">系列一 · 个人成长</div>
+  </div>
+</div>
+<div class="slide theme-dark-gold" data-slide="12">
+  <div class="deco deco-circle deco-circle-1"></div>
+  <div class="deco deco-circle deco-circle-2"></div>
+  <div class="deco deco-dots"></div>
+<div class="slide-inner">
+  <div class="step-badge">STEP 3 / 3</div>
+  <div class="main-title">即时反馈&lt;br&gt;&lt;span class="highlight"&gt;反馈循环模板&lt;/span&gt;</div>
+  <div class="insight-text">建立你的反馈循环：</div>
+  <div class="bullet-list">
+    <div class="bullet-item">1. 设定明确目标</div>
+    <div class="bullet-item">2. 执行任务</div>
+    <div class="bullet-item">3. 获取反馈（数据/他人/自我）</div>
+    <div class="bullet-item">4. 调整策略</div>
+    <div class="bullet-item">5. 重复</div>
+  </div>
+  <div class="example-box"><div class="example-label">示例</div><div>程序员：编码→测试→修复→再测试。每次循环都更接近完美。</div></div>
+</div>
+
+  <div class="slide-footer">
+    <div class="slide-number">12</div>
+    <div class="slide-tag">系列一 · 个人成长</div>
+  </div>
+</div>
+<div class="slide theme-dark-gold" data-slide="13">
+  <div class="deco deco-circle deco-circle-1"></div>
+  <div class="deco deco-circle deco-circle-2"></div>
+  <div class="deco deco-dots"></div>
+<div class="slide-inner">
+  <div class="main-title">一句话回顾</div>
+  <div class="chain-list">
+    <div class="chain-step">Step 1 → 挑战匹配</div>
+    <div class="chain-arrow">↓</div>
+    <div class="chain-step">Step 2 → 明确目标</div>
+    <div class="chain-arrow">↓</div>
+    <div class="chain-step">Step 3 → 即时反馈</div>
+  </div>
+  <div class="cta-section"><div class="cta-text">选择1个条件从今天开始</div></div>
+</div>
+
+  <div class="slide-footer">
+    <div class="slide-number">13</div>
+    <div class="slide-tag">系列一 · 个人成长</div>
+  </div>
+</div>
+<div class="slide theme-dark-gold" data-slide="14">
+  <div class="deco deco-circle deco-circle-1"></div>
+  <div class="deco deco-circle deco-circle-2"></div>
+  <div class="deco deco-dots"></div>
+<div class="slide-inner">
+  <div class="main-title">核心洞察</div>
+  <div class="chain-list">
+    <div class="chain-step">Step 1 → 挑战匹配</div>
+    <div class="chain-arrow">↓</div>
+    <div class="chain-step">Step 2 → 明确目标</div>
+    <div class="chain-arrow">↓</div>
+    <div class="chain-step">Step 3 → 即时反馈</div>
+  </div>
+  <div class="cta-section"><div class="cta-text">选择1个条件从今天开始</div></div>
+</div>
+
+  <div class="slide-footer">
+    <div class="slide-number">14</div>
+    <div class="slide-tag">系列一 · 个人成长</div>
+  </div>
+</div>
+<div class="slide theme-dark-gold" data-slide="15">
+  <div class="deco deco-circle deco-circle-1"></div>
+  <div class="deco deco-circle deco-circle-2"></div>
+  <div class="deco deco-dots"></div>
+<div class="slide-inner">
+  <div class="main-title">一句话回顾</div>
+  <div class="chain-list">
+    <div class="chain-step">Step 1 → 挑战匹配</div>
+    <div class="chain-arrow">↓</div>
+    <div class="chain-step">Step 2 → 明确目标</div>
+    <div class="chain-arrow">↓</div>
+    <div class="chain-step">Step 3 → 即时反馈</div>
+  </div>
+  <div class="cta-section"><div class="cta-text">收藏这篇，下次分心时翻看</div></div>
+</div>
+
+  <div class="slide-footer">
+    <div class="slide-number">15</div>
+    <div class="slide-tag">系列一 · 个人成长</div>
+  </div>
+</div>
+</body>
+</html>

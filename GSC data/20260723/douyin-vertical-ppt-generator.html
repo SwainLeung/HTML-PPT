@@ -1,0 +1,1354 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>抖音竖屏PPT多图生成器 — 个人成长三部曲</title>
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --surface: #12121a;
+    --ink: #f0efe8;
+    --muted: #8a8a96;
+    --accent: #e8c547;
+    --accent2: #ff6b35;
+    --accent3: #4ecdc4;
+    --radius: 12px;
+    --safe-top: 80px;
+    --safe-bottom: 80px;
+    --safe-left: 60px;
+    --safe-right: 60px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px 20px;
+    gap: 60px;
+  }
+
+  h1.page-title {
+    font-size: 28px;
+    font-weight: 700;
+    text-align: center;
+    letter-spacing: 2px;
+    color: var(--accent);
+    margin-bottom: -20px;
+  }
+
+  .controls {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-bottom: 20px;
+  }
+
+  .controls button {
+    background: var(--surface);
+    color: var(--ink);
+    border: 1px solid #333;
+    padding: 10px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: all 0.2s;
+  }
+
+  .controls button:hover { border-color: var(--accent); color: var(--accent); }
+  .controls button.active { background: var(--accent); color: #000; border-color: var(--accent); font-weight: 600; }
+
+  /* ===== SLIDE CANVAS ===== */
+  .slide {
+    width: 540px;
+    height: 960px;
+    background: var(--surface);
+    border-radius: var(--radius);
+    position: relative;
+    overflow: hidden;
+    flex-shrink: 0;
+    border: 1px solid #222;
+  }
+
+  @media (min-width: 700px) {
+    .slide { width: 540px; height: 960px; }
+  }
+
+  /* Safe area markers (commented out for clean export) */
+  .slide::before {
+    content: '';
+    position: absolute;
+    top: var(--safe-top); left: var(--safe-left);
+    right: var(--safe-right); bottom: var(--safe-bottom);
+    border: 1px dashed rgba(255,255,255,0.05);
+    pointer-events: none;
+    z-index: 100;
+  }
+
+  /* ===== THEME: DARK GOLD ===== */
+  .slide.theme-dark-gold {
+    background: linear-gradient(165deg, #0d0d14 0%, #1a1510 50%, #0d0d14 100%);
+  }
+
+  .slide.theme-dark-gold .slide-number {
+    color: rgba(232,197,71,0.3);
+  }
+
+  .slide.theme-dark-gold .accent-line {
+    background: var(--accent);
+  }
+
+  .slide.theme-dark-gold .step-badge {
+    background: rgba(232,197,71,0.15);
+    color: var(--accent);
+    border: 1px solid rgba(232,197,71,0.3);
+  }
+
+  .slide.theme-dark-gold .highlight {
+    color: var(--accent);
+  }
+
+  .slide.theme-dark-gold .summary-card {
+    background: rgba(232,197,71,0.08);
+    border: 1px solid rgba(232,197,71,0.2);
+  }
+
+  /* ===== THEME: WARM CREAM ===== */
+  .slide.theme-warm {
+    background: linear-gradient(165deg, #fdf8f0 0%, #f5ebe0 50%, #fdf8f0 100%);
+    color: #2c2420;
+  }
+
+  .slide.theme-warm .slide-number {
+    color: rgba(44,36,32,0.15);
+  }
+
+  .slide.theme-warm .accent-line {
+    background: #c4956a;
+  }
+
+  .slide.theme-warm .step-badge {
+    background: rgba(196,149,106,0.15);
+    color: #8b5e3c;
+    border: 1px solid rgba(196,149,106,0.3);
+  }
+
+  .slide.theme-warm .highlight {
+    color: #8b5e3c;
+  }
+
+  .slide.theme-warm .summary-card {
+    background: rgba(196,149,106,0.1);
+    border: 1px solid rgba(196,149,106,0.25);
+  }
+
+  .slide.theme-warm .cta-text {
+    color: #8b5e3c;
+  }
+
+  /* ===== THEME: HIGH CONTRAST ===== */
+  .slide.theme-contrast {
+    background: #000;
+    color: #fff;
+  }
+
+  .slide.theme-contrast .slide-number {
+    color: rgba(255,215,0,0.25);
+  }
+
+  .slide.theme-contrast .accent-line {
+    background: #ffd700;
+  }
+
+  .slide.theme-contrast .step-badge {
+    background: rgba(255,215,0,0.12);
+    color: #ffd700;
+    border: 1px solid rgba(255,215,0,0.3);
+  }
+
+  .slide.theme-contrast .highlight {
+    color: #ffd700;
+  }
+
+  .slide.theme-contrast .summary-card {
+    background: rgba(255,215,0,0.06);
+    border: 1px solid rgba(255,215,0,0.2);
+  }
+
+  .slide.theme-contrast .cta-text {
+    color: #ffd700;
+  }
+
+  /* ===== COMMON ELEMENTS ===== */
+  .slide-header {
+    padding: var(--safe-top) var(--safe-left) 0 var(--safe-left);
+  }
+
+  .slide-footer {
+    position: absolute;
+    bottom: var(--safe-bottom);
+    left: var(--safe-left);
+    right: var(--safe-right);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .slide-number {
+    font-size: 48px;
+    font-weight: 800;
+    opacity: 0.15;
+    line-height: 1;
+  }
+
+  .slide-tag {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--muted);
+  }
+
+  .accent-line {
+    height: 3px;
+    width: 60px;
+    border-radius: 2px;
+    margin: 16px 0;
+  }
+
+  /* ===== COVER SLIDES ===== */
+  .cover-content {
+    padding: calc(var(--safe-top) + 40px) var(--safe-left) 0 var(--safe-left);
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+
+  .cover-series {
+    font-size: 12px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 20px;
+  }
+
+  .cover-main-title {
+    font-size: 42px;
+    font-weight: 800;
+    line-height: 1.25;
+    letter-spacing: -0.5px;
+    margin-bottom: 16px;
+  }
+
+  .cover-subtitle {
+    font-size: 20px;
+    color: var(--muted);
+    line-height: 1.5;
+    margin-bottom: 40px;
+  }
+
+  .cover-frames {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: auto;
+    margin-bottom: 40px;
+  }
+
+  .cover-frame {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 15px;
+    color: var(--muted);
+  }
+
+  .cover-frame-num {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.08);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ink);
+    flex-shrink: 0;
+  }
+
+  .theme-warm .cover-frame-num {
+    background: rgba(139,94,60,0.12);
+    color: #8b5e3c;
+  }
+
+  .cover-hook {
+    font-size: 16px;
+    font-style: italic;
+    color: var(--accent);
+    padding: 16px;
+    border-left: 3px solid var(--accent);
+    background: rgba(232,197,71,0.05);
+    border-radius: 0 8px 8px 0;
+    line-height: 1.5;
+  }
+
+  .theme-warm .cover-hook {
+    color: #8b5e3c;
+    background: rgba(139,94,60,0.06);
+    border-color: #c4956a;
+  }
+
+  /* ===== STEP SLIDES ===== */
+  .step-content {
+    padding: calc(var(--safe-top) + 20px) var(--safe-left) 0 var(--safe-left);
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+
+  .step-badge {
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    width: fit-content;
+    margin-bottom: 20px;
+  }
+
+  .step-title {
+    font-size: 32px;
+    font-weight: 800;
+    line-height: 1.3;
+    margin-bottom: 12px;
+  }
+
+  .step-insight {
+    font-size: 18px;
+    color: var(--muted);
+    line-height: 1.6;
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .theme-warm .step-insight {
+    border-bottom-color: rgba(44,36,32,0.1);
+  }
+
+  .step-points {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    margin-bottom: 30px;
+  }
+
+  .step-point {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+  }
+
+  .step-point-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    background: rgba(255,255,255,0.06);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .theme-warm .step-point-icon {
+    background: rgba(139,94,60,0.1);
+  }
+
+  .step-point-text {
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--ink);
+  }
+
+  .theme-warm .step-point-text {
+    color: #2c2420;
+  }
+
+  .step-point-label {
+    font-weight: 700;
+    display: block;
+    margin-bottom: 2px;
+  }
+
+  .step-point-desc {
+    color: var(--muted);
+    font-size: 14px;
+  }
+
+  .theme-warm .step-point-desc {
+    color: #6b5e55;
+  }
+
+  .step-example {
+    margin-top: auto;
+    padding: 18px;
+    background: rgba(255,255,255,0.03);
+    border-radius: var(--radius);
+    border-left: 3px solid var(--accent);
+  }
+
+  .theme-warm .step-example {
+    background: rgba(139,94,60,0.05);
+  }
+
+  .step-example-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+
+  .step-example-text {
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--ink);
+    font-style: italic;
+  }
+
+  .theme-warm .step-example-text {
+    color: #2c2420;
+  }
+
+  /* ===== SUMMARY SLIDES ===== */
+  .summary-content {
+    padding: calc(var(--safe-top) + 20px) var(--safe-left) 0 var(--safe-left);
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+
+  .summary-title {
+    font-size: 32px;
+    font-weight: 800;
+    margin-bottom: 30px;
+  }
+
+  .summary-chain {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    margin-bottom: 30px;
+  }
+
+  .summary-step-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .summary-step-num {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.06);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+
+  .theme-warm .summary-step-num {
+    background: rgba(139,94,60,0.12);
+    color: #8b5e3c;
+  }
+
+  .summary-step-info {
+    flex: 1;
+  }
+
+  .summary-step-label {
+    font-size: 13px;
+    color: var(--muted);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 2px;
+  }
+
+  .summary-step-keyword {
+    font-size: 20px;
+    font-weight: 700;
+  }
+
+  .summary-arrow {
+    text-align: center;
+    color: var(--muted);
+    font-size: 20px;
+    padding: 4px 0;
+  }
+
+  .summary-insight {
+    padding: 24px;
+    border-radius: var(--radius);
+    margin-bottom: 24px;
+  }
+
+  .summary-insight-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--muted);
+    margin-bottom: 10px;
+  }
+
+  .summary-insight-text {
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.4;
+  }
+
+  .cta-section {
+    margin-top: auto;
+    text-align: center;
+    padding: 24px;
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .theme-warm .cta-section {
+    border-top-color: rgba(44,36,32,0.1);
+  }
+
+  .cta-text {
+    font-size: 16px;
+    color: var(--accent);
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+
+  .theme-warm .cta-text {
+    color: #8b5e3c;
+  }
+
+  .cta-sub {
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  /* ===== DECORATIVE ELEMENTS ===== */
+  .deco-circle {
+    position: absolute;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.04);
+    pointer-events: none;
+  }
+
+  .slide.theme-contrast .deco-circle {
+    border-color: rgba(255,215,0,0.06);
+  }
+
+  .deco-circle-1 {
+    width: 300px; height: 300px;
+    top: -100px; right: -100px;
+  }
+
+  .deco-circle-2 {
+    width: 200px; height: 200px;
+    bottom: 100px; left: -80px;
+  }
+
+  .deco-dots {
+    position: absolute;
+    bottom: 120px;
+    right: var(--safe-left);
+    display: grid;
+    grid-template-columns: repeat(5, 8px);
+    gap: 8px;
+    opacity: 0.15;
+    pointer-events: none;
+  }
+
+  .deco-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--ink);
+  }
+
+  .theme-warm .deco-dots {
+    opacity: 0.1;
+  }
+
+  /* ===== EXPORT HINT ===== */
+  .export-hint {
+    max-width: 600px;
+    text-align: center;
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.6;
+    padding: 20px;
+    border: 1px dashed #333;
+    border-radius: 8px;
+    margin-top: 20px;
+  }
+
+  .export-hint strong {
+    color: var(--accent);
+  }
+
+  /* ===== PRINT / SCREENSHOT MODE ===== */
+  .slide-group {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 40px;
+  }
+
+  .group-label {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 10px 24px;
+    border: 1px solid rgba(232,197,71,0.2);
+    border-radius: 8px;
+    background: rgba(232,197,71,0.05);
+    width: fit-content;
+  }
+
+  .theme-warm .group-label {
+    color: #8b5e3c;
+    border-color: rgba(139,94,60,0.3);
+    background: rgba(139,94,60,0.05);
+  }
+
+  /* Theme switcher */
+  .theme-switcher {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 30px;
+  }
+
+  .theme-switcher label {
+    font-size: 13px;
+    color: var(--muted);
+    margin-right: 8px;
+  }
+
+  .theme-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 2px solid transparent;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .theme-btn:hover { transform: scale(1.15); }
+  .theme-btn.active { border-color: #fff; box-shadow: 0 0 12px rgba(255,255,255,0.2); }
+
+  .theme-btn.dark-gold { background: linear-gradient(135deg, #0d0d14, #1a1510); }
+  .theme-btn.warm { background: linear-gradient(135deg, #fdf8f0, #f5ebe0); }
+  .theme-btn.contrast { background: linear-gradient(135deg, #000, #1a1a1a); }
+
+  /* Print styles for screenshot capture */
+  @media print {
+    body { background: white; padding: 0; }
+    .controls, .export-hint, .theme-switcher, h1.page-title { display: none !important; }
+    .slide { break-inside: avoid; margin-bottom: 20px; page-break-after: always; }
+  }
+</style>
+</head>
+<body>
+
+<h1 class="page-title">抖音竖屏PPT多图生成器 · 个人成长三部曲</h1>
+
+<div class="controls">
+  <button onclick="setTheme('dark-gold')" class="active" id="btn-dark-gold">暗黑金</button>
+  <button onclick="setTheme('warm')" id="btn-warm">暖米色</button>
+  <button onclick="setTheme('contrast')" id="btn-contrast">高对比黑金</button>
+</div>
+
+<div class="theme-switcher">
+  <label>当前主题：</label>
+  <span id="current-theme-name" style="color:var(--accent);font-weight:600;">暗黑金</span>
+</div>
+
+<!-- ==================== SERIES 1: 个人提升 ==================== -->
+<div class="slide-group">
+  <div class="group-label">系列一 · 个人提升</div>
+
+  <!-- Slide 1: Cover -->
+  <div class="slide theme-dark-gold" data-slide="1">
+    <div class="deco-circle deco-circle-1"></div>
+    <div class="deco-circle deco-circle-2"></div>
+    <div class="cover-content">
+      <div class="cover-series">个人成长系列 #01</div>
+      <div class="cover-main-title">3个习惯<br>让2026年的你<br><span class="highlight">完全不同</span></div>
+      <div class="cover-subtitle">不是鸡汤，是系统。坚持90天，你会回来感谢这篇。</div>
+      <div class="cover-frames">
+        <div class="cover-frame">
+          <div class="cover-frame-num">1</div>
+          <span>晨间仪式 — 不是早起，是清醒</span>
+        </div>
+        <div class="cover-frame">
+          <div class="cover-frame-num">2</div>
+          <span>每日复盘 — 不是记录，是迭代</span>
+        </div>
+        <div class="cover-frame">
+          <div class="cover-frame-num">3</div>
+          <span>周度断舍离 — 不是整理，是聚焦</span>
+        </div>
+      </div>
+      <div class="cover-hook">"成长不是加法，是减法——去掉那些不该做的"</div>
+    </div>
+    <div class="slide-footer">
+      <div class="slide-tag">Personal Growth</div>
+      <div class="slide-number">01</div>
+    </div>
+    <div class="deco-dots">
+      <div class="deco-dot"></div><div class="deco-dot"></div><div class="deco-dot"></div><div class="deco-dot"></div><div class="deco-dot"></div>
+      <div class="deco-dot"></div><div class="deco-dot"></div><div class="deco-dot"></div><div class="deco-dot"></div><div class="deco-dot"></div>
+    </div>
+  </div>
+
+  <!-- Slide 2: Step 1 -->
+  <div class="slide theme-dark-gold" data-slide="2">
+    <div class="deco-circle deco-circle-1"></div>
+    <div class="step-content">
+      <div class="step-badge">STEP 1 / 3</div>
+      <div class="step-title">晨间仪式<br><span class="highlight">不是早起，是清醒</span></div>
+      <div class="step-insight">大多数人搞反了顺序：先强迫自己早起，再想办法清醒。正确的路径是先设计清醒的仪式，早起只是副产品。</div>
+      <div class="step-points">
+        <div class="step-point">
+          <div class="step-point-icon">💡</div>
+          <div>
+            <div class="step-point-text"><span class="step-point-label">能量 > 时间</span>
+            <span class="step-point-desc">管理你的精力峰值，而不是填满每一分钟</span></div>
+          </div>
+        </div>
+        <div class="step-point">
+          <div class="step-point-icon">🎯</div>
+          <div>
+            <div class="step-point-text"><span class="step-point-label">3分钟启动法则</span>
+            <span class="step-point-desc">起床后先做一件不需要意志力的小事（喝水/拉伸/深呼吸）</span></div>
+          </div>
+        </div>
+        <div class="step-point">
+          <div class="step-point-icon">⚡</div>
+          <div>
+            <div class="step-point-text"><span class="step-point-label">手机隔离区</span>
+            <span class="step-point-desc">醒来后前30分钟不看任何屏幕，保护你的注意力</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="step-example">
+        <div class="step-example-label">真实案例</div>
+        <div class="step-example-text">一个每天5:30起床刷手机的人 vs 一个6:30起床做3分钟呼吸的人——后者全天的决策质量高出47%。</div>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <div class="slide-tag">Morning Ritual</div>
+      <div class="slide-number">02</div>
+    </div>
+  </div>
+
+  <!-- Slide 3: Step 2 -->
+  <div class="slide theme-dark-gold" data-slide="3">
+    <div class="deco-circle deco-circle-1"></div>
+    <div class="step-content">
+      <div class="step-badge">STEP 2 / 3</div>
+      <div class="step-title">每日复盘<br><span class="highlight">不是记录，是迭代</span></div>
+      <div class="step-insight">记流水账式的日记没有任何价值。复盘的本质是一个"认知编译器"——把一天的经历编译成可复用的经验代码。</div>
+      <div class="step-points">
+        <div class="step-point">
+          <div class="step-point-icon">🔄</div>
+          <div>
+            <div class="step-point-text"><span class="step-point-label">三个问题框架</span>
+            <span class="step-point-desc">今天哪件事做得好？哪件事可以更好？明天调整什么？</span></div>
+          </div>
+        </div>
+        <div class="step-point">
+          <div class="step-point-icon">📊</div>
+          <div>
+            <div class="step-point-text"><span class="step-point-label">情绪标注法</span>
+            <span class="step-point-desc">给每个重要决策标注当时的情绪状态，找到你的决策盲区</span></div>
+          </div>
+        </div>
+        <div class="step-point">
+          <div class="step-point-icon">🔑</div>
+          <div>
+            <div class="step-point-text"><span class="step-point-label">提取一条规则</span>
+            <span class="step-point-desc">每天只提炼一条可复用的经验，一周就是7条，一个月28条</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="step-example">
+        <div class="step-example-label">工具推荐</div>
+        <div class="step-example-text">Notion模板 / 石墨文档 / 甚至一张便签纸——关键不是工具，是每天固定时间（建议睡前20分钟）执行。</div>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <div class="slide-tag">Daily Review</div>
+      <div class="slide-number">03</div>
+    </div>
+  </div>
+
+  <!-- Slide 4: Step 3 -->
+  <div class="slide theme-dark-gold" data-slide="4">
+    <div class="deco-circle deco-circle-1"></div>
+    <div class="step-content">
+      <div class="step-badge">STEP 3 / 3</div>
+      <div class="step-title">周度断舍离<br><span class="highlight">不是整理，是聚焦</span></div>
+      <div class="step-insight">每周花30分钟做减法，比每天花3小时做加法有效10倍。真正的效率来自知道"不做什么"。</div>
+      <div class="step-points">
+        <div class="step-point">
+          <div class="step-point-icon">✂️</div>
+          <div>
+            <div class="step-point-text"><span class="step-point-label">三栏分类法</span>
+            <span class="step-point-desc">继续 / 暂停 / 停止——把本周所有活动放进这三个篮子</span></div>
+          </div>
+        </div>
+        <div class="step-point">
+          <div class="step-point-icon">🧹</div>
+          <div>
+            <div class="step-point-text"><span class="step-point-label">数字断舍离</span>
+            <span class="step-point-desc">取关3个账号、退订2个邮件列表、删除1个无用的APP</span></div>
+          </div>
+        </div>
+        <div class="step-point">
+          <div class="step-point-icon">🎯</div>
+          <div>
+            <div class="step-point-text"><span class="step-point-label">下周唯一目标</span>
+            <span class="step-point-desc">只选一件事，下周只围绕这一件事做决策</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="step-example">
+        <div class="step-example-label">每周日20:00</div>
+        <div class="step-example-text">固定这个时间，配一杯茶或咖啡，当作一周的收尾仪式。30分钟后，下周的你已经赢在起跑线。</div>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <div class="slide-tag">Weekly Reset</div>
+      <div class="slide-number">04</div>
+    </div>
+  </div>
+
+  <!-- Slide 5: Summary -->
+  <div class="slide theme-dark-gold" data-slide="5">
+    <div class="deco-circle deco-circle-1"></div>
+    <div class="summary-content">
+      <div class="summary-title">一句话回顾</div>
+      <div class="summary-chain">
+        <div class="summary-step-row">
+          <div class="summary-step-num">1</div>
+          <div class="summary-step-info">
+            <div class="summary-step-label">第一步</div>
+            <div class="summary-step-keyword">精力管理</div>
+          </div>
+        </div>
+        <div class="summary-arrow">↓</div>
+        <div class="summary-step-row">
+          <div class="summary-step-num">2</div>
+          <div class="summary-step-info">
+            <div class="summary-step-label">第二步</div>
+            <div class="summary-step-keyword">认知迭代</div>
+          </div>
+        </div>
+        <div class="summary-arrow">↓</div>
+        <div class="summary-step-row">
+          <div class="summary-step-num">3</div>
+          <div class="summary-step-info">
+            <div class="summary-step-label">第三步</div>
+            <div class="summary-step-keyword">聚焦减法</div>
+          </div>
+        </div>
+      </div>
+      <div class="summary-insight summary-card">
+        <div class="summary-insight-label">核心洞察</div>
+        <div class="summary-insight-text">成长不是意志力的产物，而是系统的产物。<br>设计好系统，自律变得不自律。</div>
+      </div>
+      <div class="cta-section">
+        <div class="cta-text">收藏这篇，90天后回来看看</div>
+        <div class="cta-sub">关注我，获取更多成长干货 →</div>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <div class="slide-tag">Summary</div>
+      <div class="slide-number">05</div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ==================== SERIES 2: 职业管理 ==================== -->
+<div class="slide-group">
+  <div class="group-label">系列二 · 职业管理</div>
+
+  <!-- Slide 1: Cover -->
+  <div class="slide theme-dark-gold" data-slide="6">
+    <div class="deco-circle deco-circle-1"></div>
+    <div class="deco-circle deco-circle-2"></div>
+    <div class="cover-content">
+      <div class="cover-series">职场进阶系列 #02</div>
+      <div class="cover-main-title">职场晋升的<br><span class="highlight">3个隐藏规则</span></div>
+      <div class="cover-subtitle">学校没教、同事不会说、领导也不会告诉你的事。</div>
+      <div class="cover-frames">
+        <div class="cover-frame">
+          <div class="cover-frame-num">1</div>
+          <span>向上管理 = 降低领导的决策成本</span>
+        </div>
+        <div class="cover-frame">
+          <div class="cover-frame-num">2</div>
+          <span>不可替代性 = 解决别人不愿解决的问题</span>
+        </div>
+        <div class="cover-frame">
+          <div class="cover-frame-num">3</div>
+          <span>跳槽时机 > 跳槽本身</span>
+        </div>
+      </div>
+      <div class="cover-hook">"职场没有怀才不遇，只有不会表达"</div>
+    </div>
+    <div class="slide-footer">
+      <div class="slide-tag">Career Management</div>
+      <div class="slide-number">06</div>
+    </div>
+    <div class="deco-dots">
+      <div class="deco-dot"></div><div class="deco-dot"></div><div class="deco-dot"></div><div class="deco-dot"></div><div class="deco-dot"></div>
+      <div class="deco-dot"></div><div class="deco-dot"></div><div class="deco-dot"></div><div class="deco-dot"></div><div class="deco-dot"></div>
+    </div>
+  </div>
+
+  <!-- Slide 2: Step 1 -->
+  <div class="slide theme-dark-gold" data-slide="7">
+    <div class="deco-circle deco-circle-1"></div>
+    <div class="step-content">
+      <div class="step-badge">RULE 1 / 3</div>
+      <div class="step-title">向上管理<br><span class="highlight">降低决策成本</span></div>
+      <div class="step-insight">领导不怕你提方案，怕你只抛问题。最好的向上管理不是拍马屁，是让领导做选择题而不是问答题。</div>
+      <div class="step-points">
+        <div class="step-point">
+          <div class="step-point-icon">📋</div>
+          <div>
+            <div class="step-point-text"><span class="step-point-label">带方案汇报</span>
+            <span class="step-point-desc">永远准备A/B两个方案，并附上你的推荐和理由</span></div>
+          </div>
+        </div>
+        <div class="step-point">
+          <div class="step-point-icon">📈</div>
+          <div>
+            <div class="step-point-text"><span class="step-point-label">预期管理</span>
+            <span class="step-point-desc">提前说风险，不要等爆雷。惊喜来自超额交付，不是隐瞒问题</span></div>
+          </div>
+        </div>
+        <div class="step-point">
+          <div class="step-point-icon">🤝</div>
+          <div>
+            <div class="step-point-text"><span class="step-point-label">对齐优先级</span>
+            <span class="step-point-desc">每月和领导确认一次：哪些事最重要？哪些可以放一放？</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="step-example">
+        <div class="step-example-label">话术模板</div>
+        <div class="step-example-text">"关于X问题，我想了两个方向：A方案成本低但周期长，B方案快但需要额外资源。我倾向A，因为……您觉得呢？"</div>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <div class="slide-tag">Manage Up</div>
+      <div class="slide-number">07</div>
+    </div>
+  </div>
+
+  <!-- Slide 3: Step 2 -->
+  <div class="slide theme-dark-gold" data-slide="8">
+    <div class="deco-circle deco-circle-1"></div>
+    <div class="step-content">
+      <div class="step-badge">RULE 2 / 3</div>
+      <div class="step-title">不可替代性<br><span class="highlight">解决没人想解决的问题</span></div>
+      <div class="step-insight">你的薪资不是由能力决定的，是由稀缺性决定的。找到那个"大家都头疼但没人愿意碰"的问题，拿下它。</div>
+      <div class="step-points">
+        <div class="step-point">
+          <div class="step-point-icon">🔍</div>
+          <div>
+            <div class="step-point-text"><span class="step-point-label">痛点地图</span>
+            <span class="step-point-desc">列出团队里所有被拖延的事，选那个最痛但你擅长的</span></div>
+          </div>
+        </div>
+        <div class="step-point">
+          <div class="step-point-icon">🏗️</div>
+          <div>
+            <div class="step-point-text"><span class="step-point-label">建系统而非做任务</span>
+            <span class="step-point-desc">把一次性工作变成自动化流程，你就是这个系统的owner</span></div>
+          </div>
+        </div>
+        <div class="step-point">
+          <div class="step-point-icon">🌐</div>
+          <div>
+            <div class="step-point-text"><span class="step-point-label">跨部门连接者</span>
+            <span class="step-point-desc">当你是A部门和B部门之间唯一的沟通桥梁，你就不可替代</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="step-example">
+        <div class="step-example-label">真实场景</div>
+        <div class="step-example-text">公司报表全靠手工？你写个脚本自动化。客户反馈散落各处？你建个追踪系统。这些小事积累起来就是你的护城河。</div>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <div class="slide-tag">Irreplaceable</div>
+      <div class="slide-number">08</div>
+    </div>
+  </div>
+
+  <!-- Slide 4: Step 3 -->
+  <div class="slide theme-dark-gold" data-slide="9">
+    <div class="deco-circle deco-circle-1"></div>
+    <div class="step-content">
+      <div class="step-badge">RULE 3 / 3</div>
+      <div class="step-title">跳槽时机<br><span class="highlight">比跳槽本身更重要</span></div>
+      <div class="step-insight">3年一个周期理论：第1年学，第2年精，第3年变现。在第3年的年中出手，你的议价能力最高。</div>
+      <div class="step-points">
+        <div class="step-point">
+          <div class="step-point-icon">⏰</div>
+          <div>
+            <div class="step-point-text"><span class="step-point-label">黄金窗口期</span>
+            <span class="step-point-desc">入职18-24个月是最佳跳槽窗口——足够产出成果，还没到倦怠期</span></div>
+          </div>
+        </div>
+        <div class="step-point">
+          <div class="step-point-icon">📦</div>
+          <div>
+            <div class="step-point-text"><span class="step-point-label">作品集思维</span>
+            <span class="step-point-desc">每份工作的最后半年，开始收集可展示的成就和数据</span></div>
+          </div>
+        </div>
+        <div class="step-point">
+          <div class="step-point-icon">💰</div>
+          <div>
+            <div class="step-point-text"><span class="step-point-label">涨薪阈值</span>
+            <span class="step-point-desc">内部调薪通常5-15%，跳槽涨幅20-50%——但前提是你有筹码</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="step-example">
+        <div class="step-example-label">行动清单</div>
+        <div class="step-example-text">现在就开始更新简历。不是要马上走，而是定期检验自己在市场上的价格。这是你最强大的谈判筹码。</div>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <div class="slide-tag">Jump Timing</div>
+      <div class="slide-number">09</div>
+    </div>
+  </div>
+
+  <!-- Slide 5: Summary -->
+  <div class="slide theme-dark-gold" data-slide="10">
+    <div class="deco-circle deco-circle-1"></div>
+    <div class="summary-content">
+      <div class="summary-title">一句话回顾</div>
+      <div class="summary-chain">
+        <div class="summary-step-row">
+          <div class="summary-step-num">1</div>
+          <div class="summary-step-info">
+            <div class="summary-step-label">规则一</div>
+            <div class="summary-step-keyword">降低决策成本</div>
+          </div>
+        </div>
+        <div class="summary-arrow">↓</div>
+        <div class="summary-step-row">
+          <div class="summary-step-num">2</div>
+          <div class="summary-step-info">
+            <div class="summary-step-label">规则二</div>
+            <div class="summary-step-keyword">打造稀缺价值</div>
+          </div>
+        </div>
+        <div class="summary-arrow">↓</div>
+        <div class="summary-step-row">
+          <div class="summary-step-num">3</div>
+          <div class="summary-step-info">
+            <div class="summary-step-label">规则三</div>
+            <div class="summary-step-keyword">把握变现时机</div>
+          </div>
+        </div>
+      </div>
+      <div class="summary-insight summary-card">
+        <div class="summary-insight-label">核心洞察</div>
+        <div class="summary-insight-text">职场是价值的交换场，不是努力的竞技场。<br>聪明地选择战场，比拼命奔跑更重要。</div>
+      </div>
+      <div class="cta-section">
+        <div class="cta-text">转发给那个正在迷茫的同事</div>
+        <div class="cta-sub">关注我，获取更多职场干货 →</div>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <div class="slide-tag">Summary</div>
+      <div class="slide-number">10</div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ==================== SERIES 3: 内在成长 ==================== -->
+<div class="slide-group">
+  <div class="group-label">系列三 · 内在成长</div>
+
+  <!-- Slide 1: Cover -->
+  <div class="slide theme-dark-gold" data-slide="11">
+    <div class="deco-circle deco-circle-1"></div>
+    <div class="deco-circle deco-circle-2"></div>
+    <div class="cover-content">
+      <div class="cover-series">内在成长系列 #03</div>
+      <div class="cover-main-title">停止精神内耗的<br><span class="highlight">3个思维开关</span></div>
+      <div class="cover-subtitle">如果你经常想太多、做太少，这篇就是为你写的。</div>
+      <div class="cover-frames">
+        <div class="cover-frame">
+          <div class="cover-frame-num">1</div>
+          <span>"我必须完美" → "我先完成再迭代"</span>
+        </div>
+        <div class="cover-frame">
+          <div class="cover-frame-num">2</div>
+          <span>"别人怎么看我" → "我怎么看这件事"</span>
+        </div>
+        <div class="cover-frame">
+          <div class="cover-frame-num">3</div>
+          <span>"为什么是我" → "这件事想教我什么"</span>
+        </div>
+      </div>
+      <div class="cover-hook">"内耗的根源，是想要的太多，能做的太少"</div>
+    </div>
+    <div class="slide-footer">
+      <div class="slide-tag">Inner Growth</div>
+      <div class="slide-number">11</div>
+    </div>
+    <div class="deco-dots">
+      <div class="deco-dot"></div><div class="deco-dot"></div><div class="deco-dot"></div><div class="deco-dot"></div><div class="deco-dot"></div>
+      <div class="deco-dot"></div><div class="deco-dot"></div><div class="deco-dot"></div><div class="deco-dot"></div><div class="deco-dot"></div>
+    </div>
+  </div>
+
+  <!-- Slide 2: Switch 1 -->
+  <div class="slide theme-dark-gold" data-slide="12">
+    <div class="deco-circle deco-circle-1"></div>
+    <div class="step-content">
+      <div class="step-badge">SWITCH 1 / 3</div>
+      <div class="step-title">完成比完美<br><span class="highlight">重要100倍</span></div>
+      <div class="step-insight">完美主义不是高标准，是恐惧的精致包装。你在害怕什么？害怕做完之后发现"也就这样"。但真相是：没有第一版，就没有更好的第二版。</div>
+      <div class="step-points">
+        <div class="step-point">
+          <div class="step-point-icon">🚀</div>
+          <div>
+            <div class="step-point-text"><span class="step-point-label">MVP思维</span>
+            <span class="step-point-desc">最小可行性产品思维同样适用于人生——先上线，再优化</span></div>
+          </div>
+        </div>
+        <div class="step-point">
+          <div class="step-point-icon">📐</div>
+          <div>
+            <div class="step-point-text"><span class="step-point-label">70分原则</span>
+            <span class="step-point-desc">做到70分就发布/交付/行动。剩下的30分在反馈中迭代</span></div>
+          </div>
+        </div>
+        <div class="step-point">
+          <div class="step-point-icon">⏱️</div>
+          <div>
+            <div class="step-point-text"><span class="step-point-label">时间盒约束</span>
+            <span class="step-point-desc">给每个任务设死线——时间到了就交，不管够不够完美</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="step-example">
+        <div class="step-example-label">思维转换练习</div>
+        <div class="step-example-text">当你想说"我还不够好，再等等"时，换成"我先做出来，再让它变得更好"。一字之差，命运不同。</div>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <div class="slide-tag">Done > Perfect</div>
+      <div class="slide-number">12</div>
+    </div>
+  </div>
+
+  <!-- Slide 3: Switch 2 -->
+  <div class="slide theme-dark-gold" data-slide="13">
+    <div class="deco-circle deco-circle-1"></div>
+    <div class="step-content">
+      <div class="step-badge">SWITCH 2 / 3</div>
+      <div class="step-title">别人的评价<br><span class="highlight">不等于你的价值</span></div>
+      <div class="step-insight">我们花了太多精力在意别人的看法，却忘了最重要的评价系统应该来自内部。当你把自我价值的遥控器交到别人手里，内耗就开始了。</div>
+      <div class="step-points">
+        <div class="step-point">
+          <div class="step-point-icon">🪞</div>
+          <div>
+            <div class="step-point-text"><span class="step-point-label">内在评分卡</span>
+            <span class="step-point-desc">建立自己的评价体系：我今天比昨天进步了吗？这就够了</span></div>
+          </div>
+        </div>
+        <div class="step-point">
+          <div class="step-point-icon">🛡️</div>
+          <div>
+            <div class="step-point-text"><span class="step-point-label">评价隔离</span>
+            <span class="step-point-desc">区分"建设性反馈"和"情绪性吐槽"——前者听，后者过滤</span></div>
+          </div>
+        </div>
+        <div class="step-point">
+          <div class="step-point-icon">🎭</div>
+          <div>
+            <div class="step-point-text"><span class="step-point-label">聚光灯效应</span>
+            <span class="step-point-desc">没人那么关注你——这是好消息。你可以大胆试错</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="step-example">
+        <div class="step-example-label">认知重构</div>
+        <div class="step-example-text">"他们会不会觉得我很蠢？" → "即使他们这么想，那又怎样？这件事对我的成长有价值吗？"</div>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <div class="slide-tag">Self-Worth</div>
+      <div class="slide-number">13</div>
+    </div>
+  </div>
+
+  <!-- Slide 4: Switch 3 -->
+  <div class="slide theme-dark-gold" data-slide="14">
+    <div class="deco-circle deco-circle-1"></div>
+    <div class="step-content">
+      <div class="step-badge">SWITCH 3 / 3</div>
+      <div class="step-title">焦虑的反义词<br><span class="highlight">是具体</span></div>
+      <div class="step-insight">焦虑是一种模糊的不安感——你知道有什么东西不对，但说不清是什么。破解之道不是"别焦虑"，而是把模糊的担忧变成具体的问题。</div>
+      <div class="step-points">
+        <div class="step-point">
+          <div class="step-point-icon">🔬</div>
+          <div>
+            <div class="step-point-text"><span class="step-point-label">焦虑具象化</span>
+            <span class="step-point-desc">写下来：你到底在怕什么？越具体越好。写出来的恐惧只有原来的一半大</span></div>
+          </div>
+        </div>
+        <div class="step-point">
+          <div class="step-point-icon">🧩</div>
+          <div>
+            <div class="step-point-text"><span class="step-point-label">拆解到可执行</span>
+            <span class="step-point-desc">把大问题拆成小步骤——每一步都小到不可能失败</span></div>
+          </div>
+        </div>
+        <div class="step-point">
+          <div class="step-point-icon">🔄</div>
+          <div>
+            <div class="step-point-text"><span class="step-point-label">成长型思维</span>
+            <span class="step-point-desc">"为什么是我"是受害者心态，"这件事想教我什么"是学习者心态</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="step-example">
+        <div class="step-example-label">具体化练习</div>
+        <div class="step-example-text">模糊焦虑："我担心未来" → 具体化："我担心35岁后被裁员" → 可执行："本周更新简历，了解市场需求"</div>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <div class="slide-tag">Be Specific</div>
+      <div class="slide-number">14</div>
+    </div>
+  </div>
+
+  <!-- Slide 5: Summary -->
+  <div class="slide theme-dark-gold" data-slide="15">
+    <div class="deco-circle deco-circle-1"></div>
+    <div class="summary-content">
+      <div class="summary-title">一句话回顾</div>
+      <div class="summary-chain">
+        <div class="summary-step-row">
+          <div class="summary-step-num">1</div>
+          <div class="summary-step-info">
+            <div class="summary-step-label">开关一</div>
+            <div class="summary-step-keyword">完成 > 完美</div>
+          </div>
+        </div>
+        <div class="summary-arrow">↓</div>
+        <div class="summary-step-row">
+          <div class="summary-step-num">2</div>
+          <div class="summary-step-info">
+            <div class="summary-step-label">开关二</div>
+            <div class="summary-step-keyword">内在评分卡</div>
+          </div>
+        </div>
+        <div class="summary-arrow">↓</div>
+        <div class="summary-step-row">
+          <div class="summary-step-num">3</div>
+          <div class="summary-step-info">
+            <div class="summary-step-label">开关三</div>
+            <div class="summary-step-keyword">焦虑→具体</div>
+          </div>
+        </div>
+      </div>
+      <div class="summary-insight summary-card">
+        <div class="summary-insight-label">核心洞察</div>
+        <div class="summary-insight-text">内在力量不是天生的，是可以训练的。<br>每一次思维切换，都是在重塑你的大脑回路。</div>
+      </div>
+      <div class="cta-section">
+        <div class="cta-text">截图保存，需要时拿出来看看</div>
+        <div class="cta-sub">关注我，获取更多内在成长内容 →</div>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <div class="slide-tag">Summary</div>
+      <div class="slide-number">15</div>
+    </div>
+  </div>
+</div>
+
+
+<div class="export-hint">
+  <strong>导出为 JPG/PNG 的方法：</strong><br>
+  ① 浏览器打开此文件 → 按 Ctrl+P → 目标选择"另存为PDF" → 用PDF工具转PNG<br>
+  ② 使用浏览器开发者工具 → F12 → Ctrl+Shift+P → 输入"screenshot" → 选择"Capture full size screenshot"<br>
+  ③ 使用扩展程序如 GoFullPage 一键截取整页<br>
+  ④ 每张图片尺寸 540×960px（可放大一倍至 1080×1920px 用于高清发布）
+</div>
+
+<script>
+function setTheme(theme) {
+  const slides = document.querySelectorAll('.slide');
+  const themes = ['dark-gold', 'warm', 'contrast'];
+  
+  // Remove all theme classes
+  slides.forEach(s => {
+    themes.forEach(t => s.classList.remove('theme-' + t));
+  });
+  
+  // Add selected theme
+  slides.forEach(s => s.classList.add('theme-' + theme));
+  
+  // Update button states
+  document.querySelectorAll('.controls button').forEach(b => b.classList.remove('active'));
+  document.getElementById('btn-' + theme).classList.add('active');
+  
+  // Update label
+  const names = {'dark-gold': '暗黑金', 'warm': '暖米色', 'contrast': '高对比黑金'};
+  document.getElementById('current-theme-name').textContent = names[theme];
+}
+
+// Keyboard navigation hint
+document.addEventListener('keydown', (e) => {
+  if (e.key === '1') setTheme('dark-gold');
+  if (e.key === '2') setTheme('warm');
+  if (e.key === '3') setTheme('contrast');
+});
+</script>
+
+</body>
+</html>

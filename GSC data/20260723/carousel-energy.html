@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<style>
+:root {
+  --bg: #0d0d14;
+  --surface: #12151a;
+  --ink: #f0efe8;
+  --muted: #8a8a96;
+  --accent: #e8c547;
+  --radius: 12px;
+  --safe-top: 80px;
+  --safe-bottom: 80px;
+  --safe-left: 60px;
+  --safe-right: 60px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40px 20px;
+  gap: 60px;
+}
+
+.slide {
+  width: 540px;
+  height: 960px;
+  background: var(--surface);
+  border-radius: var(--radius);
+  position: relative;
+  overflow: hidden;
+  flex-shrink: 0;
+  border: 1px solid #222;
+}
+
+.slide-inner {
+  padding: calc(var(--safe-top) + 40px) var(--safe-left) 0 var(--safe-left);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.series-tag {
+  font-size: 12px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 20px;
+}
+
+.step-badge {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  width: fit-content;
+  margin-bottom: 20px;
+  background: rgba(232,197,71,0.15);
+  color: var(--accent);
+  border: 1px solid rgba(232,197,71,0.3);
+}
+
+.main-title {
+  font-size: 42px;
+  font-weight: 800;
+  line-height: 1.25;
+  margin-bottom: 16px;
+}
+
+.main-title .highlight {
+  color: #e8c547;
+}
+
+.subtitle {
+  font-size: 20px;
+  color: var(--muted);
+  line-height: 1.5;
+  margin-bottom: 40px;
+}
+
+.insight-text {
+  font-size: 18px;
+  color: var(--muted);
+  line-height: 1.6;
+  margin-bottom: 30px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+
+.frames-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: auto;
+  margin-bottom: 40px;
+}
+
+.frame-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 15px;
+  color: var(--muted);
+}
+
+.frame-num {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.bullet-list {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin-bottom: 30px;
+}
+
+.bullet-item {
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--ink);
+}
+
+.example-box {
+  margin-top: auto;
+  padding: 18px;
+  background: rgba(255,255,255,0.03);
+  border-radius: 12px;
+  border-left: 3px solid #e8c547;
+}
+
+.example-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+.hook-quote {
+  font-size: 16px;
+  font-style: italic;
+  color: #e8c547;
+  padding: 16px;
+  border-left: 3px solid #e8c547;
+  background: rgba(232,197,71,0.08);
+  border-radius: 0 8px 8px 0;
+  line-height: 1.5;
+  margin-top: auto;
+  margin-bottom: 40px;
+}
+
+.chain-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin-bottom: 30px;
+}
+
+.chain-step {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 8px 0;
+}
+
+.chain-arrow {
+  text-align: center;
+  color: var(--muted);
+  font-size: 20px;
+  padding: 4px 0;
+}
+
+.cta-section {
+  margin-top: auto;
+  text-align: center;
+  padding: 24px;
+  border-top: 1px solid rgba(255,255,255,0.06);
+}
+
+.cta-text {
+  font-size: 16px;
+  color: var(--accent);
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.slide-footer {
+  position: absolute;
+  bottom: var(--safe-bottom);
+  left: var(--safe-left);
+  right: var(--safe-right);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.slide-number {
+  font-size: 48px;
+  font-weight: 800;
+  opacity: 0.15;
+  line-height: 1;
+}
+
+.slide-tag {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--muted);
+}
+
+.deco { pointer-events: none; }
+
+.deco-circle {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.04);
+}
+
+.deco-circle-1 {
+  width: 300px; height: 300px;
+  top: -100px; right: -100px;
+}
+
+.deco-circle-2 {
+  width: 200px; height: 200px;
+  bottom: 100px; left: -80px;
+}
+
+.deco-dots {
+  position: absolute;
+  bottom: 120px; right: var(--safe-left);
+  display: grid;
+  grid-template-columns: repeat(5, 8px);
+  gap: 8px;
+  opacity: 0.15;
+}
+
+.deco-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--ink);
+}
+
+.highlight { color: #e8c547; }
+
+</style>
+</head>
+<body>
+<div class="slide theme-dark-gold" data-slide="1">
+  <div class="deco deco-circle deco-circle-1"></div>
+  <div class="deco deco-circle deco-circle-2"></div>
+  <div class="deco deco-dots"></div>
+<div class="slide-inner">
+  <div class="series-tag">个人成长系列 #02</div>
+  <div class="main-title">3个精力陷阱&lt;br&gt;让你越努力&lt;br&gt;&lt;span class="highlight"&gt;越累&lt;/span&gt;</div>
+  <div class="subtitle">不是时间不够，是精力在漏。堵住漏洞，效率自然翻倍。</div>
+  <div class="frames-list">
+    <div class="frame-item"><span class="frame-num">1</span><span>1. 决策疲劳 — 不是意志力问题</span></div>
+    <div class="frame-item"><span class="frame-num">2</span><span>2. 节奏断裂 — 连续工作≠高效</span></div>
+    <div class="frame-item"><span class="frame-num">3</span><span>3. 数字干扰 — 通知是你最大的敌人</span></div>
+  </div>
+  <div class="hook-quote">"你不是懒，你只是精力枯竭了"</div>
+</div>
+
+  <div class="slide-footer">
+    <div class="slide-number">1</div>
+    <div class="slide-tag">系列一 · 个人成长</div>
+  </div>
+</div>
+<div class="slide theme-dark-gold" data-slide="2">
+  <div class="deco deco-circle deco-circle-1"></div>
+  <div class="deco deco-circle deco-circle-2"></div>
+  <div class="deco deco-dots"></div>
+<div class="slide-inner">
+  <div class="series-tag">个人成长系列 #02</div>
+  <div class="main-title">3个精力陷阱&lt;br&gt;&lt;span class="highlight"&gt;你中了几个？&lt;/span&gt;</div>
+  <div class="subtitle">识别是改变的第一步。对照检查，找到你的能量泄漏点。</div>
+  <div class="frames-list">
+    <div class="frame-item"><span class="frame-num">1</span><span>1. 决策疲劳 — 每天20个高质量决策上限</span></div>
+    <div class="frame-item"><span class="frame-num">2</span><span>2. 节奏断裂 — 不休息的工作是慢性自杀</span></div>
+    <div class="frame-item"><span class="frame-num">3</span><span>3. 数字干扰 — 每次通知恢复专注要23分钟</span></div>
+  </div>
+  <div class="hook-quote">"精力管理 &gt; 时间管理"</div>
+</div>
+
+  <div class="slide-footer">
+    <div class="slide-number">2</div>
+    <div class="slide-tag">系列一 · 个人成长</div>
+  </div>
+</div>
+<div class="slide theme-dark-gold" data-slide="3">
+  <div class="deco deco-circle deco-circle-1"></div>
+  <div class="deco deco-circle deco-circle-2"></div>
+  <div class="deco deco-dots"></div>
+<div class="slide-inner">
+  <div class="series-tag">个人成长系列 #02</div>
+  <div class="main-title">真相：&lt;br&gt;&lt;span class="highlight"&gt;你不是懒&lt;/span&gt;</div>
+  <div class="subtitle">你是精力系统出了问题。就像手机电量显示100%但充不进电——硬件没问题，是充电口坏了。</div>
+  <div class="bullet-list">
+    <div class="bullet-item">决策疲劳消耗了40%的意志力</div>
+    <div class="bullet-item">多任务切换让效率下降40%</div>
+    <div class="bullet-item">通知打断后平均需要23分钟恢复深度专注</div>
+  </div>
+  <div class="hook-quote">"先修复充电口，再谈用多少电"</div>
+</div>
+
+  <div class="slide-footer">
+    <div class="slide-number">3</div>
+    <div class="slide-tag">系列一 · 个人成长</div>
+  </div>
+</div>
+<div class="slide theme-dark-gold" data-slide="4">
+  <div class="deco deco-circle deco-circle-1"></div>
+  <div class="deco deco-circle deco-circle-2"></div>
+  <div class="deco deco-dots"></div>
+<div class="slide-inner">
+  <div class="step-badge">STEP 1 / 3</div>
+  <div class="main-title">决策疲劳&lt;br&gt;&lt;span class="highlight"&gt;不是意志力问题&lt;/span&gt;</div>
+  <div class="insight-text">每个人的每日高质量决策能力是有限的。MIT研究发现：普通人每天只能做出约20个高质量决策。超过这个数，决策质量断崖式下降。</div>
+  <div class="bullet-list">
+    <div class="bullet-item">💡 决策 = 有限资源</div>
+    <div class="bullet-item">📊 奥巴马每天只穿黑白灰——减少穿搭决策</div>
+    <div class="bullet-item">🎯 重要决策放在精力峰值时段</div>
+  </div>
+  <div class="example-box"><div class="example-label">示例</div><div>巴菲特："成功人士和真正成功的人的区别——后者几乎什么都说不。"</div></div>
+</div>
+
+  <div class="slide-footer">
+    <div class="slide-number">4</div>
+    <div class="slide-tag">系列一 · 个人成长</div>
+  </div>
+</div>
+<div class="slide theme-dark-gold" data-slide="5">
+  <div class="deco deco-circle deco-circle-1"></div>
+  <div class="deco deco-circle deco-circle-2"></div>
+  <div class="deco deco-dots"></div>
+<div class="slide-inner">
+  <div class="step-badge">STEP 1 / 3</div>
+  <div class="main-title">决策疲劳&lt;br&gt;&lt;span class="highlight"&gt;如何防御&lt;/span&gt;</div>
+  <div class="insight-text">保护决策力比提升决策力更重要。</div>
+  <div class="bullet-list">
+    <div class="bullet-item">🔄 建立晨间例行程序——固定早餐、固定路线</div>
+    <div class="bullet-item">🚫 设置"不决策日"——每周一天不做重大决定</div>
+    <div class="bullet-item">⏰ 黄金2小时——把最重要决策放在上午</div>
+  </div>
+  <div class="example-box"><div class="example-label">示例</div><div>乔布斯只穿黑色高领衫+牛仔裤，省下决策力用于改变世界。</div></div>
+</div>
+
+  <div class="slide-footer">
+    <div class="slide-number">5</div>
+    <div class="slide-tag">系列一 · 个人成长</div>
+  </div>
+</div>
+<div class="slide theme-dark-gold" data-slide="6">
+  <div class="deco deco-circle deco-circle-1"></div>
+  <div class="deco deco-circle deco-circle-2"></div>
+  <div class="deco deco-dots"></div>
+<div class="slide-inner">
+  <div class="step-badge">STEP 1 / 3</div>
+  <div class="main-title">决策疲劳&lt;br&gt;&lt;span class="highlight"&gt;实战方案&lt;/span&gt;</div>
+  <div class="insight-text">从明天开始，执行"3个固定"原则。</div>
+  <div class="bullet-list">
+    <div class="bullet-item">🍳 固定早餐——同一套搭配，不需要想</div>
+    <div class="bullet-item">👔 固定穿搭——建立一个胶囊衣橱</div>
+    <div class="bullet-item">📅 固定日程——同一周几做同一类事</div>
+  </div>
+  <div class="example-box"><div class="example-label">示例</div><div>执行3周后，你的日常决策消耗降低60%，留出精力给真正重要的事。</div></div>
+</div>
+
+  <div class="slide-footer">
+    <div class="slide-number">6</div>
+    <div class="slide-tag">系列一 · 个人成长</div>
+  </div>
+</div>
+<div class="slide theme-dark-gold" data-slide="7">
+  <div class="deco deco-circle deco-circle-1"></div>
+  <div class="deco deco-circle deco-circle-2"></div>
+  <div class="deco deco-dots"></div>
+<div class="slide-inner">
+  <div class="step-badge">STEP 2 / 3</div>
+  <div class="main-title">节奏断裂&lt;br&gt;&lt;span class="highlight"&gt;连续工作≠高效&lt;/span&gt;</div>
+  <div class="insight-text">人类大脑的天然节律是90分钟专注+15分钟恢复。违背这个节律，效率不仅不提升，反而暴跌。</div>
+  <div class="bullet-list">
+    <div class="bullet-item">⚡ 超昼夜节律——90分钟周期是生理规律</div>
+    <div class="bullet-item">📉 第4小时后效率下降50%</div>
+    <div class="bullet-item">🔋 恢复不是浪费时间，是投资回报</div>
+  </div>
+  <div class="example-box"><div class="example-label">示例</div><div>网球选手每局之间都有90秒恢复时间——顶级运动员都懂节奏的力量。</div></div>
+</div>
+
+  <div class="slide-footer">
+    <div class="slide-number">7</div>
+    <div class="slide-tag">系列一 · 个人成长</div>
+  </div>
+</div>
+<div class="slide theme-dark-gold" data-slide="8">
+  <div class="deco deco-circle deco-circle-1"></div>
+  <div class="deco deco-circle deco-circle-2"></div>
+  <div class="deco deco-dots"></div>
+<div class="slide-inner">
+  <div class="step-badge">STEP 2 / 3</div>
+  <div class="main-title">节奏断裂&lt;br&gt;&lt;span class="highlight"&gt;重新设计节奏&lt;/span&gt;</div>
+  <div class="insight-text">不是管理时间，是管理精力周期。</div>
+  <div class="bullet-list">
+    <div class="bullet-item">🕐 90分钟深度工作 → 15分钟完全断开</div>
+    <div class="bullet-item">🚶 散步/拉伸/闭眼——不要看手机</div>
+    <div class="bullet-item">🌅 每天3个完整周期 = 4.5小时高质量产出</div>
+  </div>
+  <div class="example-box"><div class="example-label">示例</div><div>使用番茄钟的升级版：90分钟专注 + 15分钟物理移动（不是刷手机！）</div></div>
+</div>
+
+  <div class="slide-footer">
+    <div class="slide-number">8</div>
+    <div class="slide-tag">系列一 · 个人成长</div>
+  </div>
+</div>
+<div class="slide theme-dark-gold" data-slide="9">
+  <div class="deco deco-circle deco-circle-1"></div>
+  <div class="deco deco-circle deco-circle-2"></div>
+  <div class="deco deco-dots"></div>
+<div class="slide-inner">
+  <div class="step-badge">STEP 2 / 3</div>
+  <div class="main-title">节奏断裂&lt;br&gt;&lt;span class="highlight"&gt;一日节奏模板&lt;/span&gt;</div>
+  <div class="insight-text">一个高效日的结构：</div>
+  <div class="bullet-list">
+    <div class="bullet-item">08:00-09:30 周期1：最难任务（创意/策略）</div>
+    <div class="bullet-item">09:30-09:45 恢复：散步+喝水</div>
+    <div class="bullet-item">10:00-11:30 周期2：次难任务（分析/写作）</div>
+    <div class="bullet-item">11:45-12:00 恢复：拉伸+远眺</div>
+    <div class="bullet-item">14:00-15:30 周期3：常规任务（邮件/会议）</div>
+  </div>
+  <div class="example-box"><div class="example-label">示例</div><div>遵循这个节奏，你的一天产出可能超过以前两天的总和。</div></div>
+</div>
+
+  <div class="slide-footer">
+    <div class="slide-number">9</div>
+    <div class="slide-tag">系列一 · 个人成长</div>
+  </div>
+</div>
+<div class="slide theme-dark-gold" data-slide="10">
+  <div class="deco deco-circle deco-circle-1"></div>
+  <div class="deco deco-circle deco-circle-2"></div>
+  <div class="deco deco-dots"></div>
+<div class="slide-inner">
+  <div class="step-badge">STEP 3 / 3</div>
+  <div class="main-title">数字干扰&lt;br&gt;&lt;span class="highlight"&gt;通知是你最大的敌人&lt;/span&gt;</div>
+  <div class="insight-text">每次手机通知打断你，平均需要23分钟才能恢复到之前的专注深度。一天10次通知 = 近4小时的注意力损失。</div>
+  <div class="bullet-list">
+    <div class="bullet-item">📱 平均每人每天查看手机96次</div>
+    <div class="bullet-item">⏱️ 23分钟恢复专注 = UCI研究数据</div>
+    <div class="bullet-item">💸 隐性成本：每年损失约30个工作日</div>
+  </div>
+  <div class="example-box"><div class="example-label">示例</div><div>把手机放另一个房间工作2小时，你会发现效率是之前的3倍。</div></div>
+</div>
+
+  <div class="slide-footer">
+    <div class="slide-number">10</div>
+    <div class="slide-tag">系列一 · 个人成长</div>
+  </div>
+</div>
+<div class="slide theme-dark-gold" data-slide="11">
+  <div class="deco deco-circle deco-circle-1"></div>
+  <div class="deco deco-circle deco-circle-2"></div>
+  <div class="deco deco-dots"></div>
+<div class="slide-inner">
+  <div class="step-badge">STEP 3 / 3</div>
+  <div class="main-title">数字干扰&lt;br&gt;&lt;span class="highlight"&gt;建立数字防线&lt;/span&gt;</div>
+  <div class="insight-text">不是不用手机，而是控制手机的用法。</div>
+  <div class="bullet-list">
+    <div class="bullet-item">📵 工作模式：关闭所有非紧急通知</div>
+    <div class="bullet-item">📂 集中处理：每天固定3个时间段回复消息</div>
+    <div class="bullet-item">🔇 物理隔离：深度工作时手机放另一个房间</div>
+  </div>
+  <div class="example-box"><div class="example-label">示例</div><div>使用Forest或Focus To-Do等专注App，锁定手机30分钟以上可获得奖励。</div></div>
+</div>
+
+  <div class="slide-footer">
+    <div class="slide-number">11</div>
+    <div class="slide-tag">系列一 · 个人成长</div>
+  </div>
+</div>
+<div class="slide theme-dark-gold" data-slide="12">
+  <div class="deco deco-circle deco-circle-1"></div>
+  <div class="deco deco-circle deco-circle-2"></div>
+  <div class="deco deco-dots"></div>
+<div class="slide-inner">
+  <div class="step-badge">STEP 3 / 3</div>
+  <div class="main-title">数字干扰&lt;br&gt;&lt;span class="highlight"&gt;一周挑战&lt;/span&gt;</div>
+  <div class="insight-text">用7天重建你和数字设备的关系。</div>
+  <div class="bullet-list">
+    <div class="bullet-item">Day 1-2：关闭所有非电话通知</div>
+    <div class="bullet-item">Day 3-4：工作时手机放另一个房间</div>
+    <div class="bullet-item">Day 5-6：设定固定消息处理时间（12:00, 15:00, 18:00）</div>
+    <div class="bullet-item">Day 7：回顾——你省下了多少专注时间？</div>
+  </div>
+  <div class="example-box"><div class="example-label">示例</div><div>一周后，你的深度工作能力会明显提升。这不是自律问题，是环境设计问题。</div></div>
+</div>
+
+  <div class="slide-footer">
+    <div class="slide-number">12</div>
+    <div class="slide-tag">系列一 · 个人成长</div>
+  </div>
+</div>
+<div class="slide theme-dark-gold" data-slide="13">
+  <div class="deco deco-circle deco-circle-1"></div>
+  <div class="deco deco-circle deco-circle-2"></div>
+  <div class="deco deco-dots"></div>
+<div class="slide-inner">
+  <div class="main-title">一句话回顾</div>
+  <div class="chain-list">
+    <div class="chain-step">Step 1 → 决策保护</div>
+    <div class="chain-arrow">↓</div>
+    <div class="chain-step">Step 2 → 节奏管理</div>
+    <div class="chain-arrow">↓</div>
+    <div class="chain-step">Step 3 → 数字防御</div>
+  </div>
+  <div class="cta-section"><div class="cta-text">选择1个陷阱开始改变</div></div>
+</div>
+
+  <div class="slide-footer">
+    <div class="slide-number">13</div>
+    <div class="slide-tag">系列一 · 个人成长</div>
+  </div>
+</div>
+<div class="slide theme-dark-gold" data-slide="14">
+  <div class="deco deco-circle deco-circle-1"></div>
+  <div class="deco deco-circle deco-circle-2"></div>
+  <div class="deco deco-dots"></div>
+<div class="slide-inner">
+  <div class="main-title">核心洞察</div>
+  <div class="chain-list">
+    <div class="chain-step">Step 1 → 决策保护</div>
+    <div class="chain-arrow">↓</div>
+    <div class="chain-step">Step 2 → 节奏管理</div>
+    <div class="chain-arrow">↓</div>
+    <div class="chain-step">Step 3 → 数字防御</div>
+  </div>
+  <div class="cta-section"><div class="cta-text">选择1个陷阱开始改变</div></div>
+</div>
+
+  <div class="slide-footer">
+    <div class="slide-number">14</div>
+    <div class="slide-tag">系列一 · 个人成长</div>
+  </div>
+</div>
+<div class="slide theme-dark-gold" data-slide="15">
+  <div class="deco deco-circle deco-circle-1"></div>
+  <div class="deco deco-circle deco-circle-2"></div>
+  <div class="deco deco-dots"></div>
+<div class="slide-inner">
+  <div class="main-title">一句话回顾</div>
+  <div class="chain-list">
+    <div class="chain-step">Step 1 → 决策保护</div>
+    <div class="chain-arrow">↓</div>
+    <div class="chain-step">Step 2 → 节奏管理</div>
+    <div class="chain-arrow">↓</div>
+    <div class="chain-step">Step 3 → 数字防御</div>
+  </div>
+  <div class="cta-section"><div class="cta-text">收藏这篇，下次疲惫时翻看</div></div>
+</div>
+
+  <div class="slide-footer">
+    <div class="slide-number">15</div>
+    <div class="slide-tag">系列一 · 个人成长</div>
+  </div>
+</div>
+</body>
+</html>

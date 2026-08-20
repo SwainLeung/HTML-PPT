@@ -1,0 +1,27 @@
+/* theme: mountain-green-literary — 山野葱郁 */
+/* 深绿山峦黄草地的文艺夏日 */
+/* 自然 · 文艺 */
+:root{
+  --bg:#FFFFFF;
+  --bg-soft:#ffffff;
+  --surface:#FFFFFF;
+  --surface-2:#CFDFCC;
+  --text-1:#3E7228;
+  --text-2:#222222;
+  --text-3:#888888;
+  --accent:#408F77;
+  --accent-2:#ECCB2D;
+  --accent-3:#EFE32C;
+  --good:#408F77;
+  --warn:#ECCB2D;
+  --bad:#408F77;
+  --grad:linear-gradient(135deg,#408F77,#ECCB2D 55%,#EFE32C);
+  --grad-soft:linear-gradient(135deg,#ffffff,#FFFFFF);
+  --shadow:0 4px 12px rgba(0,0,0,.1);
+  --shadow-lg:0 12px 30px rgba(0,0,0,.15);
+  --border:rgba(0,0,0,.1);
+  --border-strong:rgba(0,0,0,.22);
+  --radius:12px;--radius-sm:8px;--radius-lg:20px;
+  --font-sans:'Inter','Noto Sans SC',sans-serif;
+  --font-display:'ZCOOL XiaoWei','Ma Shan Zheng','Noto Sans SC',cursive;
+}

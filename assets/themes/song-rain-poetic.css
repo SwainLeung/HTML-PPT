@@ -1,0 +1,27 @@
+/* theme: song-rain-poetic — 宋人生活·听雨 */
+/* 雾蓝嫩绿暖黄，宋人听雨新中式 */
+/* 浅色 · 沉静 */
+:root{
+  --bg:#E8F4F8;
+  --bg-soft:#C5E8D5;
+  --surface:#E8F4F8;
+  --surface-2:#2E3A3B;
+  --text-1:#3A6B6E;
+  --text-2:#222222;
+  --text-3:#5A6E70;
+  --accent:#C0392B;
+  --accent-2:#C0392B;
+  --accent-3:#C0392B;
+  --good:#C0392B;
+  --warn:#C0392B;
+  --bad:#C0392B;
+  --grad:linear-gradient(135deg,#C0392B,#C0392B 55%,#C0392B);
+  --grad-soft:linear-gradient(135deg,#C5E8D5,#E8F4F8);
+  --shadow:0 4px 12px rgba(0,0,0,.1);
+  --shadow-lg:0 12px 30px rgba(0,0,0,.15);
+  --border:rgba(0,0,0,.1);
+  --border-strong:rgba(0,0,0,.22);
+  --radius:12px;--radius-sm:8px;--radius-lg:20px;
+  --font-sans:'Noto Serif SC','Songti SC','STSong',serif;
+  --font-display:'Noto Serif SC','STKaiti','Songti SC',serif;
+}

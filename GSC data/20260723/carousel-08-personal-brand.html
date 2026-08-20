@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<style>
+:root {
+  --bg: #0d0d14;
+  --surface: #12151a;
+  --ink: #f0efe8;
+  --muted: #8a8a96;
+  --accent: #e8c547;
+  --radius: 12px;
+  --safe-top: 80px;
+  --safe-bottom: 80px;
+  --safe-left: 60px;
+  --safe-right: 60px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40px 20px;
+  gap: 60px;
+}
+
+.slide {
+  width: 540px;
+  height: 960px;
+  background: var(--surface);
+  border-radius: var(--radius);
+  position: relative;
+  overflow: hidden;
+  flex-shrink: 0;
+  border: 1px solid #222;
+}
+
+.slide-inner {
+  padding: calc(var(--safe-top) + 40px) var(--safe-left) 0 var(--safe-left);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.series-tag {
+  font-size: 12px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 20px;
+}
+
+.step-badge {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  width: fit-content;
+  margin-bottom: 20px;
+  background: rgba(232,197,71,0.15);
+  color: var(--accent);
+  border: 1px solid rgba(232,197,71,0.3);
+}
+
+.main-title {
+  font-size: 42px;
+  font-weight: 800;
+  line-height: 1.25;
+  margin-bottom: 16px;
+}
+
+.main-title .highlight {
+  color: #e8c547;
+}
+
+.subtitle {
+  font-size: 20px;
+  color: var(--muted);
+  line-height: 1.5;
+  margin-bottom: 40px;
+}
+
+.insight-text {
+  font-size: 18px;
+  color: var(--muted);
+  line-height: 1.6;
+  margin-bottom: 30px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+
+.frames-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: auto;
+  margin-bottom: 40px;
+}
+
+.frame-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 15px;
+  color: var(--muted);
+}
+
+.frame-num {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.bullet-list {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin-bottom: 30px;
+}
+
+.bullet-item {
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--ink);
+}
+
+.example-box {
+  margin-top: auto;
+  padding: 18px;
+  background: rgba(255,255,255,0.03);
+  border-radius: 12px;
+  border-left: 3px solid #e8c547;
+}
+
+.example-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+.hook-quote {
+  font-size: 16px;
+  font-style: italic;
+  color: #e8c547;
+  padding: 16px;
+  border-left: 3px solid #e8c547;
+  background: rgba(232,197,71,0.08);
+  border-radius: 0 8px 8px 0;
+  line-height: 1.5;
+  margin-top: auto;
+  margin-bottom: 40px;
+}
+
+.chain-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin-bottom: 30px;
+}
+
+.chain-step {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 8px 0;
+}
+
+.chain-arrow {
+  text-align: center;
+  color: var(--muted);
+  font-size: 20px;
+  padding: 4px 0;
+}
+
+.cta-section {
+  margin-top: auto;
+  text-align: center;
+  padding: 24px;
+  border-top: 1px solid rgba(255,255,255,0.06);
+}
+
+.cta-text {
+  font-size: 16px;
+  color: var(--accent);
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.slide-footer {
+  position: absolute;
+  bottom: var(--safe-bottom);
+  left: var(--safe-left);
+  right: var(--safe-right);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.slide-number {
+  font-size: 48px;
+  font-weight: 800;
+  opacity: 0.15;
+  line-height: 1;
+}
+
+.slide-tag {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--muted);
+}
+
+.deco { pointer-events: none; }
+
+.deco-circle {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.04);
+}
+
+.deco-circle-1 {
+  width: 300px; height: 300px;
+  top: -100px; right: -100px;
+}
+
+.deco-circle-2 {
+  width: 200px; height: 200px;
+  bottom: 100px; left: -80px;
+}
+
+.deco-dots {
+  position: absolute;
+  bottom: 120px; right: var(--safe-left);
+  display: grid;
+  grid-template-columns: repeat(5, 8px);
+  gap: 8px;
+  opacity: 0.15;
+}
+
+.deco-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--ink);
+}
+
+.highlight { color: #e8c547; }
+
+</style>
+</head>
+<body>
+<div class="slide theme-dark-gold" data-slide="1">
+  <div class="deco deco-circle deco-circle-1"></div>
+  <div class="deco deco-circle deco-circle-2"></div>
+  <div class="deco deco-dots"></div>
+<div class="slide-inner">
+  <div class="series-tag">职业管理系列 #02</div>
+  <div class="main-title">3个步骤&lt;br&gt;打造你的&lt;br&gt;&lt;span class="highlight"&gt;个人品牌&lt;/span&gt;</div>
+  <div class="subtitle">不是发朋友圈，是建立信任资产。让机会主动来找你。</div>
+  <div class="frames-list">
+    <div class="frame-item"><span class="frame-num">1</span><span>1. 定位 — 找到你的Niche of One</span></div>
+    <div class="frame-item"><span class="frame-num">2</span><span>2. 内容 — 用输出证明能力</span></div>
+    <div class="frame-item"><span class="frame-num">3</span><span>3. 网络 — 让连接产生复利</span></div>
+  </div>
+  <div class="hook-quote">"个人品牌 = 你不在场时的口碑"</div>
+</div>
+
+  <div class="slide-footer">
+    <div class="slide-number">1</div>
+    <div class="slide-tag">系列一 · 个人成长</div>
+  </div>
+</div>
+<div class="slide theme-dark-gold" data-slide="2">
+  <div class="deco deco-circle deco-circle-1"></div>
+  <div class="deco deco-circle deco-circle-2"></div>
+  <div class="deco deco-dots"></div>
+<div class="slide-inner">
+  <div class="series-tag">职业管理系列 #02</div>
+  <div class="main-title">3个步骤&lt;br&gt;&lt;span class="highlight"&gt;打造个人品牌&lt;/span&gt;</div>
+  <div class="subtitle">Dan Koe的方法论：成为"Niche of One"——唯一的人选。</div>
+  <div class="frames-list">
+    <div class="frame-item"><span class="frame-num">1</span><span>1. 定位 — 找到交叉点（热爱 × 技能 × 市场需求）</span></div>
+    <div class="frame-item"><span class="frame-num">2</span><span>2. 内容 — 每天输出1条有价值的信息</span></div>
+    <div class="frame-item"><span class="frame-num">3</span><span>3. 网络 — 建立100个深度连接</span></div>
+  </div>
+  <div class="hook-quote">"你的注意力是你最宝贵的资产"</div>
+</div>
+
+  <div class="slide-footer">
+    <div class="slide-number">2</div>
+    <div class="slide-tag">系列一 · 个人成长</div>
+  </div>
+</div>
+<div class="slide theme-dark-gold" data-slide="3">
+  <div class="deco deco-circle deco-circle-1"></div>
+  <div class="deco deco-circle deco-circle-2"></div>
+  <div class="deco deco-dots"></div>
+<div class="slide-inner">
+  <div class="series-tag">职业管理系列 #02</div>
+  <div class="main-title">真相：&lt;br&gt;&lt;span class="highlight"&gt;简历不会帮你找工作&lt;/span&gt;</div>
+  <div class="subtitle">真正的好工作来自人脉和内容。87%的岗位在公开招聘前就已经内定了。</div>
+  <div class="bullet-list">
+    <div class="bullet-item">个人品牌不是自夸，是展示你解决问题的方式</div>
+    <div class="bullet-item">内容创作 = 数字化的信任构建器</div>
+    <div class="bullet-item">网络不是加微信，是建立深度关系</div>
+  </div>
+  <div class="hook-quote">"做可见的人，比做优秀的人更重要"</div>
+</div>
+
+  <div class="slide-footer">
+    <div class="slide-number">3</div>
+    <div class="slide-tag">系列一 · 个人成长</div>
+  </div>
+</div>
+<div class="slide theme-dark-gold" data-slide="4">
+  <div class="deco deco-circle deco-circle-1"></div>
+  <div class="deco deco-circle deco-circle-2"></div>
+  <div class="deco deco-dots"></div>
+<div class="slide-inner">
+  <div class="step-badge">STEP 1 / 3</div>
+  <div class="main-title">定位&lt;br&gt;&lt;span class="highlight"&gt;找到你的Niche of One&lt;/span&gt;</div>
+  <div class="insight-text">Dan Koe提出的"Niche of One"概念：不要试图取悦所有人，而是找到你的独特交叉点——热爱、技能和市场需求的交汇处。</div>
+  <div class="bullet-list">
+    <div class="bullet-item">❤️ 热爱：你愿意免费做的事</div>
+    <div class="bullet-item">💼 技能：你比别人做得好的事</div>
+    <div class="bullet-item">📈 需求：别人愿意付钱的事</div>
+  </div>
+  <div class="example-box"><div class="example-label">示例</div><div>"一个懂编程的写作者" &gt; "一个程序员" 或 "一个写作者"。交叉点就是你的差异化优势。</div></div>
+</div>
+
+  <div class="slide-footer">
+    <div class="slide-number">4</div>
+    <div class="slide-tag">系列一 · 个人成长</div>
+  </div>
+</div>
+<div class="slide theme-dark-gold" data-slide="5">
+  <div class="deco deco-circle deco-circle-1"></div>
+  <div class="deco deco-circle deco-circle-2"></div>
+  <div class="deco deco-dots"></div>
+<div class="slide-inner">
+  <div class="step-badge">STEP 1 / 3</div>
+  <div class="main-title">定位&lt;br&gt;&lt;span class="highlight"&gt;自我审计清单&lt;/span&gt;</div>
+  <div class="insight-text">回答这4个问题，找到你的独特定位。</div>
+  <div class="bullet-list">
+    <div class="bullet-item">1. 什么话题我可以聊3小时不停？</div>
+    <div class="bullet-item">2. 朋友最常向我请教什么问题？</div>
+    <div class="bullet-item">3. 我做什么事最容易获得正反馈？</div>
+    <div class="bullet-item">4. 我愿意为哪个领域付费学习？</div>
+  </div>
+  <div class="example-box"><div class="example-label">示例</div><div>答案的交集就是你的Niche of One。不要怕窄——越窄越容易成为第一。</div></div>
+</div>
+
+  <div class="slide-footer">
+    <div class="slide-number">5</div>
+    <div class="slide-tag">系列一 · 个人成长</div>
+  </div>
+</div>
+<div class="slide theme-dark-gold" data-slide="6">
+  <div class="deco deco-circle deco-circle-1"></div>
+  <div class="deco deco-circle deco-circle-2"></div>
+  <div class="deco deco-dots"></div>
+<div class="slide-inner">
+  <div class="step-badge">STEP 1 / 3</div>
+  <div class="main-title">定位&lt;br&gt;&lt;span class="highlight"&gt;成功案例&lt;/span&gt;</div>
+  <div class="insight-text">从"普通程序员"到"AI+效率工具专家"的转变：</div>
+  <div class="bullet-list">
+    <div class="bullet-item">❌ 普通定位："我是一个全栈工程师"</div>
+    <div class="bullet-item">✅ 精准定位："我帮助创业者用AI工具提升10倍效率"</div>
+    <div class="bullet-item">❌ 普通定位："我喜欢写作"</div>
+    <div class="bullet-item">✅ 精准定位："我写关于个人成长和生产力提升的内容"</div>
+  </div>
+  <div class="example-box"><div class="example-label">示例</div><div>定位清晰后，你的内容方向、社交网络、甚至薪资谈判都会完全不同。</div></div>
+</div>
+
+  <div class="slide-footer">
+    <div class="slide-number">6</div>
+    <div class="slide-tag">系列一 · 个人成长</div>
+  </div>
+</div>
+<div class="slide theme-dark-gold" data-slide="7">
+  <div class="deco deco-circle deco-circle-1"></div>
+  <div class="deco deco-circle deco-circle-2"></div>
+  <div class="deco deco-dots"></div>
+<div class="slide-inner">
+  <div class="step-badge">STEP 2 / 3</div>
+  <div class="main-title">内容&lt;br&gt;&lt;span class="highlight"&gt;用输出证明能力&lt;/span&gt;</div>
+  <div class="insight-text">内容是最低成本的个人品牌构建方式。每天花30分钟输出，6个月后你会拥有一个可以证明能力的作品集。</div>
+  <div class="bullet-list">
+    <div class="bullet-item">✍️ 写：博客/LinkedIn文章/Newsletter</div>
+    <div class="bullet-item">🎙️ 说：播客/视频/直播</div>
+    <div class="bullet-item">🎨 做：开源项目/工具/模板</div>
+  </div>
+  <div class="example-box"><div class="example-label">示例</div><div>每天写一条有深度的Twitter/微博，一年后你会积累1万忠实读者。</div></div>
+</div>
+
+  <div class="slide-footer">
+    <div class="slide-number">7</div>
+    <div class="slide-tag">系列一 · 个人成长</div>
+  </div>
+</div>
+<div class="slide theme-dark-gold" data-slide="8">
+  <div class="deco deco-circle deco-circle-1"></div>
+  <div class="deco deco-circle deco-circle-2"></div>
+  <div class="deco deco-dots"></div>
+<div class="slide-inner">
+  <div class="step-badge">STEP 2 / 3</div>
+  <div class="main-title">内容&lt;br&gt;&lt;span class="highlight"&gt;内容创作公式&lt;/span&gt;</div>
+  <div class="insight-text">不是写日记，是提供价值。</div>
+  <div class="bullet-list">
+    <div class="bullet-item">📖 教育型：教别人你做过的东西</div>
+    <div class="bullet-item">💡 观点型：分享你对行业的独特看法</div>
+    <div class="bullet-item">🛠️ 工具型：提供可直接使用的模板/资源</div>
+    <div class="bullet-item">📊 数据型：用研究/数据支撑你的观点</div>
+  </div>
+  <div class="example-box"><div class="example-label">示例</div><div>"我是如何用3个月从0到10万粉丝的" &gt; "今天天气真好"。</div></div>
+</div>
+
+  <div class="slide-footer">
+    <div class="slide-number">8</div>
+    <div class="slide-tag">系列一 · 个人成长</div>
+  </div>
+</div>
+<div class="slide theme-dark-gold" data-slide="9">
+  <div class="deco deco-circle deco-circle-1"></div>
+  <div class="deco deco-circle deco-circle-2"></div>
+  <div class="deco deco-dots"></div>
+<div class="slide-inner">
+  <div class="step-badge">STEP 2 / 3</div>
+  <div class="main-title">内容&lt;br&gt;&lt;span class="highlight"&gt;发布节奏&lt;/span&gt;</div>
+  <div class="insight-text">一致性 &gt; 完美度。</div>
+  <div class="bullet-list">
+    <div class="bullet-item">📅 每周3篇深度内容 + 每日1条轻量互动</div>
+    <div class="bullet-item">🔄 一次创作，多渠道分发</div>
+    <div class="bullet-item">📈 追踪哪些内容表现好，加倍投入</div>
+  </div>
+  <div class="example-box"><div class="example-label">示例</div><div>一篇长文 → 拆成3条推文 → 做成1张信息图 → 录成5分钟视频。</div></div>
+</div>
+
+  <div class="slide-footer">
+    <div class="slide-number">9</div>
+    <div class="slide-tag">系列一 · 个人成长</div>
+  </div>
+</div>
+<div class="slide theme-dark-gold" data-slide="10">
+  <div class="deco deco-circle deco-circle-1"></div>
+  <div class="deco deco-circle deco-circle-2"></div>
+  <div class="deco deco-dots"></div>
+<div class="slide-inner">
+  <div class="step-badge">STEP 3 / 3</div>
+  <div class="main-title">网络&lt;br&gt;&lt;span class="highlight"&gt;让连接产生复利&lt;/span&gt;</div>
+  <div class="insight-text">个人品牌的终极目标不是粉丝数，是深度连接。100个真正了解你、信任你的人，胜过10万个点赞。</div>
+  <div class="bullet-list">
+    <div class="bullet-item">🤝 质量 &gt; 数量：100个深度连接 &gt; 10000个粉丝</div>
+    <div class="bullet-item">💬 主动提供帮助，而不是索取</div>
+    <div class="bullet-item">🔄 定期回访，保持关系活跃</div>
+  </div>
+  <div class="example-box"><div class="example-label">示例</div><div>每月和3个行业内的优秀的人喝咖啡/线上聊天，一年就是36个高质量连接。</div></div>
+</div>
+
+  <div class="slide-footer">
+    <div class="slide-number">10</div>
+    <div class="slide-tag">系列一 · 个人成长</div>
+  </div>
+</div>
+<div class="slide theme-dark-gold" data-slide="11">
+  <div class="deco deco-circle deco-circle-1"></div>
+  <div class="deco deco-circle deco-circle-2"></div>
+  <div class="deco deco-dots"></div>
+<div class="slide-inner">
+  <div class="step-badge">STEP 3 / 3</div>
+  <div class="main-title">网络&lt;br&gt;&lt;span class="highlight"&gt;建立深度连接&lt;/span&gt;</div>
+  <div class="insight-text">从陌生人到信任者的路径：</div>
+  <div class="bullet-list">
+    <div class="bullet-item">👋 第一步：公开互动（评论/转发/引用）</div>
+    <div class="bullet-item">💌 第二步：私信交流（提供具体价值）</div>
+    <div class="bullet-item">☕ 第三步：一对一对话（语音/线下）</div>
+    <div class="bullet-item">🤝 第四步：合作项目（共同创造价值）</div>
+  </div>
+  <div class="example-box"><div class="example-label">示例</div><div>一个深度连接可能带来：工作机会、合作伙伴、导师关系——回报率无限大。</div></div>
+</div>
+
+  <div class="slide-footer">
+    <div class="slide-number">11</div>
+    <div class="slide-tag">系列一 · 个人成长</div>
+  </div>
+</div>
+<div class="slide theme-dark-gold" data-slide="12">
+  <div class="deco deco-circle deco-circle-1"></div>
+  <div class="deco deco-circle deco-circle-2"></div>
+  <div class="deco deco-dots"></div>
+<div class="slide-inner">
+  <div class="step-badge">STEP 3 / 3</div>
+  <div class="main-title">网络&lt;br&gt;&lt;span class="highlight"&gt;网络投资回报&lt;/span&gt;</div>
+  <div class="insight-text">每天花15分钟维护你的网络：</div>
+  <div class="bullet-list">
+    <div class="bullet-item">⏰ 5分钟：回复评论和私信</div>
+    <div class="bullet-item">⏰ 5分钟：给3个人的内容留言（有深度的）</div>
+    <div class="bullet-item">⏰ 5分钟：发送1条感谢/祝福信息</div>
+  </div>
+  <div class="example-box"><div class="example-label">示例</div><div>一年下来，你的网络规模和质量会指数级增长。这就是网络的复利效应。</div></div>
+</div>
+
+  <div class="slide-footer">
+    <div class="slide-number">12</div>
+    <div class="slide-tag">系列一 · 个人成长</div>
+  </div>
+</div>
+<div class="slide theme-dark-gold" data-slide="13">
+  <div class="deco deco-circle deco-circle-1"></div>
+  <div class="deco deco-circle deco-circle-2"></div>
+  <div class="deco deco-dots"></div>
+<div class="slide-inner">
+  <div class="main-title">一句话回顾</div>
+  <div class="chain-list">
+    <div class="chain-step">Step 1 → 定位：Niche of One</div>
+    <div class="chain-arrow">↓</div>
+    <div class="chain-step">Step 2 → 内容：用输出证明能力</div>
+    <div class="chain-arrow">↓</div>
+    <div class="chain-step">Step 3 → 网络：深度连接产生复利</div>
+  </div>
+  <div class="cta-section"><div class="cta-text">选择1个步骤从今天开始</div></div>
+</div>
+
+  <div class="slide-footer">
+    <div class="slide-number">13</div>
+    <div class="slide-tag">系列一 · 个人成长</div>
+  </div>
+</div>
+<div class="slide theme-dark-gold" data-slide="14">
+  <div class="deco deco-circle deco-circle-1"></div>
+  <div class="deco deco-circle deco-circle-2"></div>
+  <div class="deco deco-dots"></div>
+<div class="slide-inner">
+  <div class="main-title">核心洞察</div>
+  <div class="chain-list">
+    <div class="chain-step">Step 1 → 定位：Niche of One</div>
+    <div class="chain-arrow">↓</div>
+    <div class="chain-step">Step 2 → 内容：用输出证明能力</div>
+    <div class="chain-arrow">↓</div>
+    <div class="chain-step">Step 3 → 网络：深度连接产生复利</div>
+  </div>
+  <div class="cta-section"><div class="cta-text">选择1个步骤从今天开始</div></div>
+</div>
+
+  <div class="slide-footer">
+    <div class="slide-number">14</div>
+    <div class="slide-tag">系列一 · 个人成长</div>
+  </div>
+</div>
+<div class="slide theme-dark-gold" data-slide="15">
+  <div class="deco deco-circle deco-circle-1"></div>
+  <div class="deco deco-circle deco-circle-2"></div>
+  <div class="deco deco-dots"></div>
+<div class="slide-inner">
+  <div class="main-title">一句话回顾</div>
+  <div class="chain-list">
+    <div class="chain-step">Step 1 → 定位：Niche of One</div>
+    <div class="chain-arrow">↓</div>
+    <div class="chain-step">Step 2 → 内容：用输出证明能力</div>
+    <div class="chain-arrow">↓</div>
+    <div class="chain-step">Step 3 → 网络：深度连接产生复利</div>
+  </div>
+  <div class="cta-section"><div class="cta-text">收藏这篇，下次迷茫时翻看</div></div>
+</div>
+
+  <div class="slide-footer">
+    <div class="slide-number">15</div>
+    <div class="slide-tag">系列一 · 个人成长</div>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,27 @@
+/* theme: chinese-fresh-trio — 中国传统色·青绿湖蓝 */
+/* 翠绿湖蓝米白三色，清朗国风现代 */
+/* 浅色 · 沉静 */
+:root{
+  --bg:#E6F5F2;
+  --bg-soft:#F0F8F6;
+  --surface:#E6F5F2;
+  --surface-2:#333333;
+  --text-1:#222222;
+  --text-2:#222222;
+  --text-3:#4A4A4A;
+  --accent:#7BCFA6;
+  --accent-2:#66A9C9;
+  --accent-3:#C0392B;
+  --good:#7BCFA6;
+  --warn:#66A9C9;
+  --bad:#7BCFA6;
+  --grad:linear-gradient(135deg,#7BCFA6,#66A9C9 55%,#C0392B);
+  --grad-soft:linear-gradient(135deg,#F0F8F6,#E6F5F2);
+  --shadow:0 4px 12px rgba(0,0,0,.1);
+  --shadow-lg:0 12px 30px rgba(0,0,0,.15);
+  --border:rgba(0,0,0,.1);
+  --border-strong:rgba(0,0,0,.22);
+  --radius:12px;--radius-sm:8px;--radius-lg:20px;
+  --font-sans:'Noto Serif SC','Songti SC','STSong',serif;
+  --font-display:'Noto Serif SC','STKaiti','Songti SC',serif;
+}
