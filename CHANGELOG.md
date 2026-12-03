@@ -6,12 +6,14 @@
 
 - `build/scripts/validate_deck.py`：对 HTML、slide、notes、runtime.js 和本地资源执行结构化质量门。
 - `build/scripts/pipeline.py`：提供带并发锁、阶段日志、运行 manifest、失败状态和 SHA-256 摘要的执行链。
+- `references/safe-area.md`：新增 16:9 HTML PPT 安全留白区标准。
 - `CHECKLIST.md`：把生成、验证、渲染、交付、回滚和复盘纳入同一份动态清单。
 - `.gitignore`：忽略构建输出、截图、缓存和本地运行状态，避免“产物当源码提交”。
 
 ### Changed
 
 - README 增加系统闭环、失败恢复和安全运行约定。
+- 所有 deck 默认遵循“背景可出血，内容不出血”的版面边界：左右 160px、上下 96px。
 - 运行成功的定义从“脚本退出码为 0”提升为“生成完成且结构验证通过”。
 
 ### Fixed / Hardened

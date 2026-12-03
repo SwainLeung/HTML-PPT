@@ -1,0 +1,27 @@
+{
+  "schema_version": "vibe-delivery-tasks@1.0.0",
+  "change_id": "PILOT-HTMLPPT-001",
+  "tasks": [
+    {
+      "id": "TASK-01",
+      "req": "REQ-001",
+      "title": "本地资源路径包含性校验",
+      "files": [
+        "build/scripts/validate_deck.py",
+        "tests/test_validate_deck.py"
+      ],
+      "test": "test_local_asset_cannot_escape_deck_directory",
+      "depends_on": []
+    },
+    {
+      "id": "TASK-02",
+      "req": "REQ-002",
+      "title": "内联 runtime 测试",
+      "files": [
+        "tests/test_validate_deck.py"
+      ],
+      "test": "test_inline_runtime_is_accepted",
+      "depends_on": []
+    }
+  ]
+}

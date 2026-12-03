@@ -1,0 +1,24 @@
+{
+  "schema_version": "vibe-delivery-ddd@1.0.0",
+  "bounded_context": "htmlppt.deck-validation",
+  "contexts": [
+    {
+      "name": "htmlppt.deck-validation",
+      "responsibility": "静态 deck 的结构、引用与资源校验"
+    },
+    {
+      "name": "htmlppt.render",
+      "responsibility": "消费校验通过的 deck"
+    }
+  ],
+  "language": {
+    "本地引用": "src/href 中无 scheme 的相对路径",
+    "逃逸": "解析后不在 deck 目录内的路径",
+    "内联 runtime": "script[data-runtime=inline]"
+  },
+  "invariants": [
+    "本地引用必须位于 deck 目录内",
+    "校验失败不得进入渲染链",
+    "远程与 data URI 不受影响"
+  ]
+}

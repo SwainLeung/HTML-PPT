@@ -1,0 +1,17 @@
+{
+  "schema_version": "vibe-delivery-change@1.0.0",
+  "id": "PILOT-HTMLPPT-001",
+  "title": "限制 deck 本地资源不得逃逸目录",
+  "owner": "html-ppt",
+  "declared_tier": "T1",
+  "tier_reason": "单一校验函数的安全边界，无构建/渲染写入",
+  "signals": [],
+  "diff_lines": 16,
+  "files": [
+    "build/scripts/validate_deck.py",
+    "tests/test_validate_deck.py"
+  ],
+  "known_gaps": [],
+  "created_at": "2026-12-03T06:52:00Z",
+  "note": "包含工作区已有的 inline runtime 改动"
+}

@@ -23,6 +23,7 @@ class DeckParser(HTMLParser):
         self.has_head = False
         self.has_body = False
         self.has_title = False
+        self.has_inline_runtime = False
 
     @staticmethod
     def _attrs(attrs: list[tuple[str, str | None]]) -> dict[str, str]:
@@ -42,6 +43,8 @@ class DeckParser(HTMLParser):
             self.has_body = True
         elif tag == "title":
             self.has_title = True
+        elif tag == "script" and attrs.get("data-runtime") == "inline":
+            self.has_inline_runtime = True
 
         for attr in ("src", "href"):
             if attrs.get(attr):
@@ -109,17 +112,22 @@ def validate(deck: Path, *, strict: bool = False) -> dict[str, Any]:
         seen_titles.add(title)
 
     references = [value for _, value in parser.references]
-    if not any(value.replace("\\", "/").endswith("runtime.js") for value in references):
-        errors.append("deck does not include runtime.js")
+    has_external_runtime = any(value.replace("\\", "/").endswith("runtime.js") for value in references)
+    if not has_external_runtime and not parser.has_inline_runtime:
+        errors.append("deck does not include runtime.js or an inline runtime")
 
     missing_assets: list[str] = []
+    deck_root = deck.parent.resolve()
     for _, value in parser.references:
         if _is_external(value):
             continue
         relative = value.split("#", 1)[0].split("?", 1)[0]
         if not relative:
             continue
-        target = (deck.parent / relative).resolve()
+        target = (deck_root / relative).resolve()
+        if not target.is_relative_to(deck_root):
+            errors.append(f"local asset escapes deck directory: {relative}")
+            continue
         if not target.exists():
             missing_assets.append(relative)
     for asset in sorted(set(missing_assets)):

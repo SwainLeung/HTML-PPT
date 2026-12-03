@@ -1,0 +1,26 @@
+{
+  "schema_version": "vibe-delivery-tdd-evidence@1.0.0",
+  "change_id": "PILOT-HTMLPPT-001",
+  "mode": "tdd-real",
+  "entries": [
+    {
+      "task": "TASK-01",
+      "test": "test_local_asset_cannot_escape_deck_directory",
+      "red": {
+        "at": "2026-12-03T06:52:58.546666Z",
+        "exit_code": 1,
+        "test_sha256": "cf9ac148de5a79024d0af57e7cc0681fdcbb1f1a18b24b371d05cfa5e218f714",
+        "output_sha256": "ff6bce19bcd7cd449bd93c834ff08be890e66ea99461c018340e509a489a442b"
+      },
+      "green": {
+        "at": "2026-12-03T06:53:04.639034Z",
+        "exit_code": 0,
+        "test_sha256": "cf9ac148de5a79024d0af57e7cc0681fdcbb1f1a18b24b371d05cfa5e218f714",
+        "output_sha256": "2fac5340b8bb30df32c8d5f52a977a53c85b4ecf1a992e476164f374cc7b0c9e"
+      }
+    }
+  ],
+  "known_gaps": [
+    "inline runtime 测试为工作区已有改动的回归测试，非本次 RED"
+  ]
+}
