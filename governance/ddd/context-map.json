@@ -1,0 +1,18 @@
+{
+  "schema_version": "vibe-delivery-ddd-seed@1.0.0",
+  "project_id": "html-ppt",
+  "contexts": [
+    {
+      "name": "html-ppt.core",
+      "responsibility": "TODO: 核心职责"
+    }
+  ],
+  "language": {
+    "术语": "TODO: 定义",
+    "不变量": "TODO: 约束"
+  },
+  "invariants": [
+    "TODO: 不变量1",
+    "TODO: 不变量2"
+  ]
+}

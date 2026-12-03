@@ -1,0 +1,28 @@
+{
+  "schema_version": "vibe-delivery-trace@1.0.0",
+  "change_id": "PILOT-HTMLPPT-001",
+  "links": [
+    {
+      "req": "REQ-001",
+      "task": "TASK-01",
+      "files": [
+        "build/scripts/validate_deck.py"
+      ],
+      "tests": [
+        "test_local_asset_cannot_escape_deck_directory"
+      ],
+      "status": "covered"
+    },
+    {
+      "req": "REQ-002",
+      "task": "TASK-02",
+      "files": [
+        "build/scripts/validate_deck.py"
+      ],
+      "tests": [
+        "test_inline_runtime_is_accepted"
+      ],
+      "status": "covered"
+    }
+  ]
+}

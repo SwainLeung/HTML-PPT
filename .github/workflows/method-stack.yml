@@ -1,0 +1,19 @@
+name: method-stack
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+      - name: SDD artifacts
+        run: python scripts/sdd_check.py
+      - name: Governance self-check
+        run: python scripts/governance_selfcheck.py

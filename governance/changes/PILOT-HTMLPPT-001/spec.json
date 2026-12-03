@@ -1,0 +1,47 @@
+{
+  "schema_version": "vibe-delivery-spec@1.0.0",
+  "spec_version": "1.0.0",
+  "level": "L2",
+  "change_id": "PILOT-HTMLPPT-001",
+  "intent": "deck 的本地引用必须留在 deck 目录内；允许内联 runtime。",
+  "scope": [
+    "validate_deck.validate 的本地资源路径校验"
+  ],
+  "non_goals": [
+    "不改变远程 URL 规则",
+    "不改变 notes/title 校验",
+    "不改变 CLI 参数"
+  ],
+  "acceptance": [
+    "../ 逃逸引用报错并 failed",
+    "合法本地资源仍 passed",
+    "inline runtime 仍 passed"
+  ],
+  "nfr": [
+    "纯路径校验，无 IO 写入",
+    "错误信息包含引用路径"
+  ],
+  "requirements": [
+    {
+      "id": "REQ-001",
+      "story": "作为发布者，我不能让 deck 引用目录外文件",
+      "acceptance": [
+        "本地引用解析后不在 deck 目录内 -> failed"
+      ],
+      "edge_cases": [
+        "合法子目录资源通过",
+        "远程/data/# 引用不受影响"
+      ]
+    },
+    {
+      "id": "REQ-002",
+      "story": "作为作者，我可以用内联 runtime 交付单文件 deck",
+      "acceptance": [
+        "script[data-runtime=inline] 视为 runtime"
+      ],
+      "edge_cases": [
+        "外链 runtime.js 仍通过"
+      ]
+    }
+  ]
+}

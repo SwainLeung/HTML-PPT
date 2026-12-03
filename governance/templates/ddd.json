@@ -1,0 +1,19 @@
+{
+  "schema_version": "vibe-delivery-ddd@1.0.0",
+  "bounded_context": "html-ppt.change",
+  "contexts": [
+    {
+      "name": "html-ppt.change",
+      "responsibility": "TODO"
+    }
+  ],
+  "language": {
+    "术语1": "TODO",
+    "术语2": "TODO",
+    "术语3": "TODO"
+  },
+  "invariants": [
+    "TODO 不变量1",
+    "TODO 不变量2"
+  ]
+}

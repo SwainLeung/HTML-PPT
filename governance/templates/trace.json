@@ -1,0 +1,15 @@
+{
+  "schema_version": "vibe-delivery-trace@1.0.0",
+  "change_id": "TODO",
+  "links": [
+    {
+      "req": "REQ-001",
+      "task": "TASK-01",
+      "files": [],
+      "tests": [
+        "test_todo"
+      ],
+      "status": "draft"
+    }
+  ]
+}

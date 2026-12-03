@@ -1,0 +1,24 @@
+{
+  "schema_version": "vibe-delivery-tdd-evidence@1.0.0",
+  "change_id": "TODO",
+  "mode": "tdd-real",
+  "entries": [
+    {
+      "task": "TASK-01",
+      "test": "test_todo",
+      "red": {
+        "at": "TODO",
+        "exit_code": 1,
+        "test_sha256": "TODO",
+        "output_sha256": "TODO"
+      },
+      "green": {
+        "at": "TODO",
+        "exit_code": 0,
+        "test_sha256": "TODO",
+        "output_sha256": "TODO"
+      }
+    }
+  ],
+  "known_gaps": []
+}
